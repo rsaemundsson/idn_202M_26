@@ -1,0 +1,148 @@
+{
+  "schema_version": "1.0",
+  "source_file": "wit73dis.txt",
+  "extracted_at_utc": "2026-02-03T15:03:51.012554+00:00",
+  "metadata": {
+    "title": {
+      "value": null,
+      "confidence": 0.0,
+      "evidence": []
+    },
+    "author": {
+      "value": null,
+      "confidence": 0.0,
+      "evidence": []
+    },
+    "degree": {
+      "value": null,
+      "confidence": 0.0,
+      "evidence": []
+    },
+    "university": {
+      "value": null,
+      "confidence": 0.0,
+      "evidence": []
+    },
+    "department": {
+      "value": "Department of Automatic Control",
+      "confidence": 0.95,
+      "evidence": [
+        "Wittenmark, B. (1973). Self-Tuning Regulators. Department of Automatic Control, Lund Institute of Technology"
+      ]
+    },
+    "year": {
+      "value": 1973,
+      "confidence": 0.92,
+      "evidence": [
+        "Wittenmark, B. (1973). Self-Tuning Regulators. Department of Automatic Control, Lund Institute of Technology"
+      ]
+    },
+    "examiner": {
+      "value": null,
+      "confidence": 0.0,
+      "evidence": []
+    },
+    "opponent": {
+      "value": null,
+      "confidence": 0.0,
+      "evidence": []
+    },
+    "location": {
+      "value": {
+        "city": null,
+        "country": "Sweden"
+      },
+      "confidence": 0.9,
+      "evidence": [
+        "Grums, Sweden. The experiences of the implementation are"
+      ]
+    },
+    "publisher": {
+      "value": null,
+      "confidence": 0.0,
+      "evidence": []
+    },
+    "isbn": {
+      "value": null,
+      "confidence": 0.0,
+      "evidence": []
+    },
+    "issn": {
+      "value": null,
+      "confidence": 0.0,
+      "evidence": []
+    },
+    "abstract": {
+      "value": null,
+      "confidence": 0.0,
+      "evidence": []
+    },
+    "keywords": {
+      "value": null,
+      "confidence": 0.0,
+      "evidence": []
+    },
+    "language": {
+      "value": "en",
+      "confidence": 0.99,
+      "evidence": [
+        "marker_counts en=2540 sv=89"
+      ]
+    },
+    "word_count": {
+      "value": 38400,
+      "confidence": 1.0,
+      "evidence": [
+        "regex word tokenization"
+      ]
+    },
+    "character_count": {
+      "value": 215141,
+      "confidence": 1.0,
+      "evidence": [
+        "character length after normalization"
+      ]
+    },
+    "table_of_contents": {
+      "value": null,
+      "confidence": 0.0,
+      "evidence": []
+    },
+    "chapter_count": {
+      "value": null,
+      "confidence": 0.0,
+      "evidence": []
+    },
+    "section_count": {
+      "value": null,
+      "confidence": 0.0,
+      "evidence": []
+    },
+    "references_section_present": {
+      "value": true,
+      "confidence": 0.98,
+      "evidence": [
+        "Found heading(s) at lines: 7426"
+      ]
+    },
+    "reference_count_estimate": {
+      "value": 2,
+      "confidence": 0.8,
+      "evidence": [
+        "section@line7426: numbered=0, author_year=2"
+      ]
+    },
+    "supervisor": {
+      "value": null,
+      "confidence": 0.0,
+      "evidence": []
+    },
+    "ai_extraction": {
+      "enabled": true,
+      "model": "gpt-5-nano",
+      "input_chars": 8910,
+      "input_tokens": 1996,
+      "output_tokens": 320
+    }
+  }
+}

@@ -1,0 +1,331 @@
+{
+  "schema_version": "1.0",
+  "source_file": "ThesisJosefinBerner.txt",
+  "extracted_at_utc": "2026-02-03T15:03:37.182710+00:00",
+  "metadata": {
+    "title": {
+      "value": "Automatic Controller Tuning using Relay-based Model Identiﬁcation",
+      "confidence": 0.9,
+      "evidence": [
+        "Automatic Controller Tuning using Relay-based",
+        "Model Identiﬁcation"
+      ]
+    },
+    "author": {
+      "value": "Joseﬁn Berner",
+      "confidence": 0.95,
+      "evidence": [
+        "Joseﬁn Berner"
+      ]
+    },
+    "degree": {
+      "value": "PhD",
+      "confidence": 0.98,
+      "evidence": [
+        "PhD Thesis TFRT-1118"
+      ]
+    },
+    "university": {
+      "value": "Lund University",
+      "confidence": 0.95,
+      "evidence": [
+        "Control, Lund Institute of Technology, Lund University."
+      ]
+    },
+    "department": {
+      "value": "Department of Automatic Control | Lund University",
+      "confidence": 0.95,
+      "evidence": [
+        "Department of Automatic Control | Lund University"
+      ]
+    },
+    "year": {
+      "value": 2017,
+      "confidence": 0.92,
+      "evidence": [
+        "© 2017 by Joseﬁn Berner. All rights reserved."
+      ]
+    },
+    "examiner": {
+      "value": null,
+      "confidence": 0.0,
+      "evidence": []
+    },
+    "opponent": {
+      "value": null,
+      "confidence": 0.0,
+      "evidence": []
+    },
+    "location": {
+      "value": {
+        "city": "Lund",
+        "country": "Sweden"
+      },
+      "confidence": 0.9,
+      "evidence": [
+        "Sweden",
+        "Lund 2017"
+      ]
+    },
+    "publisher": {
+      "value": "MediaTryck",
+      "confidence": 0.65,
+      "evidence": [
+        "Printed in Sweden by MediaTryck."
+      ]
+    },
+    "isbn": {
+      "value": [
+        "978-91-7753-446-4 (print)",
+        "978-91-7753-447-1 (web)",
+        "978-91-7753-446-4"
+      ],
+      "confidence": 0.98,
+      "evidence": [
+        "ISBN 978-91-7753-446-4 (print)",
+        "ISBN 978-91-7753-447-1 (web)",
+        "ISBN 978-91-7753-446-4"
+      ]
+    },
+    "issn": {
+      "value": [
+        "0280–5316",
+        "0280–5316"
+      ],
+      "confidence": 0.98,
+      "evidence": [
+        "ISSN 0280–5316",
+        "ISSN 0280–5316"
+      ]
+    },
+    "abstract": {
+      "value": "Proportional-integral-derivative (PID) controllers are very common in the process\nindustry. In a regular factory there may be hundreds or thousands of them in use.\nEach of these controllers needs to be tuned, and even though the PID controller\nis simple, tuning the controllers still requires several hours of work and adequate\nknowledge in order to achieve a desired performance. Because of that, many of the\noperating PID controllers today are poorly tuned or even running in manual mode.\nMethods for tuning the controllers in an automated fashion are therefore highly\nbeneﬁcial, and the relay autotuner, that was introduced on the market in the 1980’s,\nhas been listed as one of the great success stories of control.\nThe technology development since the 1980’s, both concerning PID control and\navailable computing power, gives opportunities for improvements of the autotuner.\nIn this thesis three new autotuners are presented. They are all based on asymmetric\nrelay feedback tests, providing process excitation at the frequency intervals relevant\nfor PID control. One of the proposed autotuners is similar to the classic relay\nautotuner, but provides low-order models from which the controllers are tuned by\nsimple formulas. The second autotuner uses the data from a very short relay test\nas input to an optimization method. This method provides more accurate model\nestimations, but to the cost of more computing. The controller is then tuned by\nanother optimization method, using the estimated model as input. The principle of\nthe third autotuner is similar to the second one, but it is used to tune multivariable\nPID controllers for interacting processes. In this case a relay feedback experiment is\nperformed on all loops simultaneously, and the data is used to identify the process\ntransfer function matrix. All of the proposed autotuners strive to be user-friendly\nand practically applicable.\nEvaluation of the three autotuning strategies are done both through simulation\nexamples and on experimental processes. The developed autotuners are also com-\npared to commercially available ones, and the study shows that an upgrade of the\nindustry standard to the newly available autotuners will yield a signiﬁcant perfor-\nmance improvement.",
+      "confidence": 0.92,
+      "evidence": [
+        "Abstract",
+        "Proportional-integral-derivative (PID) controllers are very common in the process"
+      ]
+    },
+    "keywords": {
+      "value": [
+        "Asymmetric Relay Autotuning",
+        "PID Control",
+        "Practical features"
+      ],
+      "confidence": 0.95,
+      "evidence": [
+        "Keywords: Asymmetric Relay Autotuning, PID Control, Practical features,"
+      ]
+    },
+    "language": {
+      "value": "en",
+      "confidence": 0.99,
+      "evidence": [
+        "marker_counts en=2616 sv=167"
+      ]
+    },
+    "word_count": {
+      "value": 58171,
+      "confidence": 1.0,
+      "evidence": [
+        "regex word tokenization"
+      ]
+    },
+    "character_count": {
+      "value": 340543,
+      "confidence": 1.0,
+      "evidence": [
+        "character length after normalization"
+      ]
+    },
+    "table_of_contents": {
+      "value": [
+        {
+          "level": 1,
+          "id": null,
+          "title": "Nomenclature",
+          "page": 11
+        },
+        {
+          "level": 1,
+          "id": "1",
+          "title": "Introduction",
+          "page": 13
+        },
+        {
+          "level": 2,
+          "id": "1.1",
+          "title": "Motivation . . . . . . . . . . . . . . . . . . . . . . . . . . . . .",
+          "page": 13
+        },
+        {
+          "level": 2,
+          "id": "1.2",
+          "title": "Aim of Thesis . . . . . . . . . . . . . . . . . . . . . . . . . . .",
+          "page": 13
+        },
+        {
+          "level": 2,
+          "id": "1.3",
+          "title": "Contents and Contributions of the Thesis . . . . . . . . . . . . .",
+          "page": 14
+        },
+        {
+          "level": 2,
+          "id": "1.4",
+          "title": "Delimitations . . . . . . . . . . . . . . . . . . . . . . . . . . . .",
+          "page": 17
+        },
+        {
+          "level": 1,
+          "id": "2",
+          "title": "Background",
+          "page": 19
+        },
+        {
+          "level": 2,
+          "id": "2.1",
+          "title": "Process Control",
+          "page": null
+        },
+        {
+          "level": 2,
+          "id": "2.2",
+          "title": "PID Control . . . . . . . . . . . . . . . . . . . . . . . . . . . .",
+          "page": 21
+        },
+        {
+          "level": 2,
+          "id": "2.3",
+          "title": "Modeling . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .",
+          "page": 22
+        },
+        {
+          "level": 2,
+          "id": "2.4",
+          "title": "PID Tuning . . . . . . . . . . . . . . . . . . . . . . . . . . . . .",
+          "page": 25
+        },
+        {
+          "level": 2,
+          "id": "2.5",
+          "title": "Automatic Tuning . . . . . . . . . . . . . . . . . . . . . . . . .",
+          "page": 28
+        },
+        {
+          "level": 2,
+          "id": "2.6",
+          "title": "The Relay Autotuner . . . . . . . . . . . . . . . . . . . . . . . .",
+          "page": 32
+        },
+        {
+          "level": 1,
+          "id": "3",
+          "title": "Three Versions of the Autotuner",
+          "page": 39
+        },
+        {
+          "level": 2,
+          "id": "3.1",
+          "title": "Introduction . . . . . . . . . . . . . . . . . . . . . . . . . . . .",
+          "page": 39
+        },
+        {
+          "level": 2,
+          "id": "3.2",
+          "title": "The τ-tuner",
+          "page": null
+        },
+        {
+          "level": 2,
+          "id": "3.3",
+          "title": "The NOMAD Autotuner . . . . . . . . . . . . . . . . . . . . . .",
+          "page": 41
+        },
+        {
+          "level": 2,
+          "id": "3.4",
+          "title": "The Multi-NOMAD Autotuner",
+          "page": null
+        },
+        {
+          "level": 2,
+          "id": "3.5",
+          "title": "Why Three Autotuners? . . . . . . . . . . . . . . . . . . . . . .",
+          "page": 43
+        },
+        {
+          "level": 2,
+          "id": "3.6",
+          "title": "Additional Remarks . . . . . . . . . . . . . . . . . . . . . . . .",
+          "page": 45
+        },
+        {
+          "level": 1,
+          "id": "4",
+          "title": "Future Work",
+          "page": 48
+        },
+        {
+          "level": 1,
+          "id": null,
+          "title": "Bibliography",
+          "page": null
+        }
+      ],
+      "confidence": 0.82,
+      "evidence": [
+        "Contents section parsed"
+      ]
+    },
+    "chapter_count": {
+      "value": 4,
+      "confidence": 0.85,
+      "evidence": [
+        "counted 4 level-1 numbered entries in TOC"
+      ]
+    },
+    "section_count": {
+      "value": 16,
+      "confidence": 0.85,
+      "evidence": [
+        "counted 16 level-2 entries in TOC"
+      ]
+    },
+    "references_section_present": {
+      "value": true,
+      "confidence": 0.98,
+      "evidence": [
+        "Found heading(s) at lines: 215, 2023, 2073, 2115, 2156"
+      ]
+    },
+    "reference_count_estimate": {
+      "value": 58,
+      "confidence": 0.8,
+      "evidence": [
+        "section@line2023: numbered=9, author_year=58",
+        "section@line2073: numbered=9, author_year=53",
+        "section@line2115: numbered=10, author_year=38",
+        "section@line2156: numbered=8, author_year=25"
+      ]
+    },
+    "supervisors": {
+      "value": [
+        "Tore Hägglund",
+        "Karl Johan Åström",
+        "Kristian Soltesz"
+      ],
+      "confidence": 0.9,
+      "evidence": [
+        "providing a really inspiring and delightful working environment. My supervisors Tore Hägglund, Karl Johan Åström and Kristian Soltesz are worth a lot of thanks. It is every PhD student’s dream to have a supervisor that is truly interested in her/his research, enthusiastic and available for questions and discussions. I do not know"
+      ]
+    },
+    "ai_extraction": {
+      "enabled": true,
+      "model": "gpt-5-nano",
+      "input_chars": 12000,
+      "input_tokens": 3046,
+      "output_tokens": 320
+    }
+  }
+}
