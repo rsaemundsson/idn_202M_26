@@ -1,6 +1,0 @@
-month,project,turns,input_tokens,cached_input_tokens,output_tokens,reasoning_output_tokens,total_tokens,estimated_cost_usd
-2025-12,Backgammon_RL,599,16328904,12911232,234205,175424,16563109,91.613211
-2026-02,LTH_SAMPLE_TEXT,24,567935,482816,17103,4487,585038,3.337628
-2026-02,Technological innovation,2,17605,16512,163,93,17768,0.098726
-2026-02,Technological_innovation,8,74254,66688,1321,572,75575,0.424429
-2026-02,bin,3,26578,24192,349,169,26927,0.150221
