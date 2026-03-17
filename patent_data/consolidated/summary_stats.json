@@ -1,0 +1,38 @@
+{
+  "total_patents": 97519,
+  "by_chemistry": {
+    "other": 66995,
+    "li-ion": 12597,
+    "lithium-sulfur": 7720,
+    "solid-state": 6184,
+    "flow-battery": 1431,
+    "lithium-air": 1006,
+    "lead-acid": 832,
+    "sodium-ion": 748,
+    "zinc-ion": 6
+  },
+  "chemistry_sources": {
+    "original": 66995,
+    "cpc": 27856,
+    "regex_title_abstract": 2668
+  },
+  "avg_completeness": 0.40006870456013705,
+  "filing_year_range": [
+    1949,
+    2025
+  ],
+  "top_assignees": {
+    "SAMSUNG ELECTRONICS CO., LTD.": 5482,
+    "TOYOTA JIDOSHA KABUSHIKI KAISHA": 4361,
+    "LG CHEM, LTD.": 2941,
+    "HONDA MOTOR CO., LTD.": 2183,
+    "LG ENERGY SOLUTION, LTD.": 2086,
+    "GM GLOBAL TECHNOLOGY OPERATIONS LLC": 1837,
+    "HYUNDAI MOTOR COMPANY": 1590,
+    "SANYO ELECTRIC CO., LTD.": 1416,
+    "Robert Bosch GmbH": 1374,
+    "Sumitomo Electric Industries, Ltd.": 1368
+  },
+  "unique_cpc_codes": 25761,
+  "other_pct": 68.7
+}

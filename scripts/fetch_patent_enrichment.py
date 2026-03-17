@@ -1,252 +1,351 @@
 #!/usr/bin/env python3
-"""Fetch enrichment data from the PatentsView API for all US patents.
+"""Fetch enrichment data from PatentsView bulk TSV downloads.
 
-Queries the free, keyless PatentsView API in batches of 1,000 to fetch:
-- CPC codes, abstracts, filing dates, inventors, citation counts
+Downloads bulk TSV files from PatentsView's S3 bucket and filters for our
+battery patent IDs. This replaces the old API approach (discontinued May 2025).
+
+Bulk files downloaded:
+  - g_cpc_current.tsv      (CPC classifications — critical for chemistry)
+  - g_application.tsv       (filing dates)
+  - g_patent_abstract.tsv   (abstracts — for regex classification fallback)
+  - g_assignee_disambiguated.tsv  (assignee organizations)
+  - g_inventor_disambiguated.tsv  (inventor names)
 
 Usage:
-    python3 scripts/fetch_patent_enrichment.py
-    python3 scripts/fetch_patent_enrichment.py --resume          # resume from checkpoint
-    python3 scripts/fetch_patent_enrichment.py --batch-size 500  # smaller batches
-    python3 scripts/fetch_patent_enrichment.py --dry-run         # preview without fetching
+    python3 scripts/fetch_patent_enrichment.py                  # download + process all
+    python3 scripts/fetch_patent_enrichment.py --skip-download  # process already-downloaded TSVs
+    python3 scripts/fetch_patent_enrichment.py --dry-run        # preview without downloading
+    python3 scripts/fetch_patent_enrichment.py --tables cpc application  # specific tables only
 
 Output: patent_data/enrichment/patentsview_enrichment.jsonl
 """
 
 import argparse
 import csv
+import io
 import json
 import re
+import subprocess
 import sys
-import time
+import zipfile
+from collections import defaultdict
 from pathlib import Path
-
-try:
-    import urllib.request
-    import urllib.error
-except ImportError:
-    pass
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 PATENT_CSV = PROJECT_ROOT / "patent_data" / "consolidated" / "all_patents.csv"
 ENRICHMENT_DIR = PROJECT_ROOT / "patent_data" / "enrichment"
 OUTPUT_FILE = ENRICHMENT_DIR / "patentsview_enrichment.jsonl"
-CHECKPOINT_FILE = ENRICHMENT_DIR / "fetch_checkpoint.json"
+DOWNLOAD_DIR = PROJECT_ROOT / "patent_data" / "uspto_raw"
 
 # Increase CSV field size limit
 csv.field_size_limit(sys.maxsize)
 
-PATENTSVIEW_API = "https://api.patentsview.org/patents/query"
+# PatentsView bulk TSV files on S3
+S3_BASE = "https://s3.amazonaws.com/data.patentsview.org/download"
 
-# Fields to request from PatentsView
-API_FIELDS = [
-    "patent_id",
-    "patent_abstract",
-    "patent_date",
-    "app_date",
-    "patent_title",
-    "cpc_current",
-    "inventor",
-    "assignee",
-    "citedby_patent_count",
-    "cited_patent_count",
-]
+BULK_TABLES = {
+    "cpc": {
+        "file": "g_cpc_current.tsv.zip",
+        "description": "CPC classifications (495 MB)",
+        "key_col": "patent_id",
+        "value_cols": ["cpc_group", "cpc_type", "cpc_sequence"],
+        "multi_row": True,  # multiple CPC codes per patent
+    },
+    "application": {
+        "file": "g_application.tsv.zip",
+        "description": "Application/filing dates (71 MB)",
+        "key_col": "patent_id",
+        "value_cols": ["filing_date"],
+        "multi_row": False,
+    },
+    "abstract": {
+        "file": "g_patent_abstract.tsv.zip",
+        "description": "Patent abstracts (1.7 GB)",
+        "key_col": "patent_id",
+        "value_cols": ["patent_abstract"],
+        "multi_row": False,
+    },
+    "assignee": {
+        "file": "g_assignee_disambiguated.tsv.zip",
+        "description": "Assignee organizations (359 MB)",
+        "key_col": "patent_id",
+        "value_cols": ["disambig_assignee_organization", "assignee_sequence"],
+        "multi_row": True,
+    },
+    "inventor": {
+        "file": "g_inventor_disambiguated.tsv.zip",
+        "description": "Inventor names (699 MB)",
+        "key_col": "patent_id",
+        "value_cols": [
+            "disambig_inventor_name_first", "disambig_inventor_name_last",
+            "inventor_sequence",
+        ],
+        "multi_row": True,
+    },
+}
 
 
 def strip_patent_id(patent_number: str) -> str | None:
-    """Convert e.g. US10000038B2 -> 10000038 for PatentsView API."""
+    """Convert e.g. US10000038B2 -> 10000038 for PatentsView lookup."""
     if not patent_number.startswith("US"):
         return None
-    # Remove US prefix and kind code (letter+digit suffix)
     m = re.match(r"^US(\d+)", patent_number)
     return m.group(1) if m else None
 
 
-def load_patent_ids() -> list[str]:
+def load_patent_ids() -> set[str]:
     """Load all US patent IDs from the consolidated CSV."""
-    ids = []
+    ids = set()
     with open(PATENT_CSV, "r", encoding="utf-8", errors="replace") as f:
         reader = csv.DictReader(f)
         for row in reader:
             pn = row.get("patent_number", "")
             pid = strip_patent_id(pn)
             if pid:
-                ids.append(pid)
+                ids.add(pid)
     return ids
 
 
-def load_checkpoint() -> dict:
-    """Load checkpoint with last completed batch index."""
-    if CHECKPOINT_FILE.exists():
-        with open(CHECKPOINT_FILE) as f:
-            return json.load(f)
-    return {"last_batch": -1, "total_fetched": 0, "errors": 0}
+def download_table(table_name: str, force: bool = False) -> Path:
+    """Download a bulk TSV zip from S3 if not already present."""
+    config = BULK_TABLES[table_name]
+    zip_path = DOWNLOAD_DIR / config["file"]
+
+    if zip_path.exists() and not force:
+        size_mb = zip_path.stat().st_size / 1_000_000
+        print(f"  Already downloaded: {zip_path.name} ({size_mb:.0f} MB)")
+        return zip_path
+
+    url = f"{S3_BASE}/{config['file']}"
+    print(f"  Downloading {config['file']} ({config['description']})...")
+    print(f"    URL: {url}")
+
+    try:
+        subprocess.run(
+            ["curl", "-#", "-o", str(zip_path), url],
+            check=True,
+            timeout=1800,  # 30 min max
+        )
+        size_mb = zip_path.stat().st_size / 1_000_000
+        print(f"    Done: {size_mb:.0f} MB")
+    except subprocess.CalledProcessError as e:
+        print(f"    Download failed: {e}")
+        if zip_path.exists():
+            zip_path.unlink()
+        raise
+    except subprocess.TimeoutExpired:
+        print("    Download timed out after 30 minutes")
+        if zip_path.exists():
+            zip_path.unlink()
+        raise
+
+    return zip_path
 
 
-def save_checkpoint(checkpoint: dict):
-    with open(CHECKPOINT_FILE, "w") as f:
-        json.dump(checkpoint, f, indent=2)
+def stream_tsv_from_zip(zip_path: Path, patent_ids: set[str],
+                        table_name: str) -> dict:
+    """Stream through a zipped TSV, keeping only rows matching our patent IDs.
+
+    Returns a dict of {patent_id: data} where data structure depends on table.
+    """
+    config = BULK_TABLES[table_name]
+    key_col = config["key_col"]
+    value_cols = config["value_cols"]
+    multi_row = config["multi_row"]
+
+    results = defaultdict(list) if multi_row else {}
+    matched = 0
+    total = 0
+
+    print(f"  Processing {zip_path.name}...", flush=True)
+
+    with zipfile.ZipFile(zip_path) as zf:
+        tsv_name = zf.namelist()[0]
+        with zf.open(tsv_name) as raw:
+            reader = csv.DictReader(
+                io.TextIOWrapper(raw, encoding="utf-8", errors="replace"),
+                delimiter="\t",
+                quotechar='"',
+            )
+            for row in reader:
+                total += 1
+                if total % 5_000_000 == 0:
+                    print(f"    ...{total:,} rows scanned, {matched:,} matched", flush=True)
+
+                pid = row.get(key_col, "").strip('"')
+                if pid not in patent_ids:
+                    continue
+
+                matched += 1
+                extracted = {col: row.get(col, "").strip('"') for col in value_cols}
+
+                if multi_row:
+                    results[pid].append(extracted)
+                else:
+                    results[pid] = extracted
+
+    print(f"    Scanned {total:,} rows, matched {matched:,} for our patents")
+    return dict(results)
 
 
-def query_patentsview(patent_ids: list[str], retries: int = 3) -> list[dict]:
-    """Query PatentsView API for a batch of patent IDs."""
-    payload = {
-        "q": {"patent_id": patent_ids},
-        "f": API_FIELDS,
-        "o": {"per_page": len(patent_ids)},
-    }
+def merge_enrichment(patent_ids: set[str], cpc_data: dict, app_data: dict,
+                     abstract_data: dict, assignee_data: dict,
+                     inventor_data: dict) -> list[dict]:
+    """Merge all enrichment data into one record per patent."""
+    records = []
 
-    data = json.dumps(payload).encode("utf-8")
-    headers = {
-        "Content-Type": "application/json",
-        "User-Agent": "UniversityOfIceland-IDN202M/1.0",
-    }
+    for pid in sorted(patent_ids):
+        record = {"patent_id": pid}
 
-    for attempt in range(retries):
-        try:
-            req = urllib.request.Request(PATENTSVIEW_API, data=data, headers=headers)
-            with urllib.request.urlopen(req, timeout=60) as resp:
-                result = json.loads(resp.read().decode("utf-8"))
-            return result.get("patents", [])
-        except urllib.error.HTTPError as e:
-            if e.code == 429:
-                wait = 5 * (attempt + 1)
-                print(f"    Rate limited, waiting {wait}s...")
-                time.sleep(wait)
-            elif e.code >= 500:
-                wait = 3 * (attempt + 1)
-                print(f"    Server error {e.code}, retrying in {wait}s...")
-                time.sleep(wait)
-            else:
-                print(f"    HTTP error {e.code}: {e.reason}")
-                return []
-        except Exception as e:
-            wait = 2 * (attempt + 1)
-            print(f"    Error: {e}, retrying in {wait}s...")
-            time.sleep(wait)
+        # CPC codes
+        cpc_entries = cpc_data.get(pid, [])
+        record["cpc_codes"] = [
+            e["cpc_group"] for e in cpc_entries
+            if e.get("cpc_group") and e.get("cpc_type") != "additional"
+        ]
+        # Also keep all CPC codes (including additional) for thoroughness
+        record["cpc_codes_all"] = [
+            e["cpc_group"] for e in cpc_entries if e.get("cpc_group")
+        ]
 
-    return []
+        # Filing date
+        app = app_data.get(pid, {})
+        filing_date = app.get("filing_date", "")
+        if filing_date and not filing_date.startswith("1074"):  # bad data sentinel
+            record["filing_date"] = filing_date
 
+        # Abstract
+        abstract_entry = abstract_data.get(pid, {})
+        abstract = abstract_entry.get("patent_abstract", "")
+        if abstract:
+            record["abstract"] = abstract
 
-def flatten_patent(raw: dict) -> dict:
-    """Flatten PatentsView API response into our enrichment format."""
-    result = {
-        "patent_id": raw.get("patent_id", ""),
-        "abstract": raw.get("patent_abstract", ""),
-        "grant_date": raw.get("patent_date", ""),
-        "filing_date": raw.get("app_date", ""),
-        "title": raw.get("patent_title", ""),
-    }
+        # Assignees
+        assignee_entries = assignee_data.get(pid, [])
+        assignees = [
+            e["disambig_assignee_organization"]
+            for e in assignee_entries
+            if e.get("disambig_assignee_organization")
+        ]
+        if assignees:
+            record["assignees"] = assignees
 
-    # CPC codes
-    cpc_list = raw.get("cpc_current") or []
-    result["cpc_codes"] = [
-        c.get("cpc_group_id", "") for c in cpc_list if c.get("cpc_group_id")
-    ]
+        # Inventors
+        inventor_entries = inventor_data.get(pid, [])
+        inventors = [
+            f"{e.get('disambig_inventor_name_first', '')} {e.get('disambig_inventor_name_last', '')}".strip()
+            for e in inventor_entries
+            if e.get("disambig_inventor_name_first") or e.get("disambig_inventor_name_last")
+        ]
+        if inventors:
+            record["inventors"] = inventors
 
-    # Inventors
-    inventors = raw.get("inventor") or []
-    result["inventors"] = [
-        f"{inv.get('inventor_first_name', '')} {inv.get('inventor_last_name', '')}".strip()
-        for inv in inventors
-        if inv.get("inventor_first_name") or inv.get("inventor_last_name")
-    ]
+        # Only write records that have at least some enrichment data
+        if len(record) > 1:
+            records.append(record)
 
-    # Assignees
-    assignees = raw.get("assignee") or []
-    result["assignees"] = [
-        a.get("assignee_organization", "")
-        for a in assignees
-        if a.get("assignee_organization")
-    ]
-
-    # Citations
-    result["cited_by_count"] = raw.get("citedby_patent_count")
-    result["cites_count"] = raw.get("cited_patent_count")
-
-    return result
+    return records
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Fetch PatentsView enrichment data")
-    parser.add_argument("--resume", action="store_true", help="Resume from checkpoint")
-    parser.add_argument("--batch-size", type=int, default=1000, help="Patents per API call")
-    parser.add_argument("--dry-run", action="store_true", help="Preview without fetching")
-    parser.add_argument("--max-batches", type=int, default=0, help="Stop after N batches (0=all)")
+    parser = argparse.ArgumentParser(
+        description="Fetch PatentsView bulk TSV data for battery patent enrichment"
+    )
+    parser.add_argument("--skip-download", action="store_true",
+                        help="Skip downloading, process already-downloaded TSVs")
+    parser.add_argument("--dry-run", action="store_true",
+                        help="Preview what would be downloaded")
+    parser.add_argument("--tables", nargs="+",
+                        default=list(BULK_TABLES.keys()),
+                        choices=list(BULK_TABLES.keys()),
+                        help="Which tables to download/process (default: all)")
+    parser.add_argument("--force-download", action="store_true",
+                        help="Re-download even if files exist")
     args = parser.parse_args()
 
     ENRICHMENT_DIR.mkdir(parents=True, exist_ok=True)
+    DOWNLOAD_DIR.mkdir(parents=True, exist_ok=True)
 
-    # Load patent IDs
+    # Load our patent IDs
     print("Loading patent IDs from CSV...")
-    all_ids = load_patent_ids()
-    print(f"Found {len(all_ids)} US patent IDs")
-
-    # Deduplicate
-    all_ids = list(dict.fromkeys(all_ids))
-    print(f"After dedup: {len(all_ids)} unique IDs")
-
-    # Create batches
-    batches = [all_ids[i:i + args.batch_size] for i in range(0, len(all_ids), args.batch_size)]
-    print(f"Batches: {len(batches)} (size {args.batch_size})")
+    patent_ids = load_patent_ids()
+    print(f"Found {len(patent_ids):,} unique US patent IDs to enrich")
 
     if args.dry_run:
-        print(f"\nDry run — would fetch {len(batches)} batches")
-        print(f"Sample IDs: {all_ids[:5]}")
-        print(f"Estimated time: ~{len(batches) * 1.5 / 60:.0f} minutes at 1 req/sec")
+        print(f"\nDry run — would download and process:")
+        for name in args.tables:
+            config = BULK_TABLES[name]
+            print(f"  {config['file']}: {config['description']}")
+        print(f"\nWould filter for {len(patent_ids):,} patent IDs")
+        print(f"Output: {OUTPUT_FILE}")
         return
 
-    # Resume support
-    checkpoint = load_checkpoint() if args.resume else {"last_batch": -1, "total_fetched": 0, "errors": 0}
-    start_batch = checkpoint["last_batch"] + 1
+    # Step 1: Download bulk TSV files
+    if not args.skip_download:
+        print(f"\n{'='*60}")
+        print("Step 1: Downloading PatentsView bulk TSV files")
+        print(f"{'='*60}")
+        for name in args.tables:
+            download_table(name, force=args.force_download)
 
-    if start_batch > 0:
-        print(f"Resuming from batch {start_batch} ({checkpoint['total_fetched']} already fetched)")
+    # Step 2: Process each table
+    print(f"\n{'='*60}")
+    print("Step 2: Filtering bulk data for our patent IDs")
+    print(f"{'='*60}")
 
-    # Open output file in append mode if resuming, write mode if fresh
-    mode = "a" if args.resume and start_batch > 0 else "w"
-    out_fh = open(OUTPUT_FILE, mode, encoding="utf-8")
+    cpc_data = {}
+    app_data = {}
+    abstract_data = {}
+    assignee_data = {}
+    inventor_data = {}
 
-    total_fetched = checkpoint["total_fetched"]
-    errors = checkpoint["errors"]
+    for name in args.tables:
+        config = BULK_TABLES[name]
+        zip_path = DOWNLOAD_DIR / config["file"]
+        if not zip_path.exists():
+            print(f"  Skipping {name}: {zip_path.name} not found")
+            continue
 
-    try:
-        for batch_idx in range(start_batch, len(batches)):
-            if args.max_batches and (batch_idx - start_batch) >= args.max_batches:
-                print(f"\nStopped after {args.max_batches} batches (--max-batches)")
-                break
+        data = stream_tsv_from_zip(zip_path, patent_ids, name)
 
-            batch = batches[batch_idx]
-            print(f"Batch {batch_idx + 1}/{len(batches)} ({len(batch)} IDs)...", end=" ", flush=True)
+        if name == "cpc":
+            cpc_data = data
+        elif name == "application":
+            app_data = data
+        elif name == "abstract":
+            abstract_data = data
+        elif name == "assignee":
+            assignee_data = data
+        elif name == "inventor":
+            inventor_data = data
 
-            patents = query_patentsview(batch)
+    # Step 3: Merge and write output
+    print(f"\n{'='*60}")
+    print("Step 3: Merging enrichment data")
+    print(f"{'='*60}")
 
-            if patents:
-                for raw in patents:
-                    record = flatten_patent(raw)
-                    out_fh.write(json.dumps(record, ensure_ascii=False) + "\n")
-                total_fetched += len(patents)
-                print(f"got {len(patents)} results (total: {total_fetched})")
-            else:
-                errors += 1
-                print(f"EMPTY (errors: {errors})")
+    records = merge_enrichment(
+        patent_ids, cpc_data, app_data, abstract_data,
+        assignee_data, inventor_data
+    )
 
-            # Update checkpoint
-            checkpoint = {"last_batch": batch_idx, "total_fetched": total_fetched, "errors": errors}
-            save_checkpoint(checkpoint)
+    with open(OUTPUT_FILE, "w", encoding="utf-8") as f:
+        for record in records:
+            f.write(json.dumps(record, ensure_ascii=False) + "\n")
 
-            # Rate limit: 1 request per second
-            time.sleep(1)
+    # Summary
+    has_cpc = sum(1 for r in records if r.get("cpc_codes"))
+    has_abstract = sum(1 for r in records if r.get("abstract"))
+    has_filing = sum(1 for r in records if r.get("filing_date"))
+    has_assignee = sum(1 for r in records if r.get("assignees"))
+    has_inventor = sum(1 for r in records if r.get("inventors"))
 
-    except KeyboardInterrupt:
-        print(f"\n\nInterrupted. Progress saved at batch {checkpoint['last_batch'] + 1}")
-    finally:
-        out_fh.close()
-
-    print(f"\nDone!")
-    print(f"  Total records fetched: {total_fetched}")
-    print(f"  Errors: {errors}")
-    print(f"  Output: {OUTPUT_FILE}")
+    print(f"\nDone! Wrote {len(records):,} enrichment records to {OUTPUT_FILE}")
+    print(f"  With CPC codes:  {has_cpc:,} ({100*has_cpc/max(len(records),1):.1f}%)")
+    print(f"  With abstracts:  {has_abstract:,} ({100*has_abstract/max(len(records),1):.1f}%)")
+    print(f"  With filing date: {has_filing:,} ({100*has_filing/max(len(records),1):.1f}%)")
+    print(f"  With assignees:  {has_assignee:,} ({100*has_assignee/max(len(records),1):.1f}%)")
+    print(f"  With inventors:  {has_inventor:,} ({100*has_inventor/max(len(records),1):.1f}%)")
 
 
 if __name__ == "__main__":
