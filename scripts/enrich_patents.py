@@ -1,0 +1,472 @@
+#!/usr/bin/env python3
+"""Merge PatentsView + PATENTSCOPE enrichment data and reclassify chemistry using CPC codes.
+
+Reads:
+  - patent_data/consolidated/all_patents.csv (base data)
+  - patent_data/enrichment/patentsview_enrichment.jsonl (PatentsView API enrichment)
+  - patent_data/enrichment/patentscope_enrichment.jsonl (WIPO PATENTSCOPE enrichment)
+
+Outputs:
+  - patent_data/enrichment/enriched_all_patents.csv (full enriched dataset)
+  - patent_data/consolidated/summary_stats.json (updated stats)
+
+Usage:
+    python3 scripts/enrich_patents.py
+    python3 scripts/enrich_patents.py --export-classified-ids patent_data/enrichment/classified_ids.txt
+    python3 scripts/enrich_patents.py --dry-run
+"""
+
+import argparse
+import csv
+import json
+import re
+import sys
+from collections import Counter, defaultdict
+from pathlib import Path
+
+# Increase CSV field size limit
+csv.field_size_limit(sys.maxsize)
+
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
+PATENT_CSV = PROJECT_ROOT / "patent_data" / "consolidated" / "all_patents.csv"
+ENRICHMENT_JSONL = PROJECT_ROOT / "patent_data" / "enrichment" / "patentsview_enrichment.jsonl"
+PATENTSCOPE_JSONL = PROJECT_ROOT / "patent_data" / "enrichment" / "patentscope_enrichment.jsonl"
+ENRICHMENT_DIR = PROJECT_ROOT / "patent_data" / "enrichment"
+CONSOLIDATED_DIR = PROJECT_ROOT / "patent_data" / "consolidated"
+OUTPUT_CSV = ENRICHMENT_DIR / "enriched_all_patents.csv"
+
+# Schema fields (same as parse_uspto_tsv.py)
+SCHEMA_FIELDS = [
+    "chemistry", "patent_number", "title", "abstract", "inventors",
+    "assignees", "filing_date", "publication_date", "grant_date",
+    "priority_date", "cpc_classifications", "ipc_classifications",
+    "forward_citations_count", "backward_citations_count", "cited_patents",
+    "legal_status", "family_members", "claims_count", "independent_claims",
+    "description_excerpt",
+]
+
+# -------------------------------------------------------------------------
+# CPC → Chemistry mapping (examiner-assigned, high reliability)
+# -------------------------------------------------------------------------
+CPC_CHEMISTRY_MAP = [
+    # Order matters: more specific prefixes first
+    ("solid-state", ["H01M10/0562", "H01M10/0563", "H01M10/0565"]),
+    ("lithium-sulfur", ["H01M10/054", "H01M4/58"]),
+    ("lithium-air", ["H01M12/06"]),
+    ("sodium-ion", ["H01M10/39"]),
+    ("lead-acid", ["H01M10/06"]),
+    ("flow-battery", ["H01M8/18"]),
+    ("li-ion", ["H01M10/052"]),  # Broad li-ion last to avoid overriding specifics
+]
+
+# Title+abstract regex patterns (reuse from parse_uspto_tsv.py)
+CHEMISTRY_PATTERNS = [
+    ("li-ion", [
+        r"li[\-\s]?ion", r"lithium[\-\s]?ion", r"LiCoO2", r"LiFePO4",
+        r"NMC", r"NCA", r"lithium[\-\s]?cobalt", r"lithium[\-\s]?iron[\-\s]?phosphate",
+        r"lithium[\-\s]?manganese", r"lithium[\-\s]?nickel",
+    ]),
+    ("solid-state", [
+        r"solid[\-\s]?state[\s]*(battery|electrolyte|cell)",
+        r"solid electrolyte", r"LLZO", r"garnet[\s]*electrolyte",
+        r"sulfide[\s]*electrolyte", r"ceramic[\s]*electrolyte",
+        r"polymer[\s]*electrolyte",
+    ]),
+    ("sodium-ion", [
+        r"sodium[\-\s]?ion", r"Na[\-\s]?ion", r"Na\-ion",
+    ]),
+    ("lithium-sulfur", [
+        r"lithium[\-\s]?sulf", r"Li[\-\s]?S[\s]*(battery|cell)",
+        r"Li2S", r"polysulfide",
+    ]),
+    ("lithium-air", [
+        r"lithium[\-\s]?air", r"Li[\-\s]?air", r"lithium[\-\s]?oxygen",
+        r"Li[\-\s]?O2",
+    ]),
+    ("flow-battery", [
+        r"flow[\s]*battery", r"redox[\s]*flow", r"vanadium[\s]*redox",
+    ]),
+    ("zinc-ion", [
+        r"zinc[\-\s]?ion", r"Zn[\-\s]?ion",
+    ]),
+    ("lead-acid", [
+        r"lead[\-\s]?acid",
+    ]),
+]
+
+
+def classify_by_cpc(cpc_codes: list[str]) -> str | None:
+    """Classify chemistry from CPC codes. Returns chemistry name or None."""
+    if not cpc_codes:
+        return None
+    for chemistry, prefixes in CPC_CHEMISTRY_MAP:
+        for code in cpc_codes:
+            # Normalize: remove spaces, compare prefix
+            code_clean = code.replace(" ", "")
+            for prefix in prefixes:
+                if code_clean.startswith(prefix):
+                    return chemistry
+    return None
+
+
+def classify_by_regex(title: str, abstract: str = "") -> str | None:
+    """Classify chemistry from title+abstract regex. Returns chemistry or None."""
+    text = f"{title} {abstract}".lower()
+    for chem_name, patterns in CHEMISTRY_PATTERNS:
+        for pat in patterns:
+            if re.search(pat, text, re.IGNORECASE):
+                return chem_name
+    return None
+
+
+def strip_patent_id(patent_number: str) -> str:
+    """Convert US10000038B2 -> 10000038 for matching with PatentsView data."""
+    m = re.match(r"^US(\d+)", patent_number)
+    return m.group(1) if m else patent_number
+
+
+def load_enrichment_data() -> dict[str, dict]:
+    """Load PatentsView enrichment JSONL into a dict keyed by patent_id."""
+    enrichment = {}
+    if not ENRICHMENT_JSONL.exists():
+        print(f"Warning: {ENRICHMENT_JSONL} not found. Run fetch_patent_enrichment.py first.")
+        return enrichment
+    with open(ENRICHMENT_JSONL, "r", encoding="utf-8") as f:
+        for line in f:
+            line = line.strip()
+            if not line:
+                continue
+            try:
+                record = json.loads(line)
+                pid = record.get("patent_id", "")
+                if pid:
+                    enrichment[pid] = record
+            except json.JSONDecodeError:
+                continue
+    return enrichment
+
+
+def load_patentscope_data() -> dict[str, dict]:
+    """Load PATENTSCOPE enrichment JSONL into a dict keyed by patent_id."""
+    enrichment = {}
+    if not PATENTSCOPE_JSONL.exists():
+        return enrichment
+    with open(PATENTSCOPE_JSONL, "r", encoding="utf-8") as f:
+        for line in f:
+            line = line.strip()
+            if not line:
+                continue
+            try:
+                record = json.loads(line)
+                pid = record.get("patent_id", "")
+                if pid:
+                    enrichment[pid] = record
+            except json.JSONDecodeError:
+                continue
+    return enrichment
+
+
+def load_base_patents() -> list[dict]:
+    """Load base patent data from consolidated CSV."""
+    patents = []
+    with open(PATENT_CSV, "r", encoding="utf-8", errors="replace") as f:
+        reader = csv.DictReader(f)
+        for row in reader:
+            patents.append(dict(row))
+    return patents
+
+
+def merge_and_classify(patents: list[dict], enrichment: dict[str, dict],
+                       patentscope: dict[str, dict] | None = None) -> list[dict]:
+    """Merge enrichment data (PatentsView + PATENTSCOPE) and reclassify chemistry."""
+    if patentscope is None:
+        patentscope = {}
+
+    stats = {
+        "total": 0,
+        "enriched": 0,
+        "patentscope_enriched": 0,
+        "cpc_classified": 0,
+        "regex_reclassified": 0,
+        "kept_original": 0,
+        "still_other": 0,
+    }
+
+    enriched_patents = []
+
+    for patent in patents:
+        stats["total"] += 1
+        pn = patent.get("patent_number", "")
+        pid = strip_patent_id(pn)
+
+        # Merge enrichment fields
+        enrich = enrichment.get(pid, {})
+        if enrich:
+            stats["enriched"] += 1
+
+            # Fill missing abstract
+            if not patent.get("abstract") and enrich.get("abstract"):
+                patent["abstract"] = enrich["abstract"]
+
+            # Fill missing filing_date
+            if not patent.get("filing_date") and enrich.get("filing_date"):
+                patent["filing_date"] = enrich["filing_date"]
+
+            # Fill missing inventors
+            if not patent.get("inventors") and enrich.get("inventors"):
+                inv = enrich["inventors"]
+                patent["inventors"] = "; ".join(inv) if isinstance(inv, list) else inv
+
+            # Merge CPC codes
+            existing_cpc = patent.get("cpc_classifications", "")
+            new_cpc = enrich.get("cpc_codes", [])
+            if new_cpc:
+                if existing_cpc:
+                    # Merge, dedup
+                    existing_list = [c.strip() for c in existing_cpc.split(";") if c.strip()]
+                    merged = list(dict.fromkeys(existing_list + new_cpc))
+                    patent["cpc_classifications"] = "; ".join(merged)
+                else:
+                    patent["cpc_classifications"] = "; ".join(new_cpc)
+
+            # Fill citation counts
+            if not patent.get("forward_citations_count") and enrich.get("cited_by_count") is not None:
+                patent["forward_citations_count"] = enrich["cited_by_count"]
+            if not patent.get("backward_citations_count") and enrich.get("cites_count") is not None:
+                patent["backward_citations_count"] = enrich["cites_count"]
+
+            # Fill assignees from enrichment if missing
+            if not patent.get("assignees") and enrich.get("assignees"):
+                a = enrich["assignees"]
+                patent["assignees"] = "; ".join(a) if isinstance(a, list) else a
+
+        # --- PATENTSCOPE enrichment (family members, IPC, international data) ---
+        ps_record = patentscope.get(pid) or patentscope.get(pn)
+        if ps_record:
+            stats["patentscope_enriched"] += 1
+
+            # Family members (key PATENTSCOPE value-add)
+            if not patent.get("family_members") and ps_record.get("family_members"):
+                fm = ps_record["family_members"]
+                patent["family_members"] = "; ".join(fm) if isinstance(fm, list) else fm
+
+            # IPC classifications
+            if not patent.get("ipc_classifications") and ps_record.get("ipc_classifications"):
+                ipc = ps_record["ipc_classifications"]
+                patent["ipc_classifications"] = "; ".join(ipc) if isinstance(ipc, list) else ipc
+
+            # Merge CPC codes from PATENTSCOPE
+            ps_cpc = ps_record.get("cpc_classifications", [])
+            if ps_cpc:
+                if isinstance(ps_cpc, str):
+                    ps_cpc = [c.strip() for c in ps_cpc.split(";") if c.strip()]
+                existing_cpc = patent.get("cpc_classifications", "")
+                existing_list = [c.strip() for c in existing_cpc.split(";") if c.strip()] if existing_cpc else []
+                merged = list(dict.fromkeys(existing_list + ps_cpc))
+                patent["cpc_classifications"] = "; ".join(merged)
+
+            # Fill other missing fields from PATENTSCOPE
+            for field in ["abstract", "filing_date", "priority_date", "publication_date",
+                          "legal_status", "description_excerpt"]:
+                if not patent.get(field) and ps_record.get(field):
+                    patent[field] = ps_record[field]
+
+            # Inventors from PATENTSCOPE
+            if not patent.get("inventors") and ps_record.get("inventors"):
+                inv = ps_record["inventors"]
+                patent["inventors"] = "; ".join(inv) if isinstance(inv, list) else inv
+
+            # Independent claims
+            if not patent.get("independent_claims") and ps_record.get("independent_claims"):
+                ic = ps_record["independent_claims"]
+                patent["independent_claims"] = "; ".join(ic) if isinstance(ic, list) else ic
+
+        # --- Chemistry reclassification ---
+        original_chem = patent.get("chemistry", "other")
+
+        # 1. Try CPC-based classification (highest confidence)
+        cpc_str = patent.get("cpc_classifications", "")
+        cpc_list = [c.strip() for c in cpc_str.split(";") if c.strip()] if cpc_str else []
+        cpc_chem = classify_by_cpc(cpc_list)
+
+        if cpc_chem:
+            patent["chemistry"] = cpc_chem
+            patent["chemistry_confidence"] = 0.95
+            patent["chemistry_source"] = "cpc"
+            stats["cpc_classified"] += 1
+        else:
+            # 2. Try improved regex on title + abstract
+            title = patent.get("title", "") or ""
+            abstract = patent.get("abstract", "") or ""
+            regex_chem = classify_by_regex(title, abstract)
+
+            if regex_chem:
+                patent["chemistry"] = regex_chem
+                patent["chemistry_confidence"] = 0.8
+                patent["chemistry_source"] = "regex_title_abstract"
+                if original_chem == "other":
+                    stats["regex_reclassified"] += 1
+                else:
+                    stats["kept_original"] += 1
+            else:
+                # 3. Keep original or fall back to "other"
+                patent["chemistry"] = original_chem
+                patent["chemistry_confidence"] = 0.3 if original_chem == "other" else 0.8
+                patent["chemistry_source"] = "original"
+                if original_chem == "other":
+                    stats["still_other"] += 1
+                else:
+                    stats["kept_original"] += 1
+
+        # Compute completeness
+        filled = 0
+        for f in SCHEMA_FIELDS:
+            val = patent.get(f, "")
+            if val is not None and str(val).strip():
+                filled += 1
+        patent["completeness_score"] = filled / len(SCHEMA_FIELDS)
+
+        enriched_patents.append(patent)
+
+    return enriched_patents, stats
+
+
+def build_summary_stats(patents: list[dict]) -> dict:
+    """Build summary statistics from enriched patents."""
+    chem_counter = Counter()
+    assignee_counter = Counter()
+    all_cpc = set()
+    filing_years = []
+    completeness_scores = []
+    chem_source_counter = Counter()
+
+    for p in patents:
+        chem = p.get("chemistry", "other")
+        chem_counter[chem] += 1
+        chem_source_counter[p.get("chemistry_source", "unknown")] += 1
+
+        # Assignees
+        assignees = p.get("assignees", "")
+        if assignees:
+            for a in str(assignees).split(";"):
+                a = a.strip()
+                if a:
+                    assignee_counter[a] += 1
+
+        # CPC
+        cpc_str = p.get("cpc_classifications", "")
+        if cpc_str:
+            for c in cpc_str.split(";"):
+                c = c.strip()
+                if c:
+                    all_cpc.add(c)
+
+        # Filing year
+        fd = p.get("filing_date") or p.get("grant_date") or ""
+        if fd and len(str(fd)) >= 4:
+            try:
+                filing_years.append(int(str(fd)[:4]))
+            except ValueError:
+                pass
+
+        completeness_scores.append(p.get("completeness_score", 0))
+
+    return {
+        "total_patents": len(patents),
+        "by_chemistry": dict(chem_counter.most_common()),
+        "chemistry_sources": dict(chem_source_counter.most_common()),
+        "avg_completeness": sum(completeness_scores) / len(completeness_scores) if completeness_scores else 0,
+        "filing_year_range": [min(filing_years), max(filing_years)] if filing_years else [],
+        "top_assignees": dict(Counter(assignee_counter).most_common(10)),
+        "unique_cpc_codes": len(all_cpc),
+        "other_pct": round(chem_counter.get("other", 0) / len(patents) * 100, 1) if patents else 0,
+    }
+
+
+def export_classified_ids(patents: list[dict], output_path: str):
+    """Export patent numbers for non-'other' classified patents."""
+    classified = [p["patent_number"] for p in patents if p.get("chemistry", "other") != "other"]
+    with open(output_path, "w") as f:
+        for pid in classified:
+            f.write(pid + "\n")
+    print(f"Exported {len(classified)} classified patent IDs to {output_path}")
+
+
+def main():
+    parser = argparse.ArgumentParser(description="Enrich patents with PatentsView data and reclassify chemistry")
+    parser.add_argument("--dry-run", action="store_true", help="Preview without writing files")
+    parser.add_argument("--export-classified-ids", type=str, default="",
+                        help="Export classified (non-other) patent IDs to a file")
+    args = parser.parse_args()
+
+    ENRICHMENT_DIR.mkdir(parents=True, exist_ok=True)
+    CONSOLIDATED_DIR.mkdir(parents=True, exist_ok=True)
+
+    # Load data
+    print("Loading base patent data...")
+    patents = load_base_patents()
+    print(f"  {len(patents)} patents loaded")
+
+    print("Loading PatentsView enrichment data...")
+    enrichment = load_enrichment_data()
+    print(f"  {len(enrichment)} enrichment records loaded")
+
+    print("Loading PATENTSCOPE enrichment data...")
+    patentscope = load_patentscope_data()
+    print(f"  {len(patentscope)} PATENTSCOPE records loaded")
+
+    # Merge and classify
+    print("Merging and reclassifying...")
+    enriched, stats = merge_and_classify(patents, enrichment, patentscope)
+
+    # Print stats
+    print(f"\n{'='*50}")
+    print(f"Enrichment Results")
+    print(f"{'='*50}")
+    print(f"  Total patents:       {stats['total']}")
+    print(f"  Enriched (PatentsView): {stats['enriched']}")
+    print(f"  Enriched (PATENTSCOPE): {stats['patentscope_enriched']}")
+    print(f"  CPC-classified:      {stats['cpc_classified']}")
+    print(f"  Regex reclassified:  {stats['regex_reclassified']}")
+    print(f"  Kept original class: {stats['kept_original']}")
+    print(f"  Still 'other':       {stats['still_other']}")
+    other_pct = stats["still_other"] / stats["total"] * 100 if stats["total"] else 0
+    print(f"  'other' rate:        {other_pct:.1f}% (was 91%)")
+
+    # Chemistry distribution
+    chem_counts = Counter(p.get("chemistry", "other") for p in enriched)
+    print(f"\nChemistry Distribution:")
+    for chem, count in chem_counts.most_common():
+        pct = count / len(enriched) * 100
+        print(f"  {chem:20s} {count:>7,} ({pct:.1f}%)")
+
+    if args.dry_run:
+        print("\nDry run — no files written.")
+        return
+
+    # Write enriched CSV
+    print(f"\nWriting enriched CSV to {OUTPUT_CSV}...")
+    fieldnames = SCHEMA_FIELDS + ["chemistry_confidence", "chemistry_source", "completeness_score"]
+    with open(OUTPUT_CSV, "w", encoding="utf-8", newline="") as f:
+        writer = csv.DictWriter(f, fieldnames=fieldnames, extrasaction="ignore")
+        writer.writeheader()
+        for p in enriched:
+            writer.writerow(p)
+    print(f"  Written {len(enriched)} rows")
+
+    # Update summary stats
+    summary = build_summary_stats(enriched)
+    stats_path = CONSOLIDATED_DIR / "summary_stats.json"
+    with open(stats_path, "w", encoding="utf-8") as f:
+        json.dump(summary, f, indent=2, ensure_ascii=False)
+    print(f"Updated {stats_path}")
+
+    # Export classified IDs if requested
+    if args.export_classified_ids:
+        export_classified_ids(enriched, args.export_classified_ids)
+
+    print("\nDone!")
+
+
+if __name__ == "__main__":
+    main()

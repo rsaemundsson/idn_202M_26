@@ -1,0 +1,15 @@
+.firecrawl/
+.venv/
+.DS_Store
+node_modules/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Raw USPTO patent data (multi-GB TSV files)
+patent_data/uspto_raw/
+
+# Enrichment data (large JSONL from API)
+patent_data/enrichment/*.jsonl
+patent_data/enrichment/fetch_checkpoint.json
+patent_data/enrichment/patentscope_checkpoint.json
