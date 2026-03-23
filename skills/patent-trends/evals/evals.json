@@ -1,0 +1,66 @@
+{
+  "skill_name": "patent-trends",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Which battery chemistry is growing the fastest right now? I need to know for our innovation analysis presentation.",
+      "expected_output": "Runs fit_scurves.py, identifies sodium-ion or solid-state as fastest growing based on S-curve growth rate and lifecycle stage, presents lifecycle comparison across all chemistries",
+      "assertions": [
+        {
+          "name": "runs_scurve_script",
+          "type": "output_contains",
+          "check": "Script executes fit_scurves.py and produces S-curve results"
+        },
+        {
+          "name": "identifies_growth_stage",
+          "type": "output_contains",
+          "check": "Output includes lifecycle stage classification (emergence/growth/maturity/saturation) for at least 3 chemistries"
+        },
+        {
+          "name": "answers_the_question",
+          "type": "output_contains",
+          "check": "Directly answers which chemistry is growing fastest with supporting data"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Fit S-curves to all chemistries and show me where each one is in its lifecycle. Generate the comparison chart.",
+      "expected_output": "Runs full S-curve analysis, fits logistic/Gompertz/Bass models, generates lifecycle_comparison.png and scurve_fits.png, shows table of stages",
+      "assertions": [
+        {
+          "name": "fits_all_chemistries",
+          "type": "output_contains",
+          "check": "S-curve models fitted for all 7 available chemistries"
+        },
+        {
+          "name": "generates_plots",
+          "type": "file_exists",
+          "check": "patent_data/trends/lifecycle_comparison.png and scurve_fits.png are generated"
+        },
+        {
+          "name": "reports_model_quality",
+          "type": "output_contains",
+          "check": "R-squared values reported for fitted models"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "How long is the lag between patent filings and actual market impact for EV batteries? We need this for our forecasting model.",
+      "expected_output": "Runs market correlation analysis, computes cross-correlation at different lags (0-10 years), identifies optimal lag for each market metric",
+      "assertions": [
+        {
+          "name": "computes_lag_correlation",
+          "type": "output_contains",
+          "check": "Patent-market lag analysis with correlation values at different lag years"
+        },
+        {
+          "name": "identifies_best_lag",
+          "type": "output_contains",
+          "check": "Reports best lag in years with correlation coefficient"
+        }
+      ]
+    }
+  ]
+}

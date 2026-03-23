@@ -1,0 +1,51 @@
+{
+  "skill_name": "patent-data",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "How many solid-state battery patents does Toyota have in our dataset?",
+      "expected_output": "Queries patent data filtered by chemistry=solid-state and assignee=TOYOTA, returns count and summary",
+      "assertions": [
+        {
+          "name": "filters_correctly",
+          "type": "output_contains",
+          "check": "Applies both chemistry and assignee filters to the dataset"
+        },
+        {
+          "name": "returns_count",
+          "type": "output_contains",
+          "check": "Reports a specific patent count for Toyota solid-state patents"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Show me all sodium-ion patents filed after 2020 and export them to a CSV",
+      "expected_output": "Filters by chemistry=sodium-ion and from-year=2020, shows summary, exports to CSV file",
+      "assertions": [
+        {
+          "name": "filters_by_chemistry_and_year",
+          "type": "output_contains",
+          "check": "Applies sodium-ion chemistry filter and 2020+ year filter"
+        },
+        {
+          "name": "exports_csv",
+          "type": "file_exists",
+          "check": "A CSV file is created with the filtered results"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Who are the top 15 assignees in lithium-sulfur battery patents?",
+      "expected_output": "Queries patent data for lithium-sulfur chemistry, shows top 15 assignees ranked by patent count",
+      "assertions": [
+        {
+          "name": "shows_top_assignees",
+          "type": "output_contains",
+          "check": "Lists at least 15 assignees with patent counts for lithium-sulfur"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,147 @@
+{
+  "classification": {
+    "total_patents": 97519,
+    "classification_sources": {
+      "cpc": 57027,
+      "original": 38253,
+      "regex_title_abstract": 2239
+    },
+    "per_chemistry": {
+      "li-ion": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "true_positives": 20319,
+        "false_positives": 0,
+        "false_negatives": 0
+      },
+      "solid-state": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "true_positives": 935,
+        "false_positives": 0,
+        "false_negatives": 0
+      },
+      "lead-acid": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "true_positives": 297,
+        "false_positives": 0,
+        "false_negatives": 0
+      },
+      "lithium-sulfur": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "true_positives": 2934,
+        "false_positives": 0,
+        "false_negatives": 0
+      },
+      "flow-battery": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "true_positives": 1401,
+        "false_positives": 0,
+        "false_negatives": 0
+      },
+      "lithium-air": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "true_positives": 894,
+        "false_positives": 0,
+        "false_negatives": 0
+      },
+      "sodium-ion": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "true_positives": 814,
+        "false_positives": 0,
+        "false_negatives": 0
+      }
+    },
+    "disagreements": [],
+    "checked_against_cpc": 27594,
+    "agreement_rate": 1.0,
+    "disagreement_count": 0
+  },
+  "completeness": {
+    "total_patents": 97519,
+    "fields": {
+      "patent_number": {
+        "present": 97519,
+        "non_empty": 97519,
+        "coverage": 1.0
+      },
+      "title": {
+        "present": 97519,
+        "non_empty": 97519,
+        "coverage": 1.0
+      },
+      "abstract": {
+        "present": 13,
+        "non_empty": 13,
+        "coverage": 0.0
+      },
+      "inventors": {
+        "present": 13,
+        "non_empty": 13,
+        "coverage": 0.0
+      },
+      "assignees": {
+        "present": 97519,
+        "non_empty": 97519,
+        "coverage": 1.0
+      },
+      "filing_date": {
+        "present": 97519,
+        "non_empty": 97519,
+        "coverage": 1.0
+      },
+      "grant_date": {
+        "present": 97511,
+        "non_empty": 97519,
+        "coverage": 1.0
+      },
+      "cpc_classifications": {
+        "present": 97519,
+        "non_empty": 97519,
+        "coverage": 1.0
+      },
+      "claims_count": {
+        "present": 97519,
+        "non_empty": 97519,
+        "coverage": 1.0
+      },
+      "forward_citations_count": {
+        "present": 11,
+        "non_empty": 11,
+        "coverage": 0.0
+      }
+    },
+    "completeness_distribution": {
+      "mean": 0.4,
+      "median": 0.4,
+      "std": 0.006,
+      "below_50pct": 97506,
+      "above_80pct": 13
+    }
+  },
+  "temporal": {
+    "issues": [],
+    "issue_counts": {
+      "very_old_patent": 20
+    },
+    "total_issues": 20
+  },
+  "cross_reference": {
+    "duplicate_patent_numbers": 0,
+    "invalid_patent_numbers": 0,
+    "other_with_battery_cpc": 25946,
+    "other_reclassification_opportunity": 25946
+  }
+}

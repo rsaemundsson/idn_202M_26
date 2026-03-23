@@ -1,0 +1,44 @@
+{
+  "skill_name": "innovation-model",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Run the baseline forecast model and show me how accurate it is at predicting EV battery market data. What's our current MAPE?",
+      "expected_output": "Runs innovation_model.py, shows MAPE score, per-year breakdown, and 2024 predictions vs actuals",
+      "assertions": [
+        {
+          "name": "runs_backtest",
+          "type": "output_contains",
+          "check": "Executes innovation_model.py and reports MAPE score"
+        },
+        {
+          "name": "shows_predictions_vs_actual",
+          "type": "output_contains",
+          "check": "Shows predicted vs actual values for at least one market metric"
+        },
+        {
+          "name": "saves_output",
+          "type": "file_exists",
+          "check": "patent_data/trends/model_output.json is created with results"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Can patents actually predict EV battery market revenue? Backtest the model and tell me if there's a real signal.",
+      "expected_output": "Runs backtest, analyzes whether patent signals correlate with market outcomes, reports MAPE and interprets whether the signal is meaningful",
+      "assertions": [
+        {
+          "name": "runs_backtest",
+          "type": "output_contains",
+          "check": "Runs backtest against historical market data"
+        },
+        {
+          "name": "interprets_results",
+          "type": "output_contains",
+          "check": "Provides interpretation of whether patent data is a useful predictor"
+        }
+      ]
+    }
+  ]
+}

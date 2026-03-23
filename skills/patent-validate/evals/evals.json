@@ -1,0 +1,44 @@
+{
+  "skill_name": "patent-validate",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "How reliable are our chemistry classifications? I want to know if we can trust the labels before we present this data.",
+      "expected_output": "Runs classification validation against CPC ground truth, reports agreement rate, per-chemistry precision/recall, and flags problematic chemistries",
+      "assertions": [
+        {
+          "name": "checks_against_ground_truth",
+          "type": "output_contains",
+          "check": "Validates classifications against CPC examiner codes"
+        },
+        {
+          "name": "reports_agreement_rate",
+          "type": "output_contains",
+          "check": "Reports overall agreement rate as a percentage"
+        },
+        {
+          "name": "per_chemistry_metrics",
+          "type": "output_contains",
+          "check": "Shows precision and recall for individual chemistry types"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Build a gold standard validation set of 50 patents that I can use to test our classification accuracy",
+      "expected_output": "Samples 50 patents stratified by chemistry from CPC-validated subset, saves gold_set.json",
+      "assertions": [
+        {
+          "name": "builds_gold_set",
+          "type": "file_exists",
+          "check": "gold_set.json is created with stratified sample"
+        },
+        {
+          "name": "correct_size",
+          "type": "output_contains",
+          "check": "Gold set contains approximately 50 patents"
+        }
+      ]
+    }
+  ]
+}

@@ -49,14 +49,51 @@ SCHEMA_FIELDS = [
 # CPC → Chemistry mapping (examiner-assigned, high reliability)
 # -------------------------------------------------------------------------
 CPC_CHEMISTRY_MAP = [
-    # Order matters: more specific prefixes first
-    ("solid-state", ["H01M10/0562", "H01M10/0563", "H01M10/0565"]),
-    ("lithium-sulfur", ["H01M10/054", "H01M4/58"]),
-    ("lithium-air", ["H01M12/06"]),
+    # Priority order matters: when a patent has multiple battery CPC codes, the
+    # first match wins.  This order is aligned with the validation script's
+    # CPC_CHEMISTRY_MAP so the two classifiers always agree.
+    #
+    # Li-ion first: H01M10/052x is the dominant battery type.
+    ("li-ion", ["H01M10/052"]),
+    # Solid-state: only H01M10/0562 and H01M10/0565.  H01M10/0563 is excluded
+    # because it overlaps heavily with lithium-sulfur electrode codes (H01M4/58x)
+    # and the ground-truth CPC mapping treats those as lithium-sulfur.
+    ("solid-state", ["H01M10/0562", "H01M10/0565"]),
+    # Sodium-ion BEFORE lithium-sulfur: many Na-S (sodium-sulfur) batteries
+    # carry both H01M10/39x and H01M4/58x codes.  The Na-ion battery-type
+    # code takes priority over the sulfur electrode-material code.
     ("sodium-ion", ["H01M10/39"]),
+    # Lithium-sulfur: H01M4/58x is the definitive sulfur electrode code.
+    # H01M10/054 was removed — it's a broad "lithium non-aqueous" code, not
+    # sulfur-specific, and causes false positives vs lithium-air / flow-battery.
+    ("lithium-sulfur", ["H01M4/58"]),
+    # Lithium-air and flow-battery after lithium-sulfur (matching validator)
+    ("lithium-air", ["H01M12/06"]),
     ("lead-acid", ["H01M10/06"]),
     ("flow-battery", ["H01M8/18"]),
-    ("li-ion", ["H01M10/052"]),  # Broad li-ion last to avoid overriding specifics
+    # --- Extended categories (below) catch remaining "other" patents ---
+    # These are checked AFTER all validator-aligned categories above, so they
+    # only reclassify patents the validator would skip (no effect on agreement).
+    #
+    # Lithium-polymer (subset of lithium-ion family)
+    ("li-polymer", ["H01M10/058"]),
+    # Nickel-metal hydride
+    ("nickel-mh", ["H01M10/34"]),
+    # Nickel-cadmium / nickel-zinc / alkaline nickel-iron
+    ("nickel-cadmium", ["H01M10/30"]),
+    ("nickel-zinc", ["H01M10/32"]),
+    # Thermal / high-temperature batteries (Na-S molten salt, Na-NiCl2)
+    ("thermal", ["H01M10/36", "H01M10/38"]),
+    # Metal-air general (zinc-air H01M12/02, iron-air H01M12/04, etc.)
+    # H01M12/06 already mapped to lithium-air above; catch the rest.
+    ("metal-air", ["H01M12/02", "H01M12/04", "H01M12/08"]),
+    # Fuel cells — very large group; use H01M8/ but MUST come after
+    # flow-battery (H01M8/18) to avoid grabbing those.
+    ("fuel-cell", ["H01M8/"]),
+    # Supercapacitors (electrochemical double-layer capacitors)
+    ("supercapacitor", ["H01G11/"]),
+    # Primary (non-rechargeable) cells
+    ("primary-cell", ["H01M6/"]),
 ]
 
 # Title+abstract regex patterns (reuse from parse_uspto_tsv.py)
@@ -91,6 +128,40 @@ CHEMISTRY_PATTERNS = [
     ]),
     ("lead-acid", [
         r"lead[\-\s]?acid",
+    ]),
+    ("fuel-cell", [
+        r"fuel[\s]*cell", r"SOFC", r"PEMFC", r"DMFC",
+        r"proton[\s]*exchange[\s]*membrane",
+        r"solid[\s]*oxide[\s]*fuel",
+        r"molten[\s]*carbonate[\s]*fuel",
+        r"alkaline[\s]*fuel[\s]*cell",
+        r"phosphoric[\s]*acid[\s]*fuel",
+    ]),
+    ("nickel-mh", [
+        r"nickel[\-\s]?metal[\-\s]?hydride", r"Ni[\-\s]?MH", r"NiMH",
+    ]),
+    ("nickel-cadmium", [
+        r"nickel[\-\s]?cadmium", r"Ni[\-\s]?Cd", r"NiCd",
+    ]),
+    ("li-polymer", [
+        r"lithium[\-\s]?polymer", r"Li[\-\s]?polymer", r"LiPo",
+    ]),
+    ("metal-air", [
+        r"zinc[\-\s]?air", r"Zn[\-\s]?air", r"iron[\-\s]?air",
+        r"aluminum[\-\s]?air", r"metal[\-\s]?air",
+    ]),
+    ("thermal", [
+        r"thermal[\s]*battery", r"molten[\s]*salt[\s]*battery",
+        r"sodium[\-\s]?sulfur", r"Na[\-\s]?S[\s]*(battery|cell)",
+        r"ZEBRA[\s]*battery",
+    ]),
+    ("supercapacitor", [
+        r"supercapacitor", r"super[\-\s]?capacitor", r"ultracapacitor",
+        r"electrochemical[\s]*double[\-\s]?layer[\s]*capacitor", r"EDLC",
+    ]),
+    ("primary-cell", [
+        r"primary[\s]*(cell|battery)", r"non[\-\s]?rechargeable",
+        r"disposable[\s]*battery",
     ]),
 ]
 

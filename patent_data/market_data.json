@@ -1,0 +1,76 @@
+{
+  "_sources": [
+    "IEA Global EV Outlook 2024 & 2025 (iea.org/reports/global-ev-outlook-2025)",
+    "BloombergNEF EV Outlook 2024 (about.bnef.com/electric-vehicle-outlook)",
+    "SNE Research battery shipment data",
+    "Statista global battery market size estimates",
+    "IEA Global EV Data Explorer (iea.org/data-and-statistics/data-tools/global-ev-data-explorer)"
+  ],
+  "_notes": "EV battery demand in GWh from IEA GEVO; market revenue estimates from multiple analysts (consensus ranges). EV sales from IEA GEVO 2025. All figures are approximate and sourced from publicly cited reports.",
+
+  "global_ev_battery_demand_gwh": {
+    "description": "Global EV battery demand (GWh deployed in EVs), IEA Global EV Outlook",
+    "2015": 50,
+    "2016": 67,
+    "2017": 90,
+    "2018": 130,
+    "2019": 170,
+    "2020": 210,
+    "2021": 350,
+    "2022": 550,
+    "2023": 750,
+    "2024": 1000
+  },
+
+  "global_ev_sales_millions": {
+    "description": "Global electric car sales (BEV+PHEV, millions), IEA GEVO 2025",
+    "2015": 0.55,
+    "2016": 0.75,
+    "2017": 1.2,
+    "2018": 2.1,
+    "2019": 2.3,
+    "2020": 3.1,
+    "2021": 6.8,
+    "2022": 10.5,
+    "2023": 14.2,
+    "2024": 17.1
+  },
+
+  "battery_market_revenue_billion_usd": {
+    "description": "Global lithium-ion battery market revenue (billion USD), analyst consensus estimates",
+    "2015": 23,
+    "2016": 27,
+    "2017": 32,
+    "2018": 40,
+    "2019": 44,
+    "2020": 47,
+    "2021": 56,
+    "2022": 78,
+    "2023": 96,
+    "2024": 120
+  },
+
+  "battery_chemistry_market_share_2024": {
+    "description": "Global EV battery chemistry market share by deployed GWh, 2024 estimates (SNE Research / BNEF)",
+    "LFP (lithium iron phosphate)": 45.0,
+    "NMC (nickel manganese cobalt)": 38.0,
+    "NCA (nickel cobalt aluminum)": 10.0,
+    "Other li-ion": 5.5,
+    "Sodium-ion": 1.0,
+    "Solid-state": 0.5
+  },
+
+  "top_battery_manufacturers_gwh_2024": {
+    "description": "Top EV battery manufacturers by shipment (GWh), 2024 estimates (SNE Research)",
+    "CATL": 370,
+    "BYD": 195,
+    "LG Energy Solution": 92,
+    "Samsung SDI": 52,
+    "SK On": 48,
+    "Panasonic": 42,
+    "CALB": 38,
+    "EVE Energy": 32,
+    "Gotion High-Tech": 28,
+    "Sunwoda": 18
+  }
+}

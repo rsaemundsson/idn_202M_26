@@ -1,0 +1,61 @@
+{
+  "overall_mape": 10.553426684728162,
+  "per_year": {
+    "2016": {
+      "mape": 5.293827160493823,
+      "n_metrics": 3
+    },
+    "2017": {
+      "mape": 5.0877698368507955,
+      "n_metrics": 3
+    },
+    "2018": {
+      "mape": 8.232652595261046,
+      "n_metrics": 3
+    },
+    "2019": {
+      "mape": 21.133445787149917,
+      "n_metrics": 3
+    },
+    "2020": {
+      "mape": 9.12270226542493,
+      "n_metrics": 3
+    },
+    "2021": {
+      "mape": 19.562873035543003,
+      "n_metrics": 3
+    },
+    "2022": {
+      "mape": 9.674767612277604,
+      "n_metrics": 3
+    },
+    "2023": {
+      "mape": 6.319375184824174,
+      "n_metrics": 3
+    }
+  },
+  "config": {
+    "lag_years": 3,
+    "chemistry_weights": {
+      "li-ion": 1.0,
+      "solid-state": 0.3,
+      "sodium-ion": 0.2,
+      "lithium-sulfur": 0.15,
+      "flow-battery": 0.05,
+      "lithium-air": 0.05,
+      "lead-acid": 0.02,
+      "zinc-ion": 0.01
+    },
+    "use_log_transform": true,
+    "smoothing_window": 3,
+    "use_acceleration": false,
+    "use_herfindahl": false,
+    "use_cpc_diversity": false,
+    "default_growth_rate": 1.34
+  },
+  "predictions_2024": {
+    "global_ev_battery_demand_gwh": 1064.3635769502007,
+    "global_ev_sales_millions": 21.697363991028723,
+    "battery_market_revenue_billion_usd": 114.1633844866491
+  }
+}
