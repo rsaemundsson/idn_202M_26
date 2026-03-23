@@ -1,0 +1,35 @@
+{
+  "collapse-filter": false,
+  "search": "",
+  "showTags": true,
+  "showAttachments": false,
+  "hideUnresolved": false,
+  "showOrphans": true,
+  "collapse-color-groups": false,
+  "colorGroups": [
+    {
+      "query": "tag:#severity/high",
+      "color": { "a": 1, "rgb": 16711680 }
+    },
+    {
+      "query": "tag:#chemistry",
+      "color": { "a": 1, "rgb": 1048831 }
+    },
+    {
+      "query": "tag:#patent",
+      "color": { "a": 1, "rgb": 65535 }
+    },
+    {
+      "query": "tag:#MOC",
+      "color": { "a": 1, "rgb": 16776960 }
+    }
+  ],
+  "collapse-display": false,
+  "lineSizeMultiplier": 1,
+  "nodeSizeMultiplier": 1,
+  "collapse-forces": false,
+  "centerStrength": 0.5,
+  "repelStrength": 10,
+  "linkStrength": 1,
+  "linkDistance": 250
+}
