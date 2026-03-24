@@ -367,6 +367,42 @@ def detect_concentration(patents, min_patents=50):
     return surprises
 
 
+def detect_convergence_shifts():
+    """Find chemistries where the Utterback-Abernathy phase has shifted.
+
+    Reads design_convergence.json and emits surprises for phase transitions.
+    """
+    convergence_file = os.path.join(REPO, "patent_data", "trends", "design_convergence.json")
+    if not os.path.exists(convergence_file):
+        return []
+
+    with open(convergence_file) as f:
+        data = json.load(f)
+
+    surprises = []
+    for transition in data.get("phase_transitions", []):
+        # Only report recent transitions (last 10 years)
+        if transition.get("year", 0) < 2015:
+            continue
+
+        severity = "high" if transition["to_phase"] == "specific" else "medium"
+        surprises.append({
+            "type": "convergence_shift",
+            "chemistry": transition["chemistry"],
+            "year": transition["year"],
+            "from_phase": transition["from_phase"],
+            "to_phase": transition["to_phase"],
+            "hhi_before": transition["hhi_before"],
+            "hhi_after": transition["hhi_after"],
+            "severity": severity,
+            "summary": (f"{transition['chemistry']}: dominant design shift "
+                        f"{transition['from_phase']} -> {transition['to_phase']} "
+                        f"in {transition['year']} (HHI {transition['hhi_before']:.3f} -> {transition['hhi_after']:.3f})"),
+        })
+
+    return surprises
+
+
 # ---------------------------------------------------------------------------
 # Main
 # ---------------------------------------------------------------------------
@@ -418,6 +454,11 @@ def main():
     conc = detect_concentration(patents)
     all_surprises.extend(conc)
     print(f"  Found {len(conc)} concentrated markets")
+
+    print("Detecting design convergence shifts...")
+    shifts = detect_convergence_shifts()
+    all_surprises.extend(shifts)
+    print(f"  Found {len(shifts)} convergence shifts")
 
     # Summary
     by_type = Counter(s["type"] for s in all_surprises)

@@ -1,18 +1,19 @@
 {
-  "analysis_date": "2026-03-24T14:47:03.393124",
-  "total_patents_analyzed": 108278,
-  "total_surprises": 45,
+  "analysis_date": "2026-03-24T22:50:52.618543",
+  "total_patents_analyzed": 148129,
+  "total_surprises": 74,
   "by_type": {
     "data_gap": 2,
     "filing_spike": 3,
     "assignee_anomaly": 30,
     "citation_outlier": 8,
-    "scurve_conflict": 2
+    "scurve_conflict": 3,
+    "convergence_shift": 28
   },
   "by_severity": {
-    "medium": 40,
+    "medium": 67,
     "low": 1,
-    "high": 4
+    "high": 6
   },
   "surprises": [
     {
@@ -20,46 +21,46 @@
       "chemistry": "flow-battery",
       "year": 2026,
       "filings_actual": 1,
-      "filings_expected": 134,
+      "filings_expected": 180,
       "completeness_estimate": 0.01,
       "severity": "medium",
-      "summary": "flow-battery: 2026 appears to have incomplete data (1 filings vs ~134 expected, 1% complete)"
-    },
-    {
-      "type": "filing_spike",
-      "chemistry": "supercapacitor",
-      "year": 2023,
-      "direction": "spike",
-      "filings_current": 322,
-      "filings_previous": 130,
-      "change_pct": 147.7,
-      "z_score": 2.35,
-      "severity": "medium",
-      "data_complete": true,
-      "summary": "supercapacitor: spike in 2023 (130\u2192322, +148%, z=2.3)"
+      "summary": "flow-battery: 2026 appears to have incomplete data (1 filings vs ~180 expected, 1% complete)"
     },
     {
       "type": "data_gap",
       "chemistry": "li-ion",
       "year": 2026,
-      "filings_actual": 3,
-      "filings_expected": 948,
-      "completeness_estimate": 0.0,
+      "filings_actual": 28,
+      "filings_expected": 4000,
+      "completeness_estimate": 0.01,
       "severity": "medium",
-      "summary": "li-ion: 2026 appears to have incomplete data (3 filings vs ~948 expected, 0% complete)"
+      "summary": "li-ion: 2026 appears to have incomplete data (28 filings vs ~4000 expected, 1% complete)"
     },
     {
       "type": "filing_spike",
       "chemistry": "li-ion",
       "year": 2026,
       "direction": "drop",
-      "filings_current": 3,
-      "filings_previous": 732,
-      "change_pct": -99.6,
-      "z_score": -2.42,
+      "filings_current": 28,
+      "filings_previous": 3967,
+      "change_pct": -99.3,
+      "z_score": -2.56,
       "severity": "low",
       "data_complete": false,
-      "summary": "li-ion: drop in 2026 (732\u21923, -100%, z=-2.4) [likely incomplete data]"
+      "summary": "li-ion: drop in 2026 (3967\u219228, -99%, z=-2.6) [likely incomplete data]"
+    },
+    {
+      "type": "filing_spike",
+      "chemistry": "sodium-ion",
+      "year": 2010,
+      "direction": "spike",
+      "filings_current": 28,
+      "filings_previous": 8,
+      "change_pct": 250.0,
+      "z_score": 2.81,
+      "severity": "medium",
+      "data_complete": true,
+      "summary": "sodium-ion: spike in 2010 (8\u219228, +250%, z=2.8)"
     },
     {
       "type": "filing_spike",
@@ -329,6 +330,17 @@
     },
     {
       "type": "assignee_anomaly",
+      "assignee": "PANASONIC IP MAN CO LTD",
+      "chemistry": "lithium-air",
+      "patent_count": 3,
+      "portfolio_share_pct": 0.5,
+      "primary_chemistry": "li-ion",
+      "total_patents": 555,
+      "severity": "medium",
+      "summary": "PANASONIC IP MAN CO LTD: 3 patents in lithium-air (only 0.5% of portfolio, primary=li-ion)"
+    },
+    {
+      "type": "assignee_anomaly",
       "assignee": "Kabushiki Kaisha Toshiba",
       "chemistry": "flow-battery",
       "patent_count": 3,
@@ -392,17 +404,6 @@
       "total_patents": 563,
       "severity": "medium",
       "summary": "KIA MOTORS CORPORATION: 3 patents in li-polymer (only 0.5% of portfolio, primary=fuel-cell)"
-    },
-    {
-      "type": "assignee_anomaly",
-      "assignee": "SONY GROUP CORPORATION",
-      "chemistry": "lithium-air",
-      "patent_count": 3,
-      "portfolio_share_pct": 0.5,
-      "primary_chemistry": "li-ion",
-      "total_patents": 663,
-      "severity": "medium",
-      "summary": "SONY GROUP CORPORATION: 3 patents in lithium-air (only 0.5% of portfolio, primary=li-ion)"
     },
     {
       "type": "citation_outlier",
@@ -510,25 +511,344 @@
     },
     {
       "type": "scurve_conflict",
-      "chemistry": "flow-battery",
+      "chemistry": "li-ion",
       "scurve_stage": "maturity",
-      "pct_of_k": 79.5,
-      "recent_filings_2022_2024": 437,
-      "prior_filings_2019_2021": 332,
-      "momentum_pct": 31.6,
+      "pct_of_k": 77.4,
+      "recent_filings_2022_2024": 11210,
+      "prior_filings_2019_2021": 8533,
+      "momentum_pct": 31.4,
       "severity": "high",
-      "summary": "flow-battery: S-curve says maturity (80% of K) but filings up 32% (2019-21\u21922022-24)"
+      "summary": "li-ion: S-curve says maturity (77% of K) but filings up 31% (2019-21\u21922022-24)"
+    },
+    {
+      "type": "scurve_conflict",
+      "chemistry": "solid-state",
+      "scurve_stage": "maturity",
+      "pct_of_k": 57.0,
+      "recent_filings_2022_2024": 687,
+      "prior_filings_2019_2021": 382,
+      "momentum_pct": 79.8,
+      "severity": "high",
+      "summary": "solid-state: S-curve says maturity (57% of K) but filings up 80% (2019-21\u21922022-24)"
     },
     {
       "type": "scurve_conflict",
       "chemistry": "supercapacitor",
       "scurve_stage": "maturity",
       "pct_of_k": 89.3,
-      "recent_filings_2022_2024": 787,
-      "prior_filings_2019_2021": 356,
-      "momentum_pct": 121.1,
+      "recent_filings_2022_2024": 3546,
+      "prior_filings_2019_2021": 1478,
+      "momentum_pct": 139.9,
       "severity": "high",
-      "summary": "supercapacitor: S-curve says maturity (89% of K) but filings up 121% (2019-21\u21922022-24)"
+      "summary": "supercapacitor: S-curve says maturity (89% of K) but filings up 140% (2019-21\u21922022-24)"
+    },
+    {
+      "type": "convergence_shift",
+      "chemistry": "flow-battery",
+      "year": 2026,
+      "from_phase": "fluid",
+      "to_phase": "transitional",
+      "hhi_before": 0.1168,
+      "hhi_after": 0.25,
+      "severity": "medium",
+      "summary": "flow-battery: dominant design shift fluid -> transitional in 2026 (HHI 0.117 -> 0.250)"
+    },
+    {
+      "type": "convergence_shift",
+      "chemistry": "lead-acid",
+      "year": 2015,
+      "from_phase": "transitional",
+      "to_phase": "fluid",
+      "hhi_before": 0.1506,
+      "hhi_after": 0.1249,
+      "severity": "medium",
+      "summary": "lead-acid: dominant design shift transitional -> fluid in 2015 (HHI 0.151 -> 0.125)"
+    },
+    {
+      "type": "convergence_shift",
+      "chemistry": "li-polymer",
+      "year": 2016,
+      "from_phase": "fluid",
+      "to_phase": "transitional",
+      "hhi_before": 0.1356,
+      "hhi_after": 0.1874,
+      "severity": "medium",
+      "summary": "li-polymer: dominant design shift fluid -> transitional in 2016 (HHI 0.136 -> 0.187)"
+    },
+    {
+      "type": "convergence_shift",
+      "chemistry": "li-polymer",
+      "year": 2017,
+      "from_phase": "transitional",
+      "to_phase": "fluid",
+      "hhi_before": 0.1874,
+      "hhi_after": 0.1364,
+      "severity": "medium",
+      "summary": "li-polymer: dominant design shift transitional -> fluid in 2017 (HHI 0.187 -> 0.136)"
+    },
+    {
+      "type": "convergence_shift",
+      "chemistry": "li-polymer",
+      "year": 2018,
+      "from_phase": "fluid",
+      "to_phase": "transitional",
+      "hhi_before": 0.1364,
+      "hhi_after": 0.1928,
+      "severity": "medium",
+      "summary": "li-polymer: dominant design shift fluid -> transitional in 2018 (HHI 0.136 -> 0.193)"
+    },
+    {
+      "type": "convergence_shift",
+      "chemistry": "li-polymer",
+      "year": 2019,
+      "from_phase": "transitional",
+      "to_phase": "fluid",
+      "hhi_before": 0.1928,
+      "hhi_after": 0.1309,
+      "severity": "medium",
+      "summary": "li-polymer: dominant design shift transitional -> fluid in 2019 (HHI 0.193 -> 0.131)"
+    },
+    {
+      "type": "convergence_shift",
+      "chemistry": "lithium-sulfur",
+      "year": 2015,
+      "from_phase": "transitional",
+      "to_phase": "fluid",
+      "hhi_before": 0.1506,
+      "hhi_after": 0.1069,
+      "severity": "medium",
+      "summary": "lithium-sulfur: dominant design shift transitional -> fluid in 2015 (HHI 0.151 -> 0.107)"
+    },
+    {
+      "type": "convergence_shift",
+      "chemistry": "nickel-cadmium",
+      "year": 2018,
+      "from_phase": "transitional",
+      "to_phase": "fluid",
+      "hhi_before": 0.1819,
+      "hhi_after": 0.1148,
+      "severity": "medium",
+      "summary": "nickel-cadmium: dominant design shift transitional -> fluid in 2018 (HHI 0.182 -> 0.115)"
+    },
+    {
+      "type": "convergence_shift",
+      "chemistry": "nickel-mh",
+      "year": 2015,
+      "from_phase": "transitional",
+      "to_phase": "fluid",
+      "hhi_before": 0.241,
+      "hhi_after": 0.1338,
+      "severity": "medium",
+      "summary": "nickel-mh: dominant design shift transitional -> fluid in 2015 (HHI 0.241 -> 0.134)"
+    },
+    {
+      "type": "convergence_shift",
+      "chemistry": "nickel-mh",
+      "year": 2016,
+      "from_phase": "fluid",
+      "to_phase": "transitional",
+      "hhi_before": 0.1338,
+      "hhi_after": 0.2485,
+      "severity": "medium",
+      "summary": "nickel-mh: dominant design shift fluid -> transitional in 2016 (HHI 0.134 -> 0.248)"
+    },
+    {
+      "type": "convergence_shift",
+      "chemistry": "nickel-mh",
+      "year": 2018,
+      "from_phase": "transitional",
+      "to_phase": "fluid",
+      "hhi_before": 0.1798,
+      "hhi_after": 0.1195,
+      "severity": "medium",
+      "summary": "nickel-mh: dominant design shift transitional -> fluid in 2018 (HHI 0.180 -> 0.119)"
+    },
+    {
+      "type": "convergence_shift",
+      "chemistry": "nickel-mh",
+      "year": 2019,
+      "from_phase": "fluid",
+      "to_phase": "transitional",
+      "hhi_before": 0.1195,
+      "hhi_after": 0.2008,
+      "severity": "medium",
+      "summary": "nickel-mh: dominant design shift fluid -> transitional in 2019 (HHI 0.119 -> 0.201)"
+    },
+    {
+      "type": "convergence_shift",
+      "chemistry": "nickel-mh",
+      "year": 2021,
+      "from_phase": "transitional",
+      "to_phase": "fluid",
+      "hhi_before": 0.157,
+      "hhi_after": 0.1182,
+      "severity": "medium",
+      "summary": "nickel-mh: dominant design shift transitional -> fluid in 2021 (HHI 0.157 -> 0.118)"
+    },
+    {
+      "type": "convergence_shift",
+      "chemistry": "nickel-mh",
+      "year": 2024,
+      "from_phase": "fluid",
+      "to_phase": "transitional",
+      "hhi_before": 0.1052,
+      "hhi_after": 0.2,
+      "severity": "medium",
+      "summary": "nickel-mh: dominant design shift fluid -> transitional in 2024 (HHI 0.105 -> 0.200)"
+    },
+    {
+      "type": "convergence_shift",
+      "chemistry": "nickel-zinc",
+      "year": 2020,
+      "from_phase": "transitional",
+      "to_phase": "fluid",
+      "hhi_before": 0.3333,
+      "hhi_after": 0.1429,
+      "severity": "medium",
+      "summary": "nickel-zinc: dominant design shift transitional -> fluid in 2020 (HHI 0.333 -> 0.143)"
+    },
+    {
+      "type": "convergence_shift",
+      "chemistry": "nickel-zinc",
+      "year": 2021,
+      "from_phase": "fluid",
+      "to_phase": "transitional",
+      "hhi_before": 0.1429,
+      "hhi_after": 0.1719,
+      "severity": "medium",
+      "summary": "nickel-zinc: dominant design shift fluid -> transitional in 2021 (HHI 0.143 -> 0.172)"
+    },
+    {
+      "type": "convergence_shift",
+      "chemistry": "sodium-ion",
+      "year": 2015,
+      "from_phase": "transitional",
+      "to_phase": "fluid",
+      "hhi_before": 0.2127,
+      "hhi_after": 0.1414,
+      "severity": "medium",
+      "summary": "sodium-ion: dominant design shift transitional -> fluid in 2015 (HHI 0.213 -> 0.141)"
+    },
+    {
+      "type": "convergence_shift",
+      "chemistry": "sodium-ion",
+      "year": 2016,
+      "from_phase": "fluid",
+      "to_phase": "transitional",
+      "hhi_before": 0.1414,
+      "hhi_after": 0.1757,
+      "severity": "medium",
+      "summary": "sodium-ion: dominant design shift fluid -> transitional in 2016 (HHI 0.141 -> 0.176)"
+    },
+    {
+      "type": "convergence_shift",
+      "chemistry": "sodium-ion",
+      "year": 2017,
+      "from_phase": "transitional",
+      "to_phase": "fluid",
+      "hhi_before": 0.1757,
+      "hhi_after": 0.1113,
+      "severity": "medium",
+      "summary": "sodium-ion: dominant design shift transitional -> fluid in 2017 (HHI 0.176 -> 0.111)"
+    },
+    {
+      "type": "convergence_shift",
+      "chemistry": "sodium-ion",
+      "year": 2019,
+      "from_phase": "fluid",
+      "to_phase": "transitional",
+      "hhi_before": 0.1002,
+      "hhi_after": 0.1509,
+      "severity": "medium",
+      "summary": "sodium-ion: dominant design shift fluid -> transitional in 2019 (HHI 0.100 -> 0.151)"
+    },
+    {
+      "type": "convergence_shift",
+      "chemistry": "sodium-ion",
+      "year": 2020,
+      "from_phase": "transitional",
+      "to_phase": "fluid",
+      "hhi_before": 0.1509,
+      "hhi_after": 0.1333,
+      "severity": "medium",
+      "summary": "sodium-ion: dominant design shift transitional -> fluid in 2020 (HHI 0.151 -> 0.133)"
+    },
+    {
+      "type": "convergence_shift",
+      "chemistry": "sodium-ion",
+      "year": 2024,
+      "from_phase": "fluid",
+      "to_phase": "transitional",
+      "hhi_before": 0.0754,
+      "hhi_after": 0.1605,
+      "severity": "medium",
+      "summary": "sodium-ion: dominant design shift fluid -> transitional in 2024 (HHI 0.075 -> 0.161)"
+    },
+    {
+      "type": "convergence_shift",
+      "chemistry": "sodium-ion",
+      "year": 2025,
+      "from_phase": "transitional",
+      "to_phase": "fluid",
+      "hhi_before": 0.1605,
+      "hhi_after": 0.1112,
+      "severity": "medium",
+      "summary": "sodium-ion: dominant design shift transitional -> fluid in 2025 (HHI 0.161 -> 0.111)"
+    },
+    {
+      "type": "convergence_shift",
+      "chemistry": "thermal",
+      "year": 2020,
+      "from_phase": "fluid",
+      "to_phase": "transitional",
+      "hhi_before": 0.1266,
+      "hhi_after": 0.1608,
+      "severity": "medium",
+      "summary": "thermal: dominant design shift fluid -> transitional in 2020 (HHI 0.127 -> 0.161)"
+    },
+    {
+      "type": "convergence_shift",
+      "chemistry": "thermal",
+      "year": 2021,
+      "from_phase": "transitional",
+      "to_phase": "fluid",
+      "hhi_before": 0.1608,
+      "hhi_after": 0.0685,
+      "severity": "medium",
+      "summary": "thermal: dominant design shift transitional -> fluid in 2021 (HHI 0.161 -> 0.069)"
+    },
+    {
+      "type": "convergence_shift",
+      "chemistry": "zinc-ion",
+      "year": 2020,
+      "from_phase": "specific",
+      "to_phase": "transitional",
+      "hhi_before": 0.5,
+      "hhi_after": 0.2,
+      "severity": "medium",
+      "summary": "zinc-ion: dominant design shift specific -> transitional in 2020 (HHI 0.500 -> 0.200)"
+    },
+    {
+      "type": "convergence_shift",
+      "chemistry": "zinc-ion",
+      "year": 2021,
+      "from_phase": "transitional",
+      "to_phase": "specific",
+      "hhi_before": 0.2,
+      "hhi_after": 0.5,
+      "severity": "high",
+      "summary": "zinc-ion: dominant design shift transitional -> specific in 2021 (HHI 0.200 -> 0.500)"
+    },
+    {
+      "type": "convergence_shift",
+      "chemistry": "zinc-ion",
+      "year": 2022,
+      "from_phase": "specific",
+      "to_phase": "transitional",
+      "hhi_before": 0.5,
+      "hhi_after": 0.2,
+      "severity": "medium",
+      "summary": "zinc-ion: dominant design shift specific -> transitional in 2022 (HHI 0.500 -> 0.200)"
     }
   ]
 }

@@ -1,6 +1,6 @@
 {
   "metadata": {
-    "generated": "2026-03-23T17:14:44.733072",
+    "generated": "2026-03-24T21:25:45.832745",
     "description": "Battery market intelligence for patent-market correlation analysis",
     "sources": [
       "IEA Global EV Data Explorer (api.iea.org/evs)",
@@ -224,5 +224,22 @@
       }
     },
     "source": "Public company announcements, earnings calls, and press releases as of 2025"
+  },
+  "battery_revenue": {
+    "battery_market_revenue_billion_usd": {
+      "2015": 38,
+      "2016": 44,
+      "2017": 52,
+      "2018": 62,
+      "2019": 73,
+      "2020": 86,
+      "2021": 115,
+      "2022": 167,
+      "2023": 188,
+      "2024": 210,
+      "2025": 240
+    },
+    "source": "Precedence Research, Grand View Research (published market size estimates)",
+    "notes": "Includes EV batteries, consumer electronics, and grid storage segments"
   }
 }

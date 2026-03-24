@@ -249,6 +249,19 @@ def get_solid_state_timeline():
     }
 
 
+def get_battery_market_revenue():
+    """Global battery market revenue estimates from published industry reports."""
+    return {
+        "battery_market_revenue_billion_usd": {
+            "2015": 38, "2016": 44, "2017": 52, "2018": 62,
+            "2019": 73, "2020": 86, "2021": 115, "2022": 167,
+            "2023": 188, "2024": 210, "2025": 240,
+        },
+        "source": "Precedence Research, Grand View Research (published market size estimates)",
+        "notes": "Includes EV batteries, consumer electronics, and grid storage segments",
+    }
+
+
 def main():
     parser = argparse.ArgumentParser(description="Fetch battery market data from public sources")
     parser.add_argument("--update", action="store_true", help="Merge with existing market_data.json")
@@ -315,6 +328,11 @@ def main():
     # 6. Solid-state timeline
     print("\nCollecting solid-state battery timeline...")
     market_data["solid_state"] = get_solid_state_timeline()
+
+    # 7. Battery market revenue
+    print("\nCollecting battery market revenue data...")
+    market_data["battery_revenue"] = get_battery_market_revenue()
+    print(f"  Revenue data points: {len(market_data['battery_revenue']['battery_market_revenue_billion_usd'])}")
 
     if args.dry_run:
         print("\n[DRY RUN] Would write to:", OUTPUT_FILE)

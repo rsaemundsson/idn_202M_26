@@ -179,6 +179,8 @@ def main():
     parser.add_argument("--dry-run", action="store_true", help="Preview without executing")
     parser.add_argument("--skip-fetch", action="store_true", help="Skip Lens.org fetch (re-run enrichment only)")
     parser.add_argument("--skip-market", action="store_true", help="Skip market data collection")
+    parser.add_argument("--skip-audit", action="store_true", help="Skip coverage audit")
+    parser.add_argument("--skip-dedup", action="store_true", help="Skip family deduplication")
     args = parser.parse_args()
 
     log_data = load_log()
@@ -237,23 +239,46 @@ def main():
     if not success:
         print("  Warning: Enrichment failed.")
 
-    # Step 3: Surprise detection
-    print("\nStep 3: Run surprise detection...")
+    # Step 3: Coverage audit (optional, requires LENS_API_TOKEN)
+    if not args.skip_audit and not args.skip_fetch:
+        print("\nStep 3: Coverage audit...")
+        success, output = run_script("audit_coverage.py", dry_run=args.dry_run)
+        run_record["steps"].append({"step": "coverage_audit", "success": success})
+    else:
+        print("\nStep 3: Skipped coverage audit")
+        run_record["steps"].append({"step": "coverage_audit", "success": True, "skipped": True})
+
+    # Step 4: Family deduplication
+    if not args.skip_dedup:
+        print("\nStep 4: Deduplicate patent families...")
+        success, output = run_script("deduplicate_families.py", dry_run=args.dry_run)
+        run_record["steps"].append({"step": "family_dedup", "success": success})
+    else:
+        print("\nStep 4: Skipped family deduplication")
+        run_record["steps"].append({"step": "family_dedup", "success": True, "skipped": True})
+
+    # Step 5: Design convergence index (Utterback-Abernathy)
+    print("\nStep 5: Compute design convergence index...")
+    success, output = run_script("compute_design_convergence.py", dry_run=args.dry_run)
+    run_record["steps"].append({"step": "design_convergence", "success": success})
+
+    # Step 6: Surprise detection
+    print("\nStep 6: Run surprise detection...")
     success, output = run_script("detect_surprises.py", dry_run=args.dry_run)
     run_record["steps"].append({"step": "detect_surprises", "success": success})
 
-    # Step 4: Market data (optional)
+    # Step 7: Market data (optional)
     if not args.skip_market:
-        print("\nStep 4: Collect market data...")
+        print("\nStep 7: Collect market data...")
         success, output = run_script("fetch_market_data.py",
                                      ["--update"] if (PATENT_DATA / "market_data.json").exists() else [],
                                      dry_run=args.dry_run)
         run_record["steps"].append({"step": "market_data", "success": success})
     else:
-        print("\nStep 4: Skipped market data (--skip-market)")
+        print("\nStep 7: Skipped market data (--skip-market)")
 
-    # Step 5: Compute quality metrics
-    print("\nStep 5: Computing quality metrics...")
+    # Step 8: Compute quality metrics
+    print("\nStep 8: Computing quality metrics...")
     csv_for_after = ENRICHED_CSV if ENRICHED_CSV.exists() else CONSOLIDATED_CSV
     counts_after, total_after = count_patents_by_year(csv_for_after)
     metrics = compute_quality_metrics(counts_before, counts_after, total_before, total_after)

@@ -1,31 +1,31 @@
 {
-  "total_patents": 108278,
+  "total_patents": 148129,
   "by_chemistry": {
+    "fuel-cell": 40457,
+    "li-ion": 39492,
     "other": 38253,
-    "fuel-cell": 24851,
-    "li-ion": 24383,
+    "supercapacitor": 7852,
+    "lithium-sulfur": 3780,
+    "flow-battery": 3753,
     "primary-cell": 3510,
-    "lithium-sulfur": 3344,
-    "supercapacitor": 2801,
-    "flow-battery": 1963,
-    "li-polymer": 1437,
-    "lithium-air": 1383,
-    "solid-state": 1329,
-    "lead-acid": 1149,
-    "thermal": 1069,
-    "sodium-ion": 896,
-    "metal-air": 842,
-    "nickel-mh": 638,
-    "nickel-cadmium": 387,
+    "solid-state": 2135,
+    "li-polymer": 1781,
+    "lithium-air": 1755,
+    "lead-acid": 1181,
+    "thermal": 1134,
+    "sodium-ion": 955,
+    "metal-air": 947,
+    "nickel-mh": 712,
+    "nickel-cadmium": 389,
     "nickel-zinc": 39,
     "zinc-ion": 4
   },
   "chemistry_sources": {
-    "cpc": 67786,
+    "cpc": 107637,
     "original": 38253,
     "regex_title_abstract": 2239
   },
-  "avg_completeness": 0.42689142762149285,
+  "avg_completeness": 0.49328456953061184,
   "filing_year_range": [
     1949,
     2026
@@ -37,11 +37,11 @@
     "HONDA MOTOR CO., LTD.": 2184,
     "LG ENERGY SOLUTION, LTD.": 2089,
     "GM GLOBAL TECHNOLOGY OPERATIONS LLC": 1837,
+    "LG ENERGY SOLUTION LTD": 1820,
     "HYUNDAI MOTOR COMPANY": 1598,
-    "SANYO ELECTRIC CO., LTD.": 1416,
-    "Robert Bosch GmbH": 1374,
-    "Sumitomo Electric Industries, Ltd.": 1368
+    "SAMSUNG SDI CO LTD": 1505,
+    "SANYO ELECTRIC CO., LTD.": 1416
   },
-  "unique_cpc_codes": 28449,
-  "other_pct": 35.3
+  "unique_cpc_codes": 31341,
+  "other_pct": 25.8
 }
