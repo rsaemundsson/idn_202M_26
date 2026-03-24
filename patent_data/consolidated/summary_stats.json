@@ -1,47 +1,47 @@
 {
-  "total_patents": 97519,
+  "total_patents": 108278,
   "by_chemistry": {
     "other": 38253,
-    "fuel-cell": 22756,
-    "li-ion": 21111,
-    "primary-cell": 3132,
-    "lithium-sulfur": 2957,
-    "flow-battery": 1406,
-    "supercapacitor": 1326,
-    "li-polymer": 1256,
-    "solid-state": 1041,
-    "lithium-air": 896,
-    "sodium-ion": 843,
-    "lead-acid": 729,
-    "nickel-mh": 610,
-    "metal-air": 609,
-    "thermal": 389,
-    "nickel-cadmium": 174,
-    "nickel-zinc": 27,
+    "fuel-cell": 24851,
+    "li-ion": 24383,
+    "primary-cell": 3510,
+    "lithium-sulfur": 3344,
+    "supercapacitor": 2801,
+    "flow-battery": 1963,
+    "li-polymer": 1437,
+    "lithium-air": 1383,
+    "solid-state": 1329,
+    "lead-acid": 1149,
+    "thermal": 1069,
+    "sodium-ion": 896,
+    "metal-air": 842,
+    "nickel-mh": 638,
+    "nickel-cadmium": 387,
+    "nickel-zinc": 39,
     "zinc-ion": 4
   },
   "chemistry_sources": {
-    "cpc": 57027,
+    "cpc": 67786,
     "original": 38253,
     "regex_title_abstract": 2239
   },
-  "avg_completeness": 0.40006870456013705,
+  "avg_completeness": 0.42689142762149285,
   "filing_year_range": [
     1949,
-    2025
+    2026
   ],
   "top_assignees": {
     "SAMSUNG ELECTRONICS CO., LTD.": 5482,
-    "TOYOTA JIDOSHA KABUSHIKI KAISHA": 4361,
+    "TOYOTA JIDOSHA KABUSHIKI KAISHA": 4366,
     "LG CHEM, LTD.": 2941,
-    "HONDA MOTOR CO., LTD.": 2183,
-    "LG ENERGY SOLUTION, LTD.": 2086,
+    "HONDA MOTOR CO., LTD.": 2184,
+    "LG ENERGY SOLUTION, LTD.": 2089,
     "GM GLOBAL TECHNOLOGY OPERATIONS LLC": 1837,
-    "HYUNDAI MOTOR COMPANY": 1590,
+    "HYUNDAI MOTOR COMPANY": 1598,
     "SANYO ELECTRIC CO., LTD.": 1416,
     "Robert Bosch GmbH": 1374,
     "Sumitomo Electric Industries, Ltd.": 1368
   },
-  "unique_cpc_codes": 25761,
-  "other_pct": 39.2
+  "unique_cpc_codes": 28449,
+  "other_pct": 35.3
 }

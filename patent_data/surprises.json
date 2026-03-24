@@ -1,30 +1,78 @@
 {
-  "analysis_date": "2026-03-23T16:29:48.539598",
-  "total_patents_analyzed": 97519,
+  "analysis_date": "2026-03-24T14:47:03.393124",
+  "total_patents_analyzed": 108278,
   "total_surprises": 45,
   "by_type": {
-    "filing_spike": 1,
+    "data_gap": 2,
+    "filing_spike": 3,
     "assignee_anomaly": 30,
     "citation_outlier": 8,
-    "scurve_conflict": 5,
-    "concentration": 1
+    "scurve_conflict": 2
   },
   "by_severity": {
-    "medium": 38,
-    "high": 7
+    "medium": 40,
+    "low": 1,
+    "high": 4
   },
   "surprises": [
     {
+      "type": "data_gap",
+      "chemistry": "flow-battery",
+      "year": 2026,
+      "filings_actual": 1,
+      "filings_expected": 134,
+      "completeness_estimate": 0.01,
+      "severity": "medium",
+      "summary": "flow-battery: 2026 appears to have incomplete data (1 filings vs ~134 expected, 1% complete)"
+    },
+    {
+      "type": "filing_spike",
+      "chemistry": "supercapacitor",
+      "year": 2023,
+      "direction": "spike",
+      "filings_current": 322,
+      "filings_previous": 130,
+      "change_pct": 147.7,
+      "z_score": 2.35,
+      "severity": "medium",
+      "data_complete": true,
+      "summary": "supercapacitor: spike in 2023 (130\u2192322, +148%, z=2.3)"
+    },
+    {
+      "type": "data_gap",
+      "chemistry": "li-ion",
+      "year": 2026,
+      "filings_actual": 3,
+      "filings_expected": 948,
+      "completeness_estimate": 0.0,
+      "severity": "medium",
+      "summary": "li-ion: 2026 appears to have incomplete data (3 filings vs ~948 expected, 0% complete)"
+    },
+    {
       "type": "filing_spike",
       "chemistry": "li-ion",
-      "year": 2025,
+      "year": 2026,
       "direction": "drop",
-      "filings_current": 18,
-      "filings_previous": 176,
-      "change_pct": -89.8,
-      "z_score": -2.11,
+      "filings_current": 3,
+      "filings_previous": 732,
+      "change_pct": -99.6,
+      "z_score": -2.42,
+      "severity": "low",
+      "data_complete": false,
+      "summary": "li-ion: drop in 2026 (732\u21923, -100%, z=-2.4) [likely incomplete data]"
+    },
+    {
+      "type": "filing_spike",
+      "chemistry": "nickel-zinc",
+      "year": 2023,
+      "direction": "spike",
+      "filings_current": 4,
+      "filings_previous": 1,
+      "change_pct": 300.0,
+      "z_score": 2.18,
       "severity": "medium",
-      "summary": "li-ion: drop in 2025 (176\u219218, -90%, z=-2.1)"
+      "data_complete": true,
+      "summary": "nickel-zinc: spike in 2023 (1\u21924, +300%, z=2.2)"
     },
     {
       "type": "assignee_anomaly",
@@ -33,7 +81,7 @@
       "patent_count": 4,
       "portfolio_share_pct": 0.1,
       "primary_chemistry": "fuel-cell",
-      "total_patents": 3063,
+      "total_patents": 3068,
       "severity": "medium",
       "summary": "TOYOTA JIDOSHA KABUSHIKI KAISHA: 4 patents in sodium-ion (only 0.1% of portfolio, primary=fuel-cell)"
     },
@@ -44,7 +92,7 @@
       "patent_count": 3,
       "portfolio_share_pct": 0.2,
       "primary_chemistry": "fuel-cell",
-      "total_patents": 1221,
+      "total_patents": 1229,
       "severity": "medium",
       "summary": "HYUNDAI MOTOR COMPANY: 3 patents in primary-cell (only 0.2% of portfolio, primary=fuel-cell)"
     },
@@ -55,7 +103,7 @@
       "patent_count": 3,
       "portfolio_share_pct": 0.2,
       "primary_chemistry": "fuel-cell",
-      "total_patents": 1221,
+      "total_patents": 1229,
       "severity": "medium",
       "summary": "HYUNDAI MOTOR COMPANY: 3 patents in nickel-mh (only 0.2% of portfolio, primary=fuel-cell)"
     },
@@ -88,7 +136,7 @@
       "patent_count": 5,
       "portfolio_share_pct": 0.2,
       "primary_chemistry": "fuel-cell",
-      "total_patents": 3063,
+      "total_patents": 3068,
       "severity": "medium",
       "summary": "TOYOTA JIDOSHA KABUSHIKI KAISHA: 5 patents in flow-battery (only 0.2% of portfolio, primary=fuel-cell)"
     },
@@ -99,7 +147,7 @@
       "patent_count": 7,
       "portfolio_share_pct": 0.2,
       "primary_chemistry": "fuel-cell",
-      "total_patents": 3063,
+      "total_patents": 3068,
       "severity": "medium",
       "summary": "TOYOTA JIDOSHA KABUSHIKI KAISHA: 7 patents in thermal (only 0.2% of portfolio, primary=fuel-cell)"
     },
@@ -110,7 +158,7 @@
       "patent_count": 3,
       "portfolio_share_pct": 0.2,
       "primary_chemistry": "fuel-cell",
-      "total_patents": 1641,
+      "total_patents": 1642,
       "severity": "medium",
       "summary": "HONDA MOTOR CO., LTD.: 3 patents in thermal (only 0.2% of portfolio, primary=fuel-cell)"
     },
@@ -121,7 +169,7 @@
       "patent_count": 3,
       "portfolio_share_pct": 0.2,
       "primary_chemistry": "fuel-cell",
-      "total_patents": 1641,
+      "total_patents": 1642,
       "severity": "medium",
       "summary": "HONDA MOTOR CO., LTD.: 3 patents in nickel-mh (only 0.2% of portfolio, primary=fuel-cell)"
     },
@@ -154,7 +202,7 @@
       "patent_count": 9,
       "portfolio_share_pct": 0.3,
       "primary_chemistry": "fuel-cell",
-      "total_patents": 3063,
+      "total_patents": 3068,
       "severity": "medium",
       "summary": "TOYOTA JIDOSHA KABUSHIKI KAISHA: 9 patents in nickel-cadmium (only 0.3% of portfolio, primary=fuel-cell)"
     },
@@ -187,7 +235,7 @@
       "patent_count": 3,
       "portfolio_share_pct": 0.3,
       "primary_chemistry": "li-ion",
-      "total_patents": 1024,
+      "total_patents": 1027,
       "severity": "medium",
       "summary": "LG ENERGY SOLUTION, LTD.: 3 patents in supercapacitor (only 0.3% of portfolio, primary=li-ion)"
     },
@@ -198,7 +246,7 @@
       "patent_count": 5,
       "portfolio_share_pct": 0.4,
       "primary_chemistry": "fuel-cell",
-      "total_patents": 1221,
+      "total_patents": 1229,
       "severity": "medium",
       "summary": "HYUNDAI MOTOR COMPANY: 5 patents in li-polymer (only 0.4% of portfolio, primary=fuel-cell)"
     },
@@ -209,7 +257,7 @@
       "patent_count": 12,
       "portfolio_share_pct": 0.4,
       "primary_chemistry": "fuel-cell",
-      "total_patents": 3063,
+      "total_patents": 3068,
       "severity": "medium",
       "summary": "TOYOTA JIDOSHA KABUSHIKI KAISHA: 12 patents in metal-air (only 0.4% of portfolio, primary=fuel-cell)"
     },
@@ -220,7 +268,7 @@
       "patent_count": 7,
       "portfolio_share_pct": 0.4,
       "primary_chemistry": "fuel-cell",
-      "total_patents": 1641,
+      "total_patents": 1642,
       "severity": "medium",
       "summary": "HONDA MOTOR CO., LTD.: 7 patents in metal-air (only 0.4% of portfolio, primary=fuel-cell)"
     },
@@ -231,7 +279,7 @@
       "patent_count": 6,
       "portfolio_share_pct": 0.4,
       "primary_chemistry": "fuel-cell",
-      "total_patents": 1641,
+      "total_patents": 1642,
       "severity": "medium",
       "summary": "HONDA MOTOR CO., LTD.: 6 patents in li-polymer (only 0.4% of portfolio, primary=fuel-cell)"
     },
@@ -297,7 +345,7 @@
       "patent_count": 9,
       "portfolio_share_pct": 0.5,
       "primary_chemistry": "fuel-cell",
-      "total_patents": 1641,
+      "total_patents": 1642,
       "severity": "medium",
       "summary": "HONDA MOTOR CO., LTD.: 9 patents in primary-cell (only 0.5% of portfolio, primary=fuel-cell)"
     },
@@ -462,84 +510,25 @@
     },
     {
       "type": "scurve_conflict",
-      "chemistry": "lead-acid",
-      "scurve_stage": "growth",
-      "pct_of_k": 24.5,
-      "recent_filings_2022_2024": 17,
-      "prior_filings_2019_2021": 81,
-      "momentum_pct": -79.0,
+      "chemistry": "flow-battery",
+      "scurve_stage": "maturity",
+      "pct_of_k": 79.5,
+      "recent_filings_2022_2024": 437,
+      "prior_filings_2019_2021": 332,
+      "momentum_pct": 31.6,
       "severity": "high",
-      "summary": "lead-acid: S-curve says growth (25% of K) but filings down -79% (2019-21\u21922022-24)"
+      "summary": "flow-battery: S-curve says maturity (80% of K) but filings up 32% (2019-21\u21922022-24)"
     },
     {
       "type": "scurve_conflict",
-      "chemistry": "lithium-air",
-      "scurve_stage": "growth",
-      "pct_of_k": 42.3,
-      "recent_filings_2022_2024": 15,
-      "prior_filings_2019_2021": 76,
-      "momentum_pct": -80.3,
+      "chemistry": "supercapacitor",
+      "scurve_stage": "maturity",
+      "pct_of_k": 89.3,
+      "recent_filings_2022_2024": 787,
+      "prior_filings_2019_2021": 356,
+      "momentum_pct": 121.1,
       "severity": "high",
-      "summary": "lithium-air: S-curve says growth (42% of K) but filings down -80% (2019-21\u21922022-24)"
-    },
-    {
-      "type": "scurve_conflict",
-      "chemistry": "nickel-cadmium",
-      "scurve_stage": "emergence",
-      "pct_of_k": 5.0,
-      "recent_filings_2022_2024": 5,
-      "prior_filings_2019_2021": 29,
-      "momentum_pct": -82.8,
-      "severity": "high",
-      "summary": "nickel-cadmium: S-curve says emergence (5% of K) but filings down -83% (2019-21\u21922022-24)"
-    },
-    {
-      "type": "scurve_conflict",
-      "chemistry": "sodium-ion",
-      "scurve_stage": "growth",
-      "pct_of_k": 49.5,
-      "recent_filings_2022_2024": 13,
-      "prior_filings_2019_2021": 33,
-      "momentum_pct": -60.6,
-      "severity": "high",
-      "summary": "sodium-ion: S-curve says growth (49% of K) but filings down -61% (2019-21\u21922022-24)"
-    },
-    {
-      "type": "scurve_conflict",
-      "chemistry": "thermal",
-      "scurve_stage": "growth",
-      "pct_of_k": 18.4,
-      "recent_filings_2022_2024": 11,
-      "prior_filings_2019_2021": 45,
-      "momentum_pct": -75.6,
-      "severity": "high",
-      "summary": "thermal: S-curve says growth (18% of K) but filings down -76% (2019-21\u21922022-24)"
-    },
-    {
-      "type": "concentration",
-      "chemistry": "li-polymer",
-      "hhi": 0.0383,
-      "top3_share_pct": 27.7,
-      "top3_assignees": [
-        {
-          "name": "SAMSUNG ELECTRONICS CO., LTD.",
-          "count": 152,
-          "share_pct": 11.4
-        },
-        {
-          "name": "LG ENERGY SOLUTION, LTD.",
-          "count": 122,
-          "share_pct": 9.1
-        },
-        {
-          "name": "LG CHEM, LTD.",
-          "count": 96,
-          "share_pct": 7.2
-        }
-      ],
-      "total_patents": 1338,
-      "severity": "medium",
-      "summary": "li-polymer: HHI=0.038, top 3 own 28% (SAMSUNG ELECTRONICS CO., LTD., LG ENERGY SOLUTION, LTD., LG CHEM, LTD.)"
+      "summary": "supercapacitor: S-curve says maturity (89% of K) but filings up 121% (2019-21\u21922022-24)"
     }
   ]
 }

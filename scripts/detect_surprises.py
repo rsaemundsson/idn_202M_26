@@ -78,9 +78,42 @@ def load_summary(path):
 # Surprise detectors
 # ---------------------------------------------------------------------------
 
+def estimate_data_completeness(year_counts, current_year=None):
+    """Estimate whether recent years have complete data.
+
+    Returns a dict of {year: completeness_estimate} for years that may have
+    incomplete data. A year is flagged as potentially incomplete if its count
+    is <30% of the trailing 3-year average.
+    """
+    if current_year is None:
+        current_year = datetime.now().year
+    years = sorted(year_counts.keys())
+    if len(years) < 4:
+        return {}
+
+    incomplete = {}
+    # Only check the last 2 years (most likely to have collection gaps)
+    for y in range(current_year - 1, current_year + 1):
+        if y not in year_counts:
+            continue
+        # Trailing 3-year average (years y-3 to y-1)
+        trailing = [year_counts.get(yr, 0) for yr in range(y - 3, y)]
+        trailing = [v for v in trailing if v > 0]
+        if not trailing:
+            continue
+        avg = sum(trailing) / len(trailing)
+        if avg > 0 and year_counts[y] < avg * 0.30:
+            completeness = year_counts[y] / avg
+            incomplete[y] = round(completeness, 2)
+
+    return incomplete
+
+
 def detect_filing_spikes(patents, threshold_z=2.0):
     """Find years where a chemistry's filing rate jumps or drops unusually."""
     surprises = []
+    current_year = datetime.now().year
+
     # Group by chemistry -> year -> count
     chem_year = defaultdict(Counter)
     for p in patents:
@@ -91,6 +124,28 @@ def detect_filing_spikes(patents, threshold_z=2.0):
         years = sorted(year_counts.keys())
         if len(years) < 5:
             continue
+
+        # Check for data completeness issues in recent years
+        incomplete_years = estimate_data_completeness(year_counts, current_year)
+
+        # Flag data gaps as their own surprise type
+        for gap_year, completeness in incomplete_years.items():
+            trailing = [year_counts.get(yr, 0) for yr in range(gap_year - 3, gap_year)]
+            trailing = [v for v in trailing if v > 0]
+            expected = round(sum(trailing) / len(trailing)) if trailing else 0
+            surprises.append({
+                "type": "data_gap",
+                "chemistry": chem,
+                "year": gap_year,
+                "filings_actual": year_counts[gap_year],
+                "filings_expected": expected,
+                "completeness_estimate": completeness,
+                "severity": "medium",
+                "summary": (f"{chem}: {gap_year} appears to have incomplete data "
+                           f"({year_counts[gap_year]} filings vs ~{expected} expected, "
+                           f"{completeness:.0%} complete)"),
+            })
+
         # Year-over-year changes
         changes = []
         for i in range(1, len(years)):
@@ -112,6 +167,13 @@ def detect_filing_spikes(patents, threshold_z=2.0):
             z = (pct - mu) / sd
             if abs(z) >= threshold_z and year >= 2010:
                 direction = "spike" if z > 0 else "drop"
+
+                # Check if this spike/drop is likely a data collection artifact
+                is_data_gap = year in incomplete_years
+                severity = "high" if abs(z) >= 3 else "medium"
+                if is_data_gap:
+                    severity = "low"  # Downgrade severity for known gaps
+
                 surprises.append({
                     "type": "filing_spike",
                     "chemistry": chem,
@@ -121,8 +183,10 @@ def detect_filing_spikes(patents, threshold_z=2.0):
                     "filings_previous": prev,
                     "change_pct": round(pct, 1),
                     "z_score": round(z, 2),
-                    "severity": "high" if abs(z) >= 3 else "medium",
-                    "summary": f"{chem}: {direction} in {year} ({prev}→{curr}, {pct:+.0f}%, z={z:.1f})",
+                    "severity": severity,
+                    "data_complete": not is_data_gap,
+                    "summary": f"{chem}: {direction} in {year} ({prev}→{curr}, {pct:+.0f}%, z={z:.1f})"
+                               + (" [likely incomplete data]" if is_data_gap else ""),
                 })
     return surprises
 

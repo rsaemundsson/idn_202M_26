@@ -31,6 +31,7 @@ PROJECT_ROOT = Path(__file__).resolve().parent.parent
 PATENT_CSV = PROJECT_ROOT / "patent_data" / "consolidated" / "all_patents.csv"
 ENRICHMENT_JSONL = PROJECT_ROOT / "patent_data" / "enrichment" / "patentsview_enrichment.jsonl"
 PATENTSCOPE_JSONL = PROJECT_ROOT / "patent_data" / "enrichment" / "patentscope_enrichment.jsonl"
+LENS_JSONL = PROJECT_ROOT / "patent_data" / "enrichment" / "lens_enrichment.jsonl"
 ENRICHMENT_DIR = PROJECT_ROOT / "patent_data" / "enrichment"
 CONSOLIDATED_DIR = PROJECT_ROOT / "patent_data" / "consolidated"
 OUTPUT_CSV = ENRICHMENT_DIR / "enriched_all_patents.csv"
@@ -237,6 +238,92 @@ def load_patentscope_data() -> dict[str, dict]:
     return enrichment
 
 
+def load_lens_data() -> dict[str, dict]:
+    """Load Lens.org enrichment JSONL into a dict keyed by patent_number."""
+    enrichment = {}
+    if not LENS_JSONL.exists():
+        return enrichment
+    with open(LENS_JSONL, "r", encoding="utf-8") as f:
+        for line in f:
+            line = line.strip()
+            if not line:
+                continue
+            try:
+                record = json.loads(line)
+                pid = record.get("patent_number", "") or record.get("patent_id", "")
+                if pid:
+                    enrichment[pid] = record
+            except json.JSONDecodeError:
+                continue
+    return enrichment
+
+
+def load_lens_structured() -> dict[str, dict]:
+    """Load Lens.org data from structured JSON files (written by fetch_lens.py).
+
+    These files follow the project schema: {field: {value, confidence, evidence}}.
+    We flatten them into enrichment-compatible dicts keyed by patent_number.
+    """
+    lens_data = {}
+    structured_dir = PROJECT_ROOT / "patent_data" / "structured"
+    if not structured_dir.exists():
+        return lens_data
+
+    for f in structured_dir.glob("*.json"):
+        try:
+            with open(f, "r", encoding="utf-8") as fh:
+                record = json.load(fh)
+
+            # Check if this is a Lens.org sourced record
+            pn_entry = record.get("patent_number", {})
+            if not isinstance(pn_entry, dict):
+                continue
+            evidence = pn_entry.get("evidence", [])
+            if not any("Lens.org" in str(e) for e in evidence):
+                continue
+
+            pnum = pn_entry.get("value", "")
+            if not pnum:
+                continue
+
+            # Flatten to enrichment format
+            flat = {"patent_number": pnum}
+            for field in ["abstract", "filing_date", "priority_date", "publication_date",
+                          "inventors", "assignees", "legal_status", "family_members",
+                          "description_excerpt", "independent_claims"]:
+                entry = record.get(field, {})
+                if isinstance(entry, dict) and entry.get("value"):
+                    flat[field] = entry["value"]
+
+            # CPC/IPC codes as lists
+            cpc_entry = record.get("cpc_classifications", {})
+            if isinstance(cpc_entry, dict) and cpc_entry.get("value"):
+                cpc_val = cpc_entry["value"]
+                if isinstance(cpc_val, str):
+                    flat["cpc_codes"] = [c.strip() for c in cpc_val.split(";") if c.strip()]
+                elif isinstance(cpc_val, list):
+                    flat["cpc_codes"] = cpc_val
+
+            ipc_entry = record.get("ipc_classifications", {})
+            if isinstance(ipc_entry, dict) and ipc_entry.get("value"):
+                ipc_val = ipc_entry["value"]
+                if isinstance(ipc_val, str):
+                    flat["ipc_classifications"] = [c.strip() for c in ipc_val.split(";") if c.strip()]
+                elif isinstance(ipc_val, list):
+                    flat["ipc_classifications"] = ipc_val
+
+            lens_data[pnum] = flat
+            # Also index by stripped patent ID for matching
+            stripped = strip_patent_id(pnum)
+            if stripped != pnum:
+                lens_data[stripped] = flat
+
+        except (json.JSONDecodeError, FileNotFoundError):
+            continue
+
+    return lens_data
+
+
 def load_base_patents() -> list[dict]:
     """Load base patent data from consolidated CSV."""
     patents = []
@@ -248,15 +335,19 @@ def load_base_patents() -> list[dict]:
 
 
 def merge_and_classify(patents: list[dict], enrichment: dict[str, dict],
-                       patentscope: dict[str, dict] | None = None) -> list[dict]:
-    """Merge enrichment data (PatentsView + PATENTSCOPE) and reclassify chemistry."""
+                       patentscope: dict[str, dict] | None = None,
+                       lens: dict[str, dict] | None = None) -> list[dict]:
+    """Merge enrichment data (PatentsView + PATENTSCOPE + Lens.org) and reclassify chemistry."""
     if patentscope is None:
         patentscope = {}
+    if lens is None:
+        lens = {}
 
     stats = {
         "total": 0,
         "enriched": 0,
         "patentscope_enriched": 0,
+        "lens_enriched": 0,
         "cpc_classified": 0,
         "regex_reclassified": 0,
         "kept_original": 0,
@@ -350,6 +441,51 @@ def merge_and_classify(patents: list[dict], enrichment: dict[str, dict],
             # Independent claims
             if not patent.get("independent_claims") and ps_record.get("independent_claims"):
                 ic = ps_record["independent_claims"]
+                patent["independent_claims"] = "; ".join(ic) if isinstance(ic, list) else ic
+
+        # --- Lens.org enrichment (recent patents, CPC codes, international data) ---
+        lens_record = lens.get(pn) or lens.get(pid)
+        if lens_record:
+            stats["lens_enriched"] += 1
+
+            # Fill missing fields from Lens.org
+            for field in ["abstract", "filing_date", "priority_date", "publication_date",
+                          "legal_status", "description_excerpt"]:
+                if not patent.get(field) and lens_record.get(field):
+                    patent[field] = lens_record[field]
+
+            # Inventors and assignees
+            if not patent.get("inventors") and lens_record.get("inventors"):
+                inv = lens_record["inventors"]
+                patent["inventors"] = "; ".join(inv) if isinstance(inv, list) else inv
+
+            if not patent.get("assignees") and lens_record.get("assignees"):
+                a = lens_record["assignees"]
+                patent["assignees"] = "; ".join(a) if isinstance(a, list) else a
+
+            # Merge CPC codes from Lens.org
+            lens_cpc = lens_record.get("cpc_codes", [])
+            if lens_cpc:
+                if isinstance(lens_cpc, str):
+                    lens_cpc = [c.strip() for c in lens_cpc.split(";") if c.strip()]
+                existing_cpc = patent.get("cpc_classifications", "")
+                existing_list = [c.strip() for c in existing_cpc.split(";") if c.strip()] if existing_cpc else []
+                merged = list(dict.fromkeys(existing_list + lens_cpc))
+                patent["cpc_classifications"] = "; ".join(merged)
+
+            # IPC classifications
+            if not patent.get("ipc_classifications") and lens_record.get("ipc_classifications"):
+                ipc = lens_record["ipc_classifications"]
+                patent["ipc_classifications"] = "; ".join(ipc) if isinstance(ipc, list) else ipc
+
+            # Family members
+            if not patent.get("family_members") and lens_record.get("family_members"):
+                fm = lens_record["family_members"]
+                patent["family_members"] = "; ".join(fm) if isinstance(fm, list) else fm
+
+            # Independent claims
+            if not patent.get("independent_claims") and lens_record.get("independent_claims"):
+                ic = lens_record["independent_claims"]
                 patent["independent_claims"] = "; ".join(ic) if isinstance(ic, list) else ic
 
         # --- Chemistry reclassification ---
@@ -486,9 +622,16 @@ def main():
     patentscope = load_patentscope_data()
     print(f"  {len(patentscope)} PATENTSCOPE records loaded")
 
+    print("Loading Lens.org enrichment data...")
+    lens_jsonl = load_lens_data()
+    lens_structured = load_lens_structured()
+    # Merge both Lens sources (JSONL takes precedence)
+    lens = {**lens_structured, **lens_jsonl}
+    print(f"  {len(lens)} Lens.org records loaded (JSONL: {len(lens_jsonl)}, structured: {len(lens_structured)})")
+
     # Merge and classify
     print("Merging and reclassifying...")
-    enriched, stats = merge_and_classify(patents, enrichment, patentscope)
+    enriched, stats = merge_and_classify(patents, enrichment, patentscope, lens)
 
     # Print stats
     print(f"\n{'='*50}")
@@ -497,6 +640,7 @@ def main():
     print(f"  Total patents:       {stats['total']}")
     print(f"  Enriched (PatentsView): {stats['enriched']}")
     print(f"  Enriched (PATENTSCOPE): {stats['patentscope_enriched']}")
+    print(f"  Enriched (Lens.org):    {stats['lens_enriched']}")
     print(f"  CPC-classified:      {stats['cpc_classified']}")
     print(f"  Regex reclassified:  {stats['regex_reclassified']}")
     print(f"  Kept original class: {stats['kept_original']}")
