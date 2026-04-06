@@ -76,12 +76,31 @@ tags:
 | ![[assets/charts/patent_vs_market.png\|400]] | Patent vs market correlation |
 | ![[assets/charts/market_correlation.png\|400]] | Market correlation analysis |
 
+## Theory Concepts
+
+These articles bridge the data discoveries to innovation theory frameworks. They cite raw material from `raw/papers/` (Group 2) and `raw/theory/` (Group 3) once those folders are populated.
+
+- [[concepts/s-curve-adoption]] — Foster, Christensen, Adner. Maps to lifecycle stage of each chemistry.
+- [[concepts/dominant-design]] — Utterback-Abernathy, Anderson-Tushman. Maps to assignee anomalies and design convergence.
+- [[concepts/wrights-law]] — Wright (1936), Lafond et al. Maps to patent-vs-market correlation and cost learning curve.
+
+## Raw Sources
+
+See [[raw/README]] for the data ingest workflow. Three groups push raw material here; concept articles in `concepts/` are compiled (by LLM or by hand) from this material.
+
+| Folder | Group | Status |
+|--------|-------|--------|
+| `raw/papers/` | Group 2 (papers) | empty — awaiting branch push |
+| `raw/theory/` | Group 3 (theory) | empty — awaiting branch push |
+| `patent_data/` (repo root) | Group 1 (this group) | 151K+ patents, expanding via Lens.org backfill |
+
 ## How to Use This Vault
 
-1. **Graph view** — Open Obsidian's graph view to see connections between discoveries, patents, and chemistries
-2. **Discoveries** — Browse `discoveries/` for agent-flagged anomalies
-3. **Your notes** — Add observations in `notes/`. Link to discoveries with `[[wikilinks]]`
-4. **Tags** — Filter by `#surprise/filing_spike`, `#severity/high`, `#chemistry/solid-state`, etc.
+1. **Graph view** — Open Obsidian's graph view to see connections between discoveries, patents, chemistries, and concepts
+2. **Concepts** — Start in `concepts/` for the theory framing of each finding
+3. **Discoveries** — Browse `discoveries/` for agent-flagged anomalies
+4. **Your notes** — Add observations in `notes/`. Link to discoveries with `[[wikilinks]]`
+5. **Tags** — Filter by `#surprise/filing_spike`, `#severity/high`, `#chemistry/solid-state`, `#theory/s-curve`, etc.
 
 ## Notes
 
