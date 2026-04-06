@@ -132,14 +132,22 @@ def build_query(cpc_prefix, date_from=None, date_to=None, offset=0, size=100):
     return query
 
 
-def lens_api_request(query, token, retries=3):
-    """Make a request to the Lens.org patent API with retries."""
+def lens_api_request(query, token, retries=6):
+    """Make a request to the Lens.org patent API with retries.
+
+    Lens enforces a per-hour (and per-day) rate limit. When we hit it,
+    a short retry budget gives up too fast and silently drops chemistries.
+    The backoff schedule below (4s, 30s, 120s, 300s, 600s, 600s) lets a
+    single call ride through ~28 minutes of throttling before giving up,
+    which is enough to recover from most per-hour rate windows.
+    """
     headers = {
         "Authorization": f"Bearer {token}",
         "Content-Type": "application/json",
         "Accept": "application/json",
     }
     data = json.dumps(query).encode("utf-8")
+    rate_limit_backoff = [4, 30, 120, 300, 600, 600]
 
     for attempt in range(retries):
         try:
@@ -149,8 +157,8 @@ def lens_api_request(query, token, retries=3):
         except HTTPError as e:
             body = e.read().decode("utf-8", errors="replace")
             if e.code == 429:
-                wait = min(2 ** (attempt + 2), 60)
-                print(f"  Rate limited (429), waiting {wait}s...")
+                wait = rate_limit_backoff[min(attempt, len(rate_limit_backoff) - 1)]
+                print(f"  Rate limited (429), waiting {wait}s (attempt {attempt + 1}/{retries})...")
                 time.sleep(wait)
                 continue
             elif e.code == 401:
@@ -365,6 +373,14 @@ def lens_to_project_format(doc, chemistry):
                         if j and d:
                             cited_patents.append(f"{j}{d}")
 
+    # Forward citations from biblio.cited_by.patents (the search API DOES return this)
+    cited_by = biblio.get("cited_by", {})
+    forward_count = 0
+    if isinstance(cited_by, dict):
+        cited_by_patents = cited_by.get("patents", [])
+        if isinstance(cited_by_patents, list):
+            forward_count = len(cited_by_patents)
+
     # Build structured record
     def field_entry(value, confidence=0.90, evidence_src="Lens.org API"):
         if value is not None and value != "" and value != []:
@@ -385,7 +401,7 @@ def lens_to_project_format(doc, chemistry):
         "priority_date": field_entry(priority_date, 0.90),
         "cpc_classifications": field_entry("; ".join(cpc_codes) if cpc_codes else None, 0.95),
         "ipc_classifications": field_entry("; ".join(ipc_codes) if ipc_codes else None, 0.90),
-        "forward_citations_count": field_entry(None, 0.0),  # Not in search results
+        "forward_citations_count": field_entry(forward_count if forward_count > 0 else None, 0.85),
         "backward_citations_count": field_entry(backward_count if backward_count > 0 else None, 0.80),
         "cited_patents": field_entry("; ".join(cited_patents) if cited_patents else None, 0.80),
         "legal_status": field_entry(legal_status if legal_status else None, 0.85),
