@@ -1,0 +1,61 @@
+{
+  "patent_number": "WO2019191787A2",
+  "title": "Solid-state electrolytes with biomimetic ionic channels for batteries and methods of making same",
+  "abstract": "One aspect of the invention relates to a novel class of solid-state electrolytes with biomimetic ionic channels as ionic conductors for electrochemical devices, e.g., batteries. This is achieved by complexing the anions of an electrolyte to the open metal sites of metal-organic frameworks (MOFs), which renders the MOF scaffolds into ionic-channel analogs with fast lithium-ion conductivity and low activation energy.",
+  "inventors": [
+    "Jianguo Xu",
+    "Yunfeng Lu",
+    "Li Shen"
+  ],
+  "assignees": [
+    "University of California Berkeley",
+    "University of California San Diego UCSD",
+    "Ford Cheer International Ltd"
+  ],
+  "filing_date": "2019-05-28",
+  "publication_date": "2019-10-03",
+  "priority_date": "2018-03-30",
+  "cpc_classifications": [
+    "H01M10/05",
+    "H01M10/052",
+    "H01M10/054",
+    "H01M10/0564",
+    "H01M10/0565",
+    "Y02E60/10"
+  ],
+  "ipc_classifications": [
+    "H01M10/00",
+    "H01M10/05",
+    "H01M10/052",
+    "H01M10/054",
+    "H01M10/056",
+    "H01M10/0564",
+    "H01M10/0565"
+  ],
+  "forward_citations_count": 10,
+  "backward_citations_count": 6,
+  "cited_patents": [
+    "US9105940",
+    "US16/369031",
+    "US15/888232",
+    "US15/888223",
+    "US62/650580",
+    "US62/650623",
+    "US62/455752",
+    "US62/455800"
+  ],
+  "legal_status": "Ceased",
+  "family_members": [
+    "WO2019191787A2",
+    "WO2019191787A3",
+    "WO2019191787A8"
+  ],
+  "claims_count": 20,
+  "independent_claims": [
+    "Claim 1: A solid-state electrolyte usable for ionic conductor for an electrochemical device, comprising: a composite synthesized from a material of metal-organic frameworks (MOFs) soaked in a liquid electrolyte, the MOFs being a class of crystalline porous solids constructed from metal cluster nodes and organic linkers.",
+    "Claim 9: A method for fabricating a solid-state electrolyte usable for ionic conductor for an electrochemical device, comprising: providing a material of metal-organic frameworks (MOFs), the MOFs being a class of crystalline porous solids constructed from metal cluster nodes and organic linkers; activating the MOF material under vacuum at a temperature greater than 150 C for a period of time; soaking the activated MOF material in a liquid electrolyte to form a mixture; and filtrating the mixture and removing any excessive solvent to obtain the solid-state electrolyte in a free-flowing power form.",
+    "Claim 16: A composite electrolyte membrane usable for ionic conductor for an electrochemical device, comprising: the solid-state electrolyte of claim 1; and a binder mixed with the solid-state electrolyte.",
+    "Claim 19: An electrochemical device, comprising: the composite electrolyte membrane of claim 16; a positive electrode; and a negative electrode, wherein the composite electrolyte membrane is disposed between the positive electrode and the negative electrode."
+  ],
+  "description_excerpt": "SOLID-STATE ELECTROLYTES WITH BIOMIMETIC IONIC CHANNELS FOR BATTERIES AND METHODS OF MAKING SAME CROSS-REFERENCE TO RELATED PATENT APPLICATIONS This application claims priority to and the benefit of U.S. Provisional Patent Application Serial Nos. 62/650,580, and 62/650,623, both filed March 30, 2018. This application also relates to U.S. Patent Application Serial No. 16/369,031, filed March 29, 2019, which is incorporated herein in its entirety by reference. This application also is a continuation-in-p"
+}

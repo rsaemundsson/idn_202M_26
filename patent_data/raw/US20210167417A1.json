@@ -1,0 +1,73 @@
+{
+  "patent_number": "US20210167417A1",
+  "title": "Solid-state battery",
+  "abstract": "Provided herein solid-state battery architectures that include an oxide electrolyte in contact with the anode of an electrochemical cell and a sulfide electrolyte in contact with the cathode of an electrochemical cell.",
+  "inventors": [
+    "Cheng-Chieh W. CHAO",
+    "Christopher T. DEKMEZIAN",
+    "Shuang Li"
+  ],
+  "assignees": [
+    "Quantumscape Battery Inc"
+  ],
+  "filing_date": "2019-06-06",
+  "publication_date": "2021-06-03",
+  "priority_date": "2018-06-06",
+  "cpc_classifications": [
+    "H01M10/00",
+    "H01M10/05",
+    "H01M10/052",
+    "H01M10/056",
+    "H01M10/0561",
+    "H01M10/0562",
+    "H01M10/058",
+    "H01M10/0585",
+    "H01M2220/00",
+    "H01M2220/20",
+    "H01M2300/00",
+    "H01M2300/0017",
+    "H01M2300/0065",
+    "H01M2300/0068",
+    "H01M2300/0071",
+    "H01M2300/0088",
+    "H01M2300/0094",
+    "H01M2300/0097",
+    "H01M4/00",
+    "H01M4/02",
+    "H01M4/04",
+    "H01M4/0402",
+    "H01M4/0404",
+    "H01M4/36",
+    "H01M4/362",
+    "H01M4/366",
+    "H01M4/38",
+    "H01M4/381",
+    "H01M4/382",
+    "H01M4/58",
+    "H01M4/581",
+    "H01M4/5815",
+    "H01M4/62"
+  ],
+  "forward_citations_count": 20,
+  "backward_citations_count": 211,
+  "legal_status": "Pending",
+  "family_members": [
+    "CN119092792A",
+    "CN202411404235",
+    "CN112243543B",
+    "CN201980038035",
+    "EP3804021A1",
+    "WO2019236904A1",
+    "WO2019078897A1",
+    "WO2017096088A1",
+    "WO2017197406A1",
+    "US20240405265A1"
+  ],
+  "claims_count": 24,
+  "independent_claims": [
+    "1. A solid-state electrochemical cell (SSEC), comprising:(a) a positive electrode layer comprising an active material and a sulfide catholyte;(b) a single ion conducting, solid-state buffer;(c) a borohydride bonding layer; and(d) a lithium-stuffed garnet layer;wherein:the buffer is mixed within the positive electrode layer,the buffer is a layer in contact with the positive electrode layer, orthe buffer is mixed within the positive electrode layer and the buffer is a layer in contact with the positive electrode layer;wherein the borohydride bonding layer is between and in contact with the lithium-stuffed garnet layer and either (i) the positive electrode layer with a buffer mixed therein or (ii) a buffer layer in contact with the positive electrode.",
+    "23. A method of making an electrochemical cell:providing a slurry comprising an active material, a catholyte, and a solvent;depositing the slurry onto a current collector;drying the slurry;providing a second slurry comprising a single ion conducting, solid-state buffer;depositing the second slurry onto a substrate;drying the second slurry;transferring the dried second slurry onto the first slurry once dried to form a stack;applying pressure and heat to the stack;providing a solid-state separator;depositing a borohydride layer onto the solid-state separator;combining the stack with the solid-state separator having a borohydride layer thereupon to form an electrochemical cell stack; and applying pressure and heat to the cell stack.",
+    "24. A dual layer stack comprising:(a) a positive electrode layer comprising an active material and a sulfide catholyte; and(b) a single ion conducting, solid-state buffer;wherein the buffer is mixed within the positive electrode layer, or is a layer in contact with the positive electrode layer, or both."
+  ],
+  "description_excerpt": "Descriptiontranslated fromCROSS-REFERENCE TO RELATED APPLICATIONS[0001]The application claims the benefit of priority to U.S. Provisional Patent Application No. 62/681,576, filed Jun. 6, 2018, and titled HYBRID SOLID-STATE BATTERY, the entire contents of which are herein incorporated by reference in their entirety for all purposes.FIELD[0002]The present disclosure concerns solid-state rechargeable batteries, which are also known as secondary batteries.BACKGROUND[0003]Batteries are referred to as"
+}

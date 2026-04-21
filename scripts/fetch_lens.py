@@ -93,8 +93,27 @@ def get_api_token():
     return token
 
 
-def build_query(cpc_prefix, date_from=None, date_to=None, offset=0, size=100):
-    """Build a Lens.org patent search query."""
+LENS_INCLUDE_FIELDS = [
+    "lens_id",
+    "doc_number",
+    "jurisdiction",
+    "kind",
+    "date_published",
+    "doc_key",
+    "abstract",
+    "biblio",
+    "legal_status",
+    "families",
+]
+
+
+def build_query(cpc_prefix, date_from=None, date_to=None, offset=0, size=100, scroll=None):
+    """Build a Lens.org patent search query.
+
+    If `scroll` is set (e.g. "1m"), use cursor-based pagination — required by
+    Lens once a result set exceeds 10,000 hits. Cursor mode forbids `from`,
+    so we omit it. Subsequent pages are fetched via build_scroll_query().
+    """
     must_clauses = [
         {"match": {"class_cpc.symbol": cpc_prefix}}
     ]
@@ -114,22 +133,19 @@ def build_query(cpc_prefix, date_from=None, date_to=None, offset=0, size=100):
             }
         },
         "size": size,
-        "from": offset,
-        "include": [
-            "lens_id",
-            "doc_number",
-            "jurisdiction",
-            "kind",
-            "date_published",
-            "doc_key",
-            "abstract",
-            "biblio",
-            "legal_status",
-            "families",
-        ],
+        "include": LENS_INCLUDE_FIELDS,
         "sort": [{"date_published": "desc"}],
     }
+    if scroll:
+        query["scroll"] = scroll
+    else:
+        query["from"] = offset
     return query
+
+
+def build_scroll_query(scroll_id, scroll="1m"):
+    """Continuation query for an open scroll cursor."""
+    return {"scroll_id": scroll_id, "scroll": scroll}
 
 
 def lens_api_request(query, token, retries=6):
@@ -453,72 +469,99 @@ def save_checkpoint(checkpoint):
         json.dump(checkpoint, f, indent=2)
 
 
+def _process_docs(docs, chemistry, existing, new_patents):
+    """Write structured files for a batch of Lens docs. Returns (new_count, skipped_count)."""
+    new_count = 0
+    skipped_count = 0
+    for doc in docs:
+        pnum = extract_patent_number(doc)
+        safe_pnum = safe_filename(pnum)
+
+        if safe_pnum in existing:
+            skipped_count += 1
+            continue
+
+        # Classify using CPC codes from the document
+        doc_cpc = extract_classifications(doc, "cpc")
+        chem = classify_by_cpc(doc_cpc) or chemistry
+
+        structured = lens_to_project_format(doc, chem)
+        completeness = compute_completeness(structured)
+
+        out_file = STRUCTURED_DIR / f"{safe_pnum}.json"
+        with open(out_file, "w", encoding="utf-8") as f:
+            json.dump(structured, f, indent=2, ensure_ascii=False)
+
+        existing.add(safe_pnum)
+        new_patents.append({
+            "patent_number": pnum,
+            "chemistry": chem,
+            "completeness": completeness,
+        })
+        new_count += 1
+    return new_count, skipped_count
+
+
 def fetch_chemistry(chemistry, cpc_prefixes, token, date_from, date_to, limit, existing, dry_run=False):
-    """Fetch patents for a single chemistry from Lens.org."""
+    """Fetch patents for a single chemistry from Lens.org.
+
+    Uses Lens's scroll/cursor pagination, which is required for any result set
+    larger than 10,000 hits. The first call sends the full query plus
+    `"scroll": "1m"` and Lens returns a `scroll_id`; subsequent calls re-POST
+    with just `{"scroll_id": ..., "scroll": "1m"}` until the data array is empty
+    or we hit `limit`.
+    """
     new_patents = []
     skipped = 0
+    SCROLL_TTL = "1m"
 
     for cpc_prefix in cpc_prefixes:
-        offset = 0
         batch_size = min(100, limit)
         total_for_prefix = 0
 
-        while total_for_prefix < limit:
-            query = build_query(cpc_prefix, date_from, date_to, offset, batch_size)
+        # First call: opens the scroll cursor
+        query = build_query(cpc_prefix, date_from, date_to, size=batch_size, scroll=SCROLL_TTL)
 
-            if dry_run:
-                print(f"    [DRY RUN] Would query: CPC={cpc_prefix}, offset={offset}, size={batch_size}")
-                break
+        if dry_run:
+            print(f"    [DRY RUN] Would scroll-query: CPC={cpc_prefix}, size={batch_size}")
+            continue
 
-            result = lens_api_request(query, token)
-            if not result:
-                print(f"    Failed to fetch results for CPC {cpc_prefix} at offset {offset}")
-                break
+        result = lens_api_request(query, token)
+        if not result:
+            print(f"    Failed to open scroll for CPC {cpc_prefix}")
+            continue
 
-            total_available = result.get("total", 0)
+        total_available = result.get("total", 0)
+        scroll_id = result.get("scroll_id")
+        print(f"    CPC {cpc_prefix}: {total_available} total results available (scroll)")
+
+        page = 0
+        while True:
             docs = result.get("data", [])
-
             if not docs:
                 break
 
-            if offset == 0:
-                print(f"    CPC {cpc_prefix}: {total_available} total results available")
+            new_count, skipped_count = _process_docs(docs, chemistry, existing, new_patents)
+            total_for_prefix += new_count
+            skipped += skipped_count
+            page += 1
 
-            for doc in docs:
-                pnum = extract_patent_number(doc)
-                safe_pnum = safe_filename(pnum)
+            if page % 10 == 0:
+                print(f"      page {page}: {total_for_prefix} new, {skipped} skipped so far")
 
-                if safe_pnum in existing:
-                    skipped += 1
-                    continue
-
-                # Classify using CPC codes from the document
-                doc_cpc = extract_classifications(doc, "cpc")
-                chem = classify_by_cpc(doc_cpc) or chemistry
-
-                structured = lens_to_project_format(doc, chem)
-                completeness = compute_completeness(structured)
-
-                # Write to structured directory
-                out_file = STRUCTURED_DIR / f"{safe_pnum}.json"
-                with open(out_file, "w", encoding="utf-8") as f:
-                    json.dump(structured, f, indent=2, ensure_ascii=False)
-
-                existing.add(safe_pnum)
-                new_patents.append({
-                    "patent_number": pnum,
-                    "chemistry": chem,
-                    "completeness": completeness,
-                })
-                total_for_prefix += 1
-
-            offset += len(docs)
-
-            # Respect rate limits
-            time.sleep(1.2)
-
-            if offset >= total_available or offset >= limit:
+            if total_for_prefix >= limit:
                 break
+            if not scroll_id:
+                break
+
+            time.sleep(1.2)  # rate limit
+
+            result = lens_api_request(build_scroll_query(scroll_id, SCROLL_TTL), token)
+            if not result:
+                print(f"    Scroll continuation failed for CPC {cpc_prefix} after page {page}")
+                break
+            # scroll_id may rotate
+            scroll_id = result.get("scroll_id", scroll_id)
 
     return new_patents, skipped
 

@@ -1,570 +1,363 @@
 [
   {
-    "patent_number": "US12278326B2",
-    "title": "Secondary battery and method for manufacturing the same",
-    "chemistry_assigned": "li-polymer",
-    "chemistry_source": "cpc",
-    "chemistry_confidence": 0.95,
-    "cpc_codes": "H01M10/0422; H01M10/0431; H01M10/0587; H01M10/4235; H01M50/538",
-    "completeness_score": 0.4
-  },
-  {
-    "patent_number": "US11552359B2",
-    "title": "Power storage device",
-    "chemistry_assigned": "li-polymer",
-    "chemistry_source": "cpc",
-    "chemistry_confidence": 0.95,
-    "cpc_codes": "H01M50/186; H01G2/08; H01G11/10; H01G11/18; H01G11/26; H01G11/78; H01G11/80; H01M10/0585; H01M10/282; H01M10/613; H01M10/625; H01M10/647; H01M10/655; H01M10/6557; H01M50/183; H01M50/209; H01M50/249; H01M50/26; H01M50/317",
-    "completeness_score": 0.4
-  },
-  {
-    "patent_number": "US9281542B2",
-    "title": "Electricity storage device and welding method",
-    "chemistry_assigned": "li-polymer",
-    "chemistry_source": "cpc",
-    "chemistry_confidence": 0.95,
-    "cpc_codes": "H01M10/0585; H01G11/66; H01G11/74; H01G11/84; H01M50/536; H01M50/54",
-    "completeness_score": 0.4
-  },
-  {
-    "patent_number": "US11271271B2",
-    "title": "Bus bar and battery pack including the same",
-    "chemistry_assigned": "li-polymer",
-    "chemistry_source": "cpc",
-    "chemistry_confidence": 0.95,
-    "cpc_codes": "H01M50/204; H01M10/0585; H01M50/296; H01M50/502; H01M50/503; H01M50/505; H01M50/581",
-    "completeness_score": 0.4
-  },
-  {
-    "patent_number": "US11260586B2",
-    "title": "Multimaterial 3d-printing with functional fiber",
-    "chemistry_assigned": "li-polymer",
-    "chemistry_source": "cpc",
-    "chemistry_confidence": 0.95,
-    "cpc_codes": "B29C64/209; B29C64/118; B29C70/88; B33Y10/00; B33Y30/00; B33Y80/00; G01K7/16; H01B7/0233; H01B7/0275; H01B13/0016; H01B13/14; H01M10/058; H05B33/04; H05B33/10; H05K5/065; H10F77/12; H10F77/50; H10N30/02; H10N30/883",
-    "completeness_score": 0.4
-  },
-  {
-    "patent_number": "US9812686B2",
-    "title": "Manufacturing method of secondary battery, secondary battery, and assembled battery",
-    "chemistry_assigned": "li-polymer",
-    "chemistry_source": "cpc",
-    "chemistry_confidence": 0.95,
-    "cpc_codes": "H01M50/317; H01M10/058; H01M50/636",
-    "completeness_score": 0.4
-  },
-  {
-    "patent_number": "US11721834B2",
-    "title": "Solid-state electrolyte, solid-state battery including the electrolyte, and method of making the same",
-    "chemistry_assigned": "li-ion",
-    "chemistry_source": "cpc",
-    "chemistry_confidence": 0.95,
-    "cpc_codes": "H01M10/0562; C01B21/083; H01M4/382; H01M4/405; H01M4/661; H01M4/662; H01M4/663; H01M10/052; H01M50/449",
-    "completeness_score": 0.4
-  },
-  {
-    "patent_number": "US9692057B2",
-    "title": "Copper-covered steel foil, negative electrode, and battery",
-    "chemistry_assigned": "li-ion",
-    "chemistry_source": "cpc",
-    "chemistry_confidence": 0.95,
-    "cpc_codes": "H01M4/661; B23K20/04; B23K20/227; B32B15/015; C22C38/001; C22C38/002; C22C38/004; C22C38/02; C22C38/04; C22C38/06; C22C38/20; C22C38/22; C22C38/26; C22C38/28; C22C38/32; C22C38/42; C22C38/44; C22C38/46; C22C38/48; C22C38/50; C22C38/60; C25D3/38; C25D5/10; C25D5/12; C25D7/0614; H01M4/0404; H01M4/133; H01M4/587; H01M4/662; H01M4/667; H01M10/0525",
-    "completeness_score": 0.4
-  },
-  {
-    "patent_number": "US10446845B2",
-    "title": "Electrochemical cells with a high voltage cathode",
-    "chemistry_assigned": "li-ion",
-    "chemistry_source": "cpc",
-    "chemistry_confidence": 0.95,
-    "cpc_codes": "H01M4/505; H01G11/28; H01G11/32; H01G11/48; H01G11/50; H01G11/56; H01M4/131; H01M4/134; H01M4/382; H01M4/525; H01M4/625; H01M10/0525; H01M10/0562; H01M10/0585",
-    "completeness_score": 0.4
-  },
-  {
-    "patent_number": "US12002949B2",
-    "title": "Negative electrode and secondary battery including the same",
-    "chemistry_assigned": "li-ion",
-    "chemistry_source": "cpc",
-    "chemistry_confidence": 0.95,
-    "cpc_codes": "H01M4/366; H01M4/133; H01M4/134; H01M4/364; H01M4/386; H01M4/587; H01M4/625; H01M10/0525",
-    "completeness_score": 0.4
-  },
-  {
-    "patent_number": "US7279249B2",
-    "title": "Organic electrolytic solution and lithium battery employing the same",
-    "chemistry_assigned": "li-ion",
-    "chemistry_source": "cpc",
-    "chemistry_confidence": 0.95,
-    "cpc_codes": "H01M10/0567; H01B1/122; H01M6/164; H01M6/166; H01M6/168; H01M10/052; H01M10/0568; H01M10/0569",
-    "completeness_score": 0.4
-  },
-  {
-    "patent_number": "US9620828B2",
-    "title": "Process for recycling volatile battery sources",
-    "chemistry_assigned": "li-ion",
-    "chemistry_source": "cpc",
-    "chemistry_confidence": 0.95,
-    "cpc_codes": "H01M10/54; A62D3/30; A62D3/36; B01D53/1418; B01D53/1425; H01M10/0525",
-    "completeness_score": 0.4
-  },
-  {
-    "patent_number": "US8709674B2",
-    "title": "Fuel cell support structure",
-    "chemistry_assigned": "fuel-cell",
-    "chemistry_source": "cpc",
-    "chemistry_confidence": 0.95,
-    "cpc_codes": "H01M8/12; H01M4/861; H01M4/8636; H01M4/8642; H01M4/8647; H01M4/9016; H01M4/9033; H01M8/1226; H01M8/243",
-    "completeness_score": 0.4
-  },
-  {
-    "patent_number": "US7628171B2",
-    "title": "Fluid leak preventing structure",
-    "chemistry_assigned": "fuel-cell",
-    "chemistry_source": "cpc",
-    "chemistry_confidence": 0.95,
-    "cpc_codes": "H01M8/1009; H01M8/0258; H01M8/0271; H01M8/04216",
-    "completeness_score": 0.4
-  },
-  {
-    "patent_number": "US6607856B2",
-    "title": "Solid polymer electrolyte having high-durability",
-    "chemistry_assigned": "fuel-cell",
-    "chemistry_source": "cpc",
-    "chemistry_confidence": 0.95,
-    "cpc_codes": "C08J5/20; C08J5/2287; H01M8/1023; H01M8/1039; H01M8/106; H01M8/1072; H01M8/1088",
-    "completeness_score": 0.4
-  },
-  {
-    "patent_number": "US8530106B2",
-    "title": "End cell thermal barrier having variable properties",
-    "chemistry_assigned": "fuel-cell",
-    "chemistry_source": "cpc",
-    "chemistry_confidence": 0.95,
-    "cpc_codes": "H01M8/04014",
-    "completeness_score": 0.4
-  },
-  {
-    "patent_number": "US7732074B2",
-    "title": "Fuel cell system",
-    "chemistry_assigned": "fuel-cell",
-    "chemistry_source": "cpc",
-    "chemistry_confidence": 0.95,
-    "cpc_codes": "H01M8/04022; H01M8/04156; H01M8/04268; H01M8/04358; H01M8/04365; H01M8/04388; H01M8/04395; H01M8/04417; H01M8/04425; H01M8/04731; H01M8/04753; H01M8/04776; H01M8/0662",
-    "completeness_score": 0.4
-  },
-  {
-    "patent_number": "US11258083B2",
-    "title": "On-board aircraft electrochemical system",
-    "chemistry_assigned": "fuel-cell",
-    "chemistry_source": "cpc",
-    "chemistry_confidence": 0.95,
-    "cpc_codes": "H01M8/04753; A62C3/08; A62C99/0018; B64D37/32; H01M8/04201; H01M8/04761; H01M8/04865; H01M8/1231",
-    "completeness_score": 0.4
-  },
-  {
-    "patent_number": "US6426863B1",
-    "title": "Electrochemical capacitor",
-    "chemistry_assigned": "supercapacitor",
-    "chemistry_source": "cpc",
-    "chemistry_confidence": 0.95,
-    "cpc_codes": "H01G11/02; H01G11/26; H01G11/28; H01G11/32; H01G11/46; H01G11/56; H01G11/58; H01G11/62; H01M4/667; H01M6/181; H01M10/4264",
-    "completeness_score": 0.4
-  },
-  {
-    "patent_number": "US8877376B2",
-    "title": "Electrode for secondary battery, slurry for secondary battery electrode, and secondary battery",
-    "chemistry_assigned": "supercapacitor",
-    "chemistry_source": "cpc",
-    "chemistry_confidence": 0.95,
-    "cpc_codes": "H01M4/13; H01G11/38; H01M4/242; H01M4/32; H01M4/621; H01M4/622",
-    "completeness_score": 0.4
-  },
-  {
-    "patent_number": "US12418017B2",
-    "title": "Method for manufacturing dry electrode",
-    "chemistry_assigned": "supercapacitor",
-    "chemistry_source": "cpc",
-    "chemistry_confidence": 0.95,
-    "cpc_codes": "H01M4/0435; B05C11/02; B22F7/08; B29C43/58; B29C66/83411; H01G11/82; H01G11/86; H01G13/02; H01M4/0404",
-    "completeness_score": 0.4
-  },
-  {
-    "patent_number": "US10134531B2",
-    "title": "Composition comprising a specific ionic liquid",
-    "chemistry_assigned": "supercapacitor",
-    "chemistry_source": "cpc",
-    "chemistry_confidence": 0.95,
-    "cpc_codes": "H01G11/26; H01G11/52; H01G11/60; H01G11/62",
-    "completeness_score": 0.4
-  },
-  {
-    "patent_number": "US9905817B2",
-    "title": "Resin-metal composite seal container and method for producing same",
-    "chemistry_assigned": "supercapacitor",
-    "chemistry_source": "cpc",
-    "chemistry_confidence": 0.95,
-    "cpc_codes": "H01G11/84; H01G9/10; H01G9/145; H01G11/80; H01G13/00; H01G13/003; H01M50/105; H01M50/119; H01M50/121; H01M50/124; H01M50/1243; H01M50/131; H01M50/133",
-    "completeness_score": 0.4
-  },
-  {
-    "patent_number": "US11942657B2",
-    "title": "Inter-terminal connection structure",
-    "chemistry_assigned": "supercapacitor",
-    "chemistry_source": "cpc",
-    "chemistry_confidence": 0.95,
-    "cpc_codes": "H01M50/296; H01M50/503; H01G11/12; H01G11/74; H01M50/258; H01M50/505; H01R11/09",
-    "completeness_score": 0.4
-  },
-  {
-    "patent_number": "US11539072B1",
-    "title": "Lithium-ion conducting composite material",
-    "chemistry_assigned": "solid-state",
-    "chemistry_source": "cpc",
-    "chemistry_confidence": 0.95,
-    "cpc_codes": "H01M10/0562; C01G49/009",
-    "completeness_score": 0.4
-  },
-  {
-    "patent_number": "US10446840B2",
-    "title": "Rechargeable zinc-ion batteries having flexible shape memory",
-    "chemistry_assigned": "solid-state",
-    "chemistry_source": "cpc",
-    "chemistry_confidence": 0.95,
-    "cpc_codes": "H01M4/42; H01M4/0404; H01M4/0438; H01M4/045; H01M4/38; H01M4/624; H01M4/626; H01M4/70; H01M4/765; H01M10/04; H01M10/054; H01M10/0565; H01M10/0568; H01M10/36",
-    "completeness_score": 0.4
-  },
-  {
-    "patent_number": "US11050091B2",
-    "title": "Solid battery, manufacturing method of solid battery, battery pack, vehicle, power storage system, power tool, and electronic equipment",
-    "chemistry_assigned": "solid-state",
-    "chemistry_source": "cpc",
-    "chemistry_confidence": 0.95,
-    "cpc_codes": "H01M10/0585; B60K6/46; H01M4/13; H01M4/139; H01M4/66; H01M10/0562; H01M10/0565; H01M10/425; H01M10/44; H01M10/46",
-    "completeness_score": 0.4
-  },
-  {
-    "patent_number": "US4826743A",
-    "title": "Solid-state lithium battery",
-    "chemistry_assigned": "solid-state",
-    "chemistry_source": "cpc",
-    "chemistry_confidence": 0.95,
-    "cpc_codes": "H01M10/0562",
-    "completeness_score": 0.4
-  },
-  {
-    "patent_number": "US7901658B2",
-    "title": "Chemically stable solid lithium ion conductor",
-    "chemistry_assigned": "solid-state",
-    "chemistry_source": "cpc",
-    "chemistry_confidence": 0.95,
-    "cpc_codes": "C01G33/006; C01G35/006; H01G11/50; H01G11/56; H01M6/185; H01M8/1246; H01M10/0562",
-    "completeness_score": 0.4
-  },
-  {
-    "patent_number": "US10593961B2",
-    "title": "Anode protective dopants for stabilizing electrochemical systems",
-    "chemistry_assigned": "solid-state",
-    "chemistry_source": "cpc",
-    "chemistry_confidence": 0.95,
-    "cpc_codes": "H01M6/5072; H01M4/38; H01M4/381; H01M4/62; H01M4/628; H01M6/164; H01M6/168; H01M6/181; H01M6/40; H01M10/0565; H01M10/0567; H01M10/0569; H01M10/4235",
-    "completeness_score": 0.4
-  },
-  {
-    "patent_number": "US4012234A",
-    "title": "Water activation and pressure equalization of electrochemical batteries",
-    "chemistry_assigned": "lead-acid",
-    "chemistry_source": "cpc",
-    "chemistry_confidence": 0.95,
-    "cpc_codes": "H01M6/34; H01M10/06",
-    "completeness_score": 0.4
-  },
-  {
-    "patent_number": "US7597998B2",
-    "title": "Lead acid battery including antimony",
-    "chemistry_assigned": "lead-acid",
-    "chemistry_source": "cpc",
-    "chemistry_confidence": 0.95,
-    "cpc_codes": "H01M10/06; H01M4/16; H01M4/57; H01M4/661; H01M4/667; H01M4/745",
-    "completeness_score": 0.4
-  },
-  {
-    "patent_number": "US10830827B2",
-    "title": "Operating conditions information system for an energy storage device",
-    "chemistry_assigned": "lead-acid",
-    "chemistry_source": "cpc",
-    "chemistry_confidence": 0.95,
-    "cpc_codes": "G01R31/392; F02N11/0862; G01K3/08; G01R31/3647; G01R31/3648; G01R31/367; G01R31/371; G01R31/374; G01R31/379; G01R31/382; G01R31/3835; G01R31/388; G01R31/396; G01W1/00; G06F1/28; G06F3/0482; G06F3/0484; G06Q10/06315; G06Q50/06; G08B13/1418; G08B25/001; H01M10/06; H01M10/425; H01M10/4257; H01M10/48; H01M10/482; H01M10/486; H01M10/488; H01M50/209; H01M50/284; H02J7/00032; H02J7/00309; H02J7/0047; H02J13/00002; H02J13/00022; H04W4/021",
-    "completeness_score": 0.4
-  },
-  {
-    "patent_number": "US12166245B2",
-    "title": "Cap for battery terminal",
-    "chemistry_assigned": "lead-acid",
-    "chemistry_source": "cpc",
-    "chemistry_confidence": 0.95,
-    "cpc_codes": "H01M50/571; H01M10/06; H01M50/543; H01M50/55; H01M50/553; H01M50/561",
-    "completeness_score": 0.4
-  },
-  {
-    "patent_number": "US10084209B2",
-    "title": "Valve regulated lead-acid battery",
-    "chemistry_assigned": "lead-acid",
-    "chemistry_source": "cpc",
-    "chemistry_confidence": 0.95,
-    "cpc_codes": "H01M10/121; C22C11/06; H01M4/685; H01M4/73; H01M10/06",
-    "completeness_score": 0.4
-  },
-  {
-    "patent_number": "US11114873B2",
-    "title": "Contingency battery charging system",
-    "chemistry_assigned": "lead-acid",
-    "chemistry_source": "cpc",
-    "chemistry_confidence": 0.95,
-    "cpc_codes": "H02J7/0045; B60L1/006; B60L53/50; B60L53/80; H01M10/06; H01M50/247; H02J7/1423; H02J7/342",
-    "completeness_score": 0.4
-  },
-  {
-    "patent_number": "US9172094B2",
-    "title": "Template electrode structures for depositing active materials",
+    "patent_number": "US6733922B2",
+    "title": "Carbonaceous material and lithium secondary batteries comprising same",
     "chemistry_assigned": "lithium-sulfur",
     "chemistry_source": "cpc",
     "chemistry_confidence": 0.95,
-    "cpc_codes": "H01M4/366; H01M4/0428; H01M4/134; H01M4/136; H01M4/1395; H01M4/38; H01M4/386; H01M4/58; H01M4/66; H01M4/661; H01M4/667; H01M4/75",
+    "cpc_codes": "H01M4/40; H01M4/362; H01M4/366; H01M4/587",
     "completeness_score": 0.4
   },
   {
-    "patent_number": "US9490474B2",
-    "title": "Method for manufacturing positive electrode active material for energy storage device and energy storage device",
+    "patent_number": "US5262255A",
+    "title": "Negative electrode for non-aqueous electrolyte secondary battery",
     "chemistry_assigned": "lithium-sulfur",
     "chemistry_source": "cpc",
     "chemistry_confidence": 0.95,
-    "cpc_codes": "H01M4/1397; H01M4/0433; H01M4/0471; H01M4/366; H01M4/38; H01M4/5825; H01M4/625",
+    "cpc_codes": "H01M10/05; H01M4/0459; H01M4/0461; H01M4/13; H01M4/38; H01M4/5815; H01M4/621",
     "completeness_score": 0.4
   },
   {
-    "patent_number": "US9991016B2",
-    "title": "Surface-modified carbon hybrid particles, methods of making, and applications of the same",
+    "patent_number": "JP7670768B2",
+    "title": "\u591a\u5c64\u96fb\u6975\u819c\u306e\u305f\u3081\u306e\u7d44\u6210\u7269\u304a\u3088\u3073\u65b9\u6cd5",
     "chemistry_assigned": "lithium-sulfur",
     "chemistry_source": "cpc",
     "chemistry_confidence": 0.95,
-    "cpc_codes": "H01B1/04; C01B32/21; H01B13/0026; H01G11/24; H01G11/26; H01G11/42; H01M4/133; H01M4/366; H01M4/583; H01M4/587; H01M4/625; H01M4/627",
-    "completeness_score": 0.4
+    "cpc_codes": "H01G11/04; H01G11/26; H01G11/28; H01G11/38; H01G11/50; H01G11/86; H01M4/366; H01M4/043; H01M4/0435; H01M4/13; H01M4/139; H01M4/5815; H01M4/38; H01M4/622; Y02E60/10; Y02P70/50; H01M10/04; H01M4/136",
+    "completeness_score": 0.6
   },
   {
-    "patent_number": "US11411216B2",
-    "title": "Electrode slurry, slurry electrode, flow battery and stack",
+    "patent_number": "FR3085161B1",
+    "title": "PROCEDE DE CROISSANCE DE NANOTUBES DE CARBONE EN SURFACE ET DANS LE VOLUME D'UN SUBSTRAT CARBONE POREUX ET UTILISATION POUR PREPARER UNE ELECTRODE",
     "chemistry_assigned": "lithium-sulfur",
     "chemistry_source": "cpc",
     "chemistry_confidence": 0.95,
-    "cpc_codes": "H01M4/368; H01M4/582; H01M8/188",
-    "completeness_score": 0.4
+    "cpc_codes": "H01G11/36; C01B32/162; H01G11/28; H01G11/24; H01G11/86; Y02E60/13; Y02E60/10; C01B32/168; B82Y30/00; B82Y40/00; C01B2202/08; C01B2202/22; C01P2004/03; H01M4/0428; H01M4/583; H01M4/624; H01M4/133",
+    "completeness_score": 0.65
   },
   {
-    "patent_number": "US12278353B2",
-    "title": "Systems and methods for removal and recycling of aluminum impurities from battery waste",
+    "patent_number": "US9882211B2",
+    "title": "Lithium-ion secondary battery and electronic device",
     "chemistry_assigned": "lithium-sulfur",
     "chemistry_source": "cpc",
     "chemistry_confidence": 0.95,
-    "cpc_codes": "H01M4/366; H01M10/54; C01B25/45; C01F7/02; C01G53/42; C22B7/005; C22B7/008; C22B21/0023; H01M4/5825",
+    "cpc_codes": "H01M4/485; G04C10/00; G04G21/00; G06F1/16; G06F1/1626; G06F1/163; G06F1/1635; G06F1/1652; H01M4/483; H01M4/505; H01M4/583; H01M4/623; H01M4/625",
     "completeness_score": 0.4
   },
   {
-    "patent_number": "US6730436B2",
-    "title": "Alkaline cell with improved cathode",
+    "patent_number": "US6787008B2",
+    "title": "Hydrogen generating cell with cathode",
     "chemistry_assigned": "lithium-sulfur",
     "chemistry_source": "cpc",
     "chemistry_confidence": 0.95,
-    "cpc_codes": "H01M6/08; H01M4/582; H01M4/62; H01M4/625",
+    "cpc_codes": "H01M4/244; H01M4/583; H01M4/621; H01M10/0427; H01M10/26; H01M12/06; H01M50/109",
     "completeness_score": 0.4
   },
   {
-    "patent_number": "US5415954A",
-    "title": "Electrical contact outlet for anodes",
-    "chemistry_assigned": "primary-cell",
+    "patent_number": "US7914948B2",
+    "title": "Metallic bipolar plate for fuel cell and method for forming surface layer of the same",
+    "chemistry_assigned": "fuel-cell",
     "chemistry_source": "cpc",
     "chemistry_confidence": 0.95,
-    "cpc_codes": "H01M6/46; H01M4/661; H01M50/528; H01M50/534; H01M50/538",
+    "cpc_codes": "H01M8/0226; C23C8/02; C23C8/14; C23C8/36; C23C8/80; C23C28/04; H01M8/021; H01M8/0217",
     "completeness_score": 0.4
   },
   {
-    "patent_number": "US6294286A",
-    "title": "Quick change battery retainer",
-    "chemistry_assigned": "primary-cell",
+    "patent_number": "US8563191B2",
+    "title": "Fuel cell system and gas leakage detection device",
+    "chemistry_assigned": "fuel-cell",
     "chemistry_source": "cpc",
     "chemistry_confidence": 0.95,
-    "cpc_codes": "H01M10/488; H01M6/505; H01M50/213; H01M50/216",
+    "cpc_codes": "H01M8/04089; H01M8/04388; H01M8/04679; H01M8/04686; H01M8/04753",
     "completeness_score": 0.4
   },
   {
-    "patent_number": "US11695169B2",
-    "title": "Process for the preparation of precursor compounds for lithium battery cathodes",
-    "chemistry_assigned": "primary-cell",
+    "patent_number": "US8182659B2",
+    "title": "Proton exchange membrane (PEM) electrochemical cell having an integral, electrically-conductive, resiliently compressible, porous pad",
+    "chemistry_assigned": "fuel-cell",
     "chemistry_source": "cpc",
     "chemistry_confidence": 0.95,
-    "cpc_codes": "H01M10/54; C22B1/005; C22B7/003; C22B7/007; C22B23/0415; C22B23/0453; C22B23/0461; C22B23/0492; C22B26/12; C22B47/00; H01M6/52",
+    "cpc_codes": "C25B9/19; C25B9/66; C25B9/77; H01M8/0273",
     "completeness_score": 0.4
   },
   {
-    "patent_number": "US4181778A",
-    "title": "Novel battery anode",
-    "chemistry_assigned": "primary-cell",
+    "patent_number": "RU2765572C2",
+    "title": "POWER UNIT WITH SAFE AND RELIABLE HYDROGEN STORAGE DEVICE",
+    "chemistry_assigned": "fuel-cell",
     "chemistry_source": "cpc",
     "chemistry_confidence": 0.95,
-    "cpc_codes": "H01M50/394; H01M4/06; H01M6/40; H01M50/30",
-    "completeness_score": 0.4
+    "cpc_codes": "F17C11/005; H01M8/04216; H01M8/0656; H01M8/04089; H01M16/006; H01M16/003; H01M8/04208; H01M2008/1095; Y02E10/50; Y02E60/32; Y02E60/36; Y02E60/50; Y02E60/10; H01M8/0693; H01M8/06; C25B1/04",
+    "completeness_score": 0.75
   },
   {
-    "patent_number": "US4487821A",
-    "title": "Battery cell for a primary battery",
-    "chemistry_assigned": "primary-cell",
+    "patent_number": "KR20150058977A",
+    "title": "FUEL CELL COMBINING APPARATUS AND FUEL CELL COMBINING METHOD USING THE SAME",
+    "chemistry_assigned": "fuel-cell",
     "chemistry_source": "cpc",
     "chemistry_confidence": 0.95,
-    "cpc_codes": "H01M4/06; H01M6/34",
-    "completeness_score": 0.4
+    "cpc_codes": "Y02E60/50; H01M8/2475; H01M8/04; H01M8/24",
+    "completeness_score": 0.75
   },
   {
-    "patent_number": "US4309490A",
-    "title": "Long life thionyl chloride cell",
-    "chemistry_assigned": "primary-cell",
+    "patent_number": "US11728493B1",
+    "title": "Advanced selectively gas permeable anode flow field design for efficient removal of carbon dioxide in a fuel cell",
+    "chemistry_assigned": "fuel-cell",
     "chemistry_source": "cpc",
     "chemistry_confidence": 0.95,
-    "cpc_codes": "H01M6/14",
+    "cpc_codes": "H01M8/0258; H01M8/1009; H01M8/0234; H01M8/0245; H01M8/026; H01M8/1067; H01M8/241",
     "completeness_score": 0.4
   },
   {
-    "patent_number": "US8531057B1",
-    "title": "Faraday electrical energy sink for a power bus",
+    "patent_number": "US7455922B2",
+    "title": "Energy utilization apparatus and energy utilization method",
     "chemistry_assigned": "flow-battery",
     "chemistry_source": "cpc",
     "chemistry_confidence": 0.95,
-    "cpc_codes": "H01M8/04544; B60L1/003; B60L50/52; B60L50/72; H01M8/186",
+    "cpc_codes": "H01M8/04007; H01M8/04089; H01M8/0612; H01M8/18",
     "completeness_score": 0.4
   },
   {
-    "patent_number": "US6926982B2",
-    "title": "Fuel cell",
+    "patent_number": "US9331356B2",
+    "title": "Electrolyte for redox flow battery and redox flow battery",
     "chemistry_assigned": "flow-battery",
     "chemistry_source": "cpc",
     "chemistry_confidence": 0.95,
-    "cpc_codes": "H01M8/186; H01M8/241",
+    "cpc_codes": "H01M8/188; H01M8/20",
     "completeness_score": 0.4
   },
   {
-    "patent_number": "US10147957B2",
-    "title": "Electrochemical cells having designed flow fields and methods for producing the same",
+    "patent_number": "CN109952676A",
+    "title": "ELECTROCHEMICAL-BASED PURIFICATION OF ELECTROLYTE SOLUTIONS, AND RELATED SYSTEMS AND METHODS",
     "chemistry_assigned": "flow-battery",
     "chemistry_source": "cpc",
     "chemistry_confidence": 0.95,
-    "cpc_codes": "H01M8/0258; H01M8/0234; H01M8/0239; H01M8/0241; H01M8/04276; H01M8/188; H01M8/2455; H01M8/2483",
-    "completeness_score": 0.4
+    "cpc_codes": "C01G31/00; C01G31/02; H01M8/0693; H01M8/188; Y02E60/50; H01M8/06; H01M8/18; C01B3/00",
+    "completeness_score": 0.75
   },
   {
-    "patent_number": "US9431672B2",
-    "title": "Molten-salt electrolyte unitized regenerative hydrogen-halogen fuel cell with anion transfer",
+    "patent_number": "SG11201407689WA",
+    "title": "CIHT POWER SYSTEM",
     "chemistry_assigned": "flow-battery",
     "chemistry_source": "cpc",
     "chemistry_confidence": 0.95,
-    "cpc_codes": "H01M8/22; H01M8/14; H01M8/144; H01M8/186; H01M8/20",
-    "completeness_score": 0.4
+    "cpc_codes": "H01M8/06; H01M8/00; H01M8/144; H01M8/146; Y02E30/10; Y02E60/50; H01M8/186; H01M4/86; H01M8/0606; H01M16/003; H01M8/143; H01M8/0656; Y02E60/36",
+    "completeness_score": 0.6
   },
   {
-    "patent_number": "US11998871B2",
-    "title": "Electrodialytic liquid desiccant dehumidifying system",
+    "patent_number": "US9118064B2",
+    "title": "Redox flow battery",
     "chemistry_assigned": "flow-battery",
     "chemistry_source": "cpc",
     "chemistry_confidence": 0.95,
-    "cpc_codes": "B01D53/1425; B01D53/1412; B01D53/18; B01D53/263; B01D61/002; B01D61/422; B01D61/58; F24F3/1417; H01M8/188; H01M8/227",
+    "cpc_codes": "H01M8/188; H01M8/04186",
     "completeness_score": 0.4
   },
   {
-    "patent_number": "US10950867B2",
-    "title": "Electrode, redox flow battery, and method for producing electrode",
+    "patent_number": "US12107304B2",
+    "title": "Coordination chemistry flow battery electrolyte ground fault detection",
     "chemistry_assigned": "flow-battery",
     "chemistry_source": "cpc",
     "chemistry_confidence": 0.95,
-    "cpc_codes": "H01M4/663; H01M4/8626; C25B11/02; H01M4/8657; H01M4/8668; H01M4/88; H01M4/8875; H01M4/8885; H01M4/8896; H01M4/96; H01M8/18; H01M8/188",
+    "cpc_codes": "H01M8/04671; H01M8/04552; H01M8/188; H01M8/249",
     "completeness_score": 0.4
   },
   {
-    "patent_number": "US6869731B2",
-    "title": "Electrolytic solution and electrochemical cell using the same",
-    "chemistry_assigned": "thermal",
+    "patent_number": "US9450243B2",
+    "title": "Production process of trimanganese tetraoxide and lithium manganese oxide",
+    "chemistry_assigned": "li-ion",
     "chemistry_source": "cpc",
     "chemistry_confidence": 0.95,
-    "cpc_codes": "H01G11/62; H01G9/028; H01G11/48; H01G11/58; H01G11/64; H01M4/60; H01M4/602; H01M6/045; H01M10/36",
+    "cpc_codes": "H01M4/505; C01G45/02; C01G45/1242; C01G45/1257; H01M10/0525",
     "completeness_score": 0.4
   },
   {
-    "patent_number": "US10756392B2",
-    "title": "Secondary battery, battery pack, and vehicle",
-    "chemistry_assigned": "thermal",
+    "patent_number": "US11551879B2",
+    "title": "Printable ionic gel separation layer for energy storage devices",
+    "chemistry_assigned": "li-ion",
     "chemistry_source": "cpc",
     "chemistry_confidence": 0.95,
-    "cpc_codes": "H01M10/38; B60L58/10; H01M10/425; H01M50/209; H01M50/296",
+    "cpc_codes": "H01G11/52; H01G11/60; H01G11/62; H01G11/84; H01M10/0525; H01M10/056; H01M10/0565; H01M10/0568; H01M10/0569; H01M50/403; H01M50/409; H01M50/411; H01M50/414; H01M50/426; H01M50/431; H01M50/437; H01M50/443; H01M50/446; H01M50/449; H01M50/491",
     "completeness_score": 0.4
   },
   {
-    "patent_number": "US10340094B2",
-    "title": "Apparatus and associated methods for electrical storage",
-    "chemistry_assigned": "thermal",
+    "patent_number": "GB2532370B",
+    "title": "Graphite-based carbon material useful as graphene precursor, as well as method of producing the same",
+    "chemistry_assigned": "li-ion",
     "chemistry_source": "cpc",
     "chemistry_confidence": 0.95,
-    "cpc_codes": "H01G11/28; H01G11/32; H01G11/54; H01G11/56; H01M6/14; H01M6/22; H01M6/32; H01M6/40; H01M10/36",
-    "completeness_score": 0.4
+    "cpc_codes": "C08K3/04; C08K2201/003; C08K2201/004; C08L23/12; C08L77/06; C08L2205/025; C08L2205/03; C01B32/19; C01B32/21; C01B32/225; C09D7/61; C09D11/037; C09D11/52; H01G11/36; H01M4/587; H01M4/625; H01M10/052; Y02E60/10; C01B32/182; C01B32/20; C01P2002/72; C01P2002/74; C09D11/03; C10M125/02; C10M2201/041; H01G11/22; H01M4/02; H01M10/0525; C10N2020/06; C10N2030/06; C10N2040/02; C10N2040/04; C10N2040/25; C10N2050/10; C01P2002/77; C01P2004/54; C01P2004/61; C04B14/024; C04B28/14; C04B35/5611; C04B35/6303; C04B35/83; C04B2235/425; C08L101/00; C09C1/46; C09C3/04; C09D5/24; C10M169/04; C10M2203/003; C10M2203/022; C10M2207/401; C10N2030/10; H01M4/366",
+    "completeness_score": 0.7
   },
   {
-    "patent_number": "US6328769A",
-    "title": "Current collection through the ends of a spirally wound electrochemical cell",
-    "chemistry_assigned": "thermal",
+    "patent_number": "US11689044B2",
+    "title": "System for recharging battery with motion sensor",
+    "chemistry_assigned": "li-ion",
     "chemistry_source": "cpc",
     "chemistry_confidence": 0.95,
-    "cpc_codes": "H01M10/0431; H01M10/0413; H01M10/38; H01M50/538; H01M50/54",
+    "cpc_codes": "H02J7/007188; B60L53/00; B60L58/13; H01M10/052; H01M10/425; H01M10/44; H02J7/0013; H02J7/0047; H02J7/007182",
     "completeness_score": 0.4
   },
   {
-    "patent_number": "US11335912B2",
-    "title": "Decorative ring",
-    "chemistry_assigned": "thermal",
+    "patent_number": "CN120999104A",
+    "title": "Solid electrolyte and preparation method and application thereof",
+    "chemistry_assigned": "li-ion",
     "chemistry_source": "cpc",
     "chemistry_confidence": 0.95,
-    "cpc_codes": "H01M4/8626; H01B1/128; H01B1/24; H01M4/04; H01M4/366; H01M4/606; H01M4/663; H01M4/8605; H01M10/36",
-    "completeness_score": 0.4
+    "cpc_codes": "H01M10/0565; H01M10/052; H01M10/058; H01M10/4235; H01M2300/0094; Y02E60/10",
+    "completeness_score": 0.65
   },
   {
-    "patent_number": "US4540639A",
-    "title": "Method and apparatus for maintaining the pH in zinc-bromine battery systems",
-    "chemistry_assigned": "thermal",
+    "patent_number": "US10862327B2",
+    "title": "Lithium-based battery pack for a hand held power tool",
+    "chemistry_assigned": "li-ion",
     "chemistry_source": "cpc",
     "chemistry_confidence": 0.95,
-    "cpc_codes": "H01M10/52; H01M10/365",
+    "cpc_codes": "H01M50/213; H02J7/007184; B25F5/00; H01M10/0525; H01M10/425; H01M10/441; H01M10/482; H01M10/488; H01M50/20; H02J7/00; H02J7/0029; H02J7/00309; H02J7/0045; H02J7/0063; H02J7/007",
     "completeness_score": 0.4
   },
   {
-    "patent_number": "US8304121B2",
-    "title": "Primary aluminum hydride battery",
+    "patent_number": "US20250079528A1",
+    "title": "Secondary Battery and Preparation Method Thereof",
+    "chemistry_assigned": "solid-state",
+    "chemistry_source": "cpc",
+    "chemistry_confidence": 0.95,
+    "cpc_codes": "Y02P70/50; Y02E60/10; H01M10/0565; H01M10/0583; H01M50/105; H01M50/434; H01M50/443; H01M50/446; H01M50/461; H01M50/491",
+    "completeness_score": 0.65
+  },
+  {
+    "patent_number": "US11075380B2",
+    "title": "Energy storage device including a cobalt-based compound electrode",
+    "chemistry_assigned": "solid-state",
+    "chemistry_source": "cpc",
+    "chemistry_confidence": 0.95,
+    "cpc_codes": "H01M4/13; H01M4/525; H01M4/134; H01M4/139; H01M4/1395; H01M4/244; H01M4/38; H01M4/483; H01M4/5835; H01M4/663; H01M4/747; H01M4/75; H01M10/0565; H01M10/0567",
+    "completeness_score": 0.4
+  },
+  {
+    "patent_number": "US10573927B2",
+    "title": "Electrode precursor, electrode, and cell",
+    "chemistry_assigned": "solid-state",
+    "chemistry_source": "cpc",
+    "chemistry_confidence": 0.95,
+    "cpc_codes": "H01M10/0562; H01G11/30; H01M4/134; H01M4/244; H01M4/366; H01M4/42",
+    "completeness_score": 0.4
+  },
+  {
+    "patent_number": "WO2026014610A1",
+    "title": "METHOD FOR PRODUCING LITHIUM SULFIDE",
+    "chemistry_assigned": "solid-state",
+    "chemistry_source": "cpc",
+    "chemistry_confidence": 0.95,
+    "cpc_codes": "H01M10/0562; C01B17/22; Y02E60/10; C01P2004/60; C01P2006/80",
+    "completeness_score": 0.75
+  },
+  {
+    "patent_number": "US12415895B2",
+    "title": "Hydrogel and uses therefor",
+    "chemistry_assigned": "solid-state",
+    "chemistry_source": "cpc",
+    "chemistry_confidence": 0.95,
+    "cpc_codes": "C08F220/585; C08J3/075; C08F20/54; C08F220/06; C08F265/02; C08L101/14; H01M10/0565; H01M10/26; H01M50/414",
+    "completeness_score": 0.4
+  },
+  {
+    "patent_number": "US4832463A",
+    "title": "Thin film ion conducting coating",
+    "chemistry_assigned": "solid-state",
+    "chemistry_source": "cpc",
+    "chemistry_confidence": 0.95,
+    "cpc_codes": "H01M10/0562; G02F1/1525; H01M6/185",
+    "completeness_score": 0.4
+  },
+  {
+    "patent_number": "US9035485B2",
+    "title": "Power conditioner for feeding system",
+    "chemistry_assigned": "nickel-mh",
+    "chemistry_source": "cpc",
+    "chemistry_confidence": 0.95,
+    "cpc_codes": "B60M3/02; H01M10/345; H01M10/647; H01M10/6557; H01M10/6561; H01M50/209; H02J3/32",
+    "completeness_score": 0.4
+  },
+  {
+    "patent_number": "US5069990A",
+    "title": "Sealed alkaline secondary battery",
+    "chemistry_assigned": "nickel-mh",
+    "chemistry_source": "cpc",
+    "chemistry_confidence": 0.95,
+    "cpc_codes": "H01M10/34; H01M50/489",
+    "completeness_score": 0.4
+  },
+  {
+    "patent_number": "JP7712401B2",
+    "title": "\u30cb\u30c3\u30b1\u30eb\u91d1\u5c5e\u6c34\u7d20\u5316\u7269\u96fb\u6c60\u306e\u88fd\u9020\u65b9\u6cd5\u3001\u30cb\u30c3\u30b1\u30eb\u91d1\u5c5e\u6c34\u7d20\u5316\u7269\u96fb\u6c60\u7528\u6b63\u6975\u3001\u53ca\u3073\u30cb\u30c3\u30b1\u30eb\u91d1\u5c5e\u6c34\u7d20\u5316\u7269\u96fb\u6c60",
+    "chemistry_assigned": "nickel-mh",
+    "chemistry_source": "cpc",
+    "chemistry_confidence": 0.95,
+    "cpc_codes": "Y02E60/10; H01M4/04; H01M4/36; H01M4/62; H01M4/52; H01M10/30; H01M2004/027; H01M4/366; H01M4/0404; H01M4/32; H01M10/345; H01M2004/028; H01M4/625; H01M4/626; H01M4/26",
+    "completeness_score": 0.6
+  },
+  {
+    "patent_number": "US5208122A",
+    "title": "Enclosed alkaline storage cell",
+    "chemistry_assigned": "nickel-mh",
+    "chemistry_source": "cpc",
+    "chemistry_confidence": 0.95,
+    "cpc_codes": "H01M4/622; H01M4/246; H01M4/742; H01M10/26; H01M10/34",
+    "completeness_score": 0.4
+  },
+  {
+    "patent_number": "US10522868B2",
+    "title": "Battery and assembly method therefor",
+    "chemistry_assigned": "nickel-mh",
+    "chemistry_source": "cpc",
+    "chemistry_confidence": 0.95,
+    "cpc_codes": "H01M10/0486; H01M10/0413; H01M10/0561; H01M10/281; H01M10/30; H01M10/345; H01M50/103; H01M50/15; H01M50/434",
+    "completeness_score": 0.4
+  },
+  {
+    "patent_number": "US5091275A",
+    "title": "Glass fiber separator and method of making",
+    "chemistry_assigned": "nickel-mh",
+    "chemistry_source": "cpc",
+    "chemistry_confidence": 0.95,
+    "cpc_codes": "H01M10/342; H01M50/403; H01M50/437; H01M50/44; H01M50/443",
+    "completeness_score": 0.4
+  },
+  {
+    "patent_number": "CN120878863A",
+    "title": "Application of CuN3/Cu3 artificial metalloenzyme in preparation of zinc air battery and self-powered sensing system",
     "chemistry_assigned": "lithium-air",
     "chemistry_source": "cpc",
     "chemistry_confidence": 0.95,
-    "cpc_codes": "H01M4/625; H01M4/242; H01M4/621; H01M6/42; H01M12/06",
-    "completeness_score": 0.4
+    "cpc_codes": "G01N27/26; G01N27/308; G01N27/48; H01M4/90; H01M4/9041; H01M4/9083; H01M12/06; H01M12/08",
+    "completeness_score": 0.65
   },
   {
-    "patent_number": "US5712061A",
-    "title": "Electrode arrangement for use in a battery having a liquid electrolyte",
+    "patent_number": "EP3419935B1",
+    "title": "ABFALLBEHANDLUNG IN ELEKTROCHEMISCHEN SYSTEMEN",
     "chemistry_assigned": "lithium-air",
     "chemistry_source": "cpc",
     "chemistry_confidence": 0.95,
-    "cpc_codes": "H01M12/06; H01M4/06",
-    "completeness_score": 0.4
+    "cpc_codes": "C02F1/001; C02F1/46; C25B9/00; H01M12/06; C02F2001/5218; C02F2101/10; Y02E60/50; C25B1/00; H01M8/04201; H01M8/0693; H01M8/083; H01M8/22; H01M2300/0014",
+    "completeness_score": 0.65
   },
   {
-    "patent_number": "US6368365B1",
-    "title": "Method of making a battery",
+    "patent_number": "EP3251165B1",
+    "title": "SYSTEME UND VERFAHREN ZUR VERWALTUNG VON ADDITIVEN IN ELEKTROCHEMISCHEN ZELLEN",
     "chemistry_assigned": "lithium-air",
     "chemistry_source": "cpc",
     "chemistry_confidence": 0.95,
-    "cpc_codes": "H01M12/06; H01M4/8864; H01M4/8882; H01M4/8896; H01M4/9016",
-    "completeness_score": 0.4
+    "cpc_codes": "H01M10/0567; H01M12/08; H01M8/02; H01M8/22; H01M12/02; H01M12/04; H01M12/06; Y02E60/10; Y02E60/50; H01M8/0482; H01M8/188",
+    "completeness_score": 0.65
+  },
+  {
+    "patent_number": "EP4667414A1",
+    "title": "KOHLENSTOFFTR\u00c4GER, METALLGETR\u00c4GERTER KATALYSATOR, ELEKTRODE UND BATTERIE",
+    "chemistry_assigned": "lithium-air",
+    "chemistry_source": "cpc",
+    "chemistry_confidence": 0.95,
+    "cpc_codes": "Y02E60/50; C01B32/05; C25B11/081; C25B11/065; H01M4/90; H01M4/96; H01M8/10; H01M12/06; H01M12/08; C25B11/054; C01P2006/12; C01P2006/10; C01P2002/82; C01P2006/90; C01P2006/14; C01P2006/16; C25B11/052",
+    "completeness_score": 0.75
   },
   {
     "patent_number": "US8475688B2",
@@ -576,265 +369,445 @@
     "completeness_score": 0.4
   },
   {
-    "patent_number": "US10326187B2",
-    "title": "Anode and electrolyte for a metal-air battery",
+    "patent_number": "US6040074A",
+    "title": "Metal-air cathode can, and electrochemical cell made therewith",
     "chemistry_assigned": "lithium-air",
     "chemistry_source": "cpc",
     "chemistry_confidence": 0.95,
-    "cpc_codes": "H01M12/06; H01M4/0485; H01M4/364; H01M4/38; H01M4/381; H01M4/463; H01M6/045",
+    "cpc_codes": "H01M50/109; H01M4/244; H01M4/42; H01M4/62; H01M12/06; H01M50/119; H01M50/1243; H01M50/133; H01M50/545",
     "completeness_score": 0.4
   },
   {
-    "patent_number": "US4433035A",
-    "title": "Catalytic cathode composition for air-depolarized cell and method of preparation",
-    "chemistry_assigned": "lithium-air",
+    "patent_number": "WO2024040889A1",
+    "title": "CU-LOADED NANO-CUXO MATERIAL, PREPARATION METHOD THEREFOR, AND APPLICATION THEREOF",
+    "chemistry_assigned": "supercapacitor",
     "chemistry_source": "cpc",
     "chemistry_confidence": 0.95,
-    "cpc_codes": "H01M4/90; H01M4/36; H01M12/06",
-    "completeness_score": 0.4
+    "cpc_codes": "H01G11/86; H01G11/46; H01G11/26; H01G11/24; Y02E60/13",
+    "completeness_score": 0.75
   },
   {
-    "patent_number": "US10818932B2",
-    "title": "Metal air battery and method of manufacturing gas diffusion layer included in metal air battery",
+    "patent_number": "CN118407010A",
+    "title": "Nickel alloy nano electrode and preparation method and application thereof",
+    "chemistry_assigned": "supercapacitor",
+    "chemistry_source": "cpc",
+    "chemistry_confidence": 0.95,
+    "cpc_codes": "C23C14/352; C23C14/165; C23C14/5853; H01G11/22; H01G11/86",
+    "completeness_score": 0.75
+  },
+  {
+    "patent_number": "DE202025104442U1",
+    "title": "Ein System zur Herstellung von Kupferpyrophosphat-MXene-Nanokompositen f\u00fcr Hochleistungs-Festk\u00f6rper-Superkondensatoren",
+    "chemistry_assigned": "supercapacitor",
+    "chemistry_source": "cpc",
+    "chemistry_confidence": 0.95,
+    "cpc_codes": "Y02E60/13; C01B25/42; H01G11/02; H01G11/46; H01G11/50; H01G11/86; C01B32/90",
+    "completeness_score": 0.6
+  },
+  {
+    "patent_number": "CN117894597A",
+    "title": "Preparation method and application of nickel-nitrogen co-doped phenolic resin-based carbon nanospheres",
+    "chemistry_assigned": "supercapacitor",
+    "chemistry_source": "cpc",
+    "chemistry_confidence": 0.95,
+    "cpc_codes": "H01G11/34; H01G11/86; H01G11/32; H01G11/30; H01G11/26",
+    "completeness_score": 0.65
+  },
+  {
+    "patent_number": "CN116580975A",
+    "title": "\u4e00\u79cd\u53bb\u9664\u8d85\u7ea7\u7535\u5bb9\u5668\u7684\u7535\u6781\u7247\u548c\u9694\u819c\u4e2d\u6c34\u5206\u7684\u65b9\u6cd5",
+    "chemistry_assigned": "supercapacitor",
+    "chemistry_source": "cpc",
+    "chemistry_confidence": 0.95,
+    "cpc_codes": "H01G11/22; H01G11/52; H01G11/84; H01G13/04; Y02E60/13",
+    "completeness_score": 0.65
+  },
+  {
+    "patent_number": "CN120933078B",
+    "title": "\u4e00\u79cd\u94c1\u9009\u62e9\u6027\u63ba\u6742\u7684MoS2/ReS2\u5f02\u8d28\u7ed3\u6784\u7eb3\u7c73\u5bfc\u7535\u6750\u6599\u53ca\u5176\u5236\u5907\u65b9\u6cd5\u548c\u5e94\u7528",
+    "chemistry_assigned": "supercapacitor",
+    "chemistry_source": "cpc",
+    "chemistry_confidence": 0.95,
+    "cpc_codes": "H01G11/30; H01G11/86; B82Y30/00; B82Y40/00; Y02E60/13",
+    "completeness_score": 0.65
+  },
+  {
+    "patent_number": "US10535908B2",
+    "title": "Lithium ion conducting protective film and method of use",
     "chemistry_assigned": "metal-air",
     "chemistry_source": "cpc",
     "chemistry_confidence": 0.95,
-    "cpc_codes": "H01M4/8807; C01B32/164; H01M4/382; H01M4/405; H01M4/96; H01M12/08",
+    "cpc_codes": "H01M12/08; H01M4/02; H01M4/134; H01M4/1395; H01M4/366; H01M4/62; H01M50/409; H01M50/411; H01M50/414; H01M50/42; H01M50/431; H01M50/451; H01M50/457; H01M50/46",
     "completeness_score": 0.4
   },
   {
-    "patent_number": "US8617750B2",
-    "title": "Metal air battery including a composite anode",
+    "patent_number": "CN120356952A",
+    "title": "Preparation method and application of double-active-site tungsten oxide-based electrode",
     "chemistry_assigned": "metal-air",
     "chemistry_source": "cpc",
     "chemistry_confidence": 0.95,
-    "cpc_codes": "H01M12/08; C25F5/00; H01M4/12; H01M4/366; H01M4/38",
-    "completeness_score": 0.4
+    "cpc_codes": "H01M4/88; H01M4/9016; H01M12/08; H01M4/8803; H01M4/8825; B82Y40/00; Y02E60/10",
+    "completeness_score": 0.65
   },
   {
-    "patent_number": "US9793587B2",
-    "title": "Electrode material, electrode, and battery",
+    "patent_number": "JP2026009864A",
+    "title": "\u8f38\u9001\u7528\u4e57\u7269\u306e\u30d0\u30c3\u30c6\u30ea\u7d44\u7acb\u4f53\u53ca\u3073\u30dd\u30f3\u30d7",
     "chemistry_assigned": "metal-air",
     "chemistry_source": "cpc",
     "chemistry_confidence": 0.95,
-    "cpc_codes": "H01M12/08; G01N27/308; H01M4/9083; H01M4/926; H01M4/96",
-    "completeness_score": 0.4
+    "cpc_codes": "H01M2220/20; H01M50/77; B64D27/32; B60L2200/10; B60L50/64; H01M12/08; H01M50/249; B60L50/66; B64D27/357; B64C1/06; B64C1/08; Y02E60/10; H01M50/242; B64D27/34; B60L58/18; H01M4/9075; H01M10/6556; H01M10/625; H01M10/613; H01M50/673; H01M50/238; H01M50/213",
+    "completeness_score": 0.65
   },
   {
-    "patent_number": "US10608307B2",
-    "title": "Anaerobic aluminum-water electrochemical cell",
+    "patent_number": "US5724431A",
+    "title": "Zinc-air dry cell holder and hearing aid that uses it",
     "chemistry_assigned": "metal-air",
     "chemistry_source": "cpc",
     "chemistry_confidence": 0.95,
-    "cpc_codes": "H01M12/04; H01M4/0447; H01M4/463; H01M4/9041; H01M6/32; H01M12/02",
+    "cpc_codes": "H01M50/216; H01M12/02; H04R25/602",
     "completeness_score": 0.4
   },
   {
-    "patent_number": "US11545675B2",
-    "title": "Catalytic cathode for a lithium-oxygen battery",
+    "patent_number": "US7129000B2",
+    "title": "Battery and method for generating an electric power",
     "chemistry_assigned": "metal-air",
     "chemistry_source": "cpc",
     "chemistry_confidence": 0.95,
-    "cpc_codes": "H01M4/926; H01M4/8871; H01M4/9083; H01M12/02; H01M12/08",
+    "cpc_codes": "H01M6/04; H01M8/08; H01M12/04",
     "completeness_score": 0.4
   },
   {
-    "patent_number": "US4550065A",
-    "title": "Electrolyte circulation type metal-halogen secondary battery",
+    "patent_number": "CN120600844A",
+    "title": "Preparation method for ZnO-derived zeolite imidazole ZIF structure supported metal catalyst grown on flexible carbon nanotube film",
     "chemistry_assigned": "metal-air",
     "chemistry_source": "cpc",
     "chemistry_confidence": 0.95,
-    "cpc_codes": "H01M12/085",
-    "completeness_score": 0.4
+    "cpc_codes": "B01J27/24; B01J35/33; B01J37/348; B01J37/10; H01M4/9041; H01M4/9083; H01M4/9075; H01M4/8803; H01M12/08; B82Y30/00; B82Y40/00",
+    "completeness_score": 0.65
   },
   {
-    "patent_number": "US6908703B2",
-    "title": "Sealed battery having an electrode substrate exposed portion extending from the electrode assembly",
-    "chemistry_assigned": "nickel-cadmium",
-    "chemistry_source": "cpc",
-    "chemistry_confidence": 0.95,
-    "cpc_codes": "H01M50/56; H01M4/70; H01M10/0431; H01M10/28; H01M10/30; H01M50/154",
-    "completeness_score": 0.4
-  },
-  {
-    "patent_number": "US12300809B2",
-    "title": "Nickel metal hydride secondary battery",
-    "chemistry_assigned": "nickel-cadmium",
-    "chemistry_source": "cpc",
-    "chemistry_confidence": 0.95,
-    "cpc_codes": "H01M4/32; H01M4/366; H01M4/38; H01M4/625; H01M10/30",
-    "completeness_score": 0.4
-  },
-  {
-    "patent_number": "US5843594A",
-    "title": "Group of winding electrodes",
-    "chemistry_assigned": "nickel-cadmium",
-    "chemistry_source": "cpc",
-    "chemistry_confidence": 0.95,
-    "cpc_codes": "H01G9/145; H01M10/0431; H01M10/286; H01M10/30",
-    "completeness_score": 0.4
-  },
-  {
-    "patent_number": "US4883727A",
-    "title": "Vented nickel-cadmium storage cell",
-    "chemistry_assigned": "nickel-cadmium",
-    "chemistry_source": "cpc",
-    "chemistry_confidence": 0.95,
-    "cpc_codes": "H01M10/30; H01M50/489; H01M50/491",
-    "completeness_score": 0.4
-  },
-  {
-    "patent_number": "US8017270B2",
-    "title": "Electrochemical cell fabricated via liquid crystal templating",
-    "chemistry_assigned": "nickel-cadmium",
-    "chemistry_source": "cpc",
-    "chemistry_confidence": 0.95,
-    "cpc_codes": "H01M4/0452; H01M4/0438; H01M4/32; H01M10/30",
-    "completeness_score": 0.4
-  },
-  {
-    "patent_number": "US10854926B2",
-    "title": "Nickel-iron battery with high cycle life",
-    "chemistry_assigned": "nickel-cadmium",
-    "chemistry_source": "cpc",
-    "chemistry_confidence": 0.95,
-    "cpc_codes": "H01M10/26; H01M4/24; H01M4/248; H01M10/30",
-    "completeness_score": 0.4
-  },
-  {
-    "patent_number": "US4164610A",
-    "title": "Glasses exhibiting high lithium ion mobility",
+    "patent_number": "US4131694A",
+    "title": "Composite body and method of forming",
     "chemistry_assigned": "sodium-ion",
     "chemistry_source": "cpc",
     "chemistry_confidence": 0.95,
-    "cpc_codes": "C03C3/23; C03C4/18; H01M6/18; H01M10/39",
+    "cpc_codes": "H01M10/3918",
     "completeness_score": 0.4
   },
   {
-    "patent_number": "US5272019A",
-    "title": "Electrochemical storage cell",
+    "patent_number": "US4871626A",
+    "title": "Current collector for AMTEC",
     "chemistry_assigned": "sodium-ion",
     "chemistry_source": "cpc",
     "chemistry_confidence": 0.95,
-    "cpc_codes": "H01M10/3909",
+    "cpc_codes": "H01G9/21; H01M4/661; H01M10/3909",
     "completeness_score": 0.4
   },
   {
-    "patent_number": "US4127705A",
-    "title": "Electrochemical storage cell",
+    "patent_number": "CN120999151A",
+    "title": "Molten salt electrolyte with low melting point, high conductivity and high stability as well as preparation and application thereof",
     "chemistry_assigned": "sodium-ion",
     "chemistry_source": "cpc",
     "chemistry_confidence": 0.95,
-    "cpc_codes": "H01M10/3909",
-    "completeness_score": 0.4
+    "cpc_codes": "H01M10/399; H01M10/38; H01M6/36; H01M8/144; H01M2300/0048; Y02E60/10",
+    "completeness_score": 0.65
   },
   {
-    "patent_number": "US4226921A",
-    "title": "Selective plugging of broken fibers in tubesheet-hollow fiber assemblies",
+    "patent_number": "US9000713B2",
+    "title": "Alkali metal ion battery with bimetallic electrode",
     "chemistry_assigned": "sodium-ion",
     "chemistry_source": "cpc",
     "chemistry_confidence": 0.95,
-    "cpc_codes": "B01D65/106; H01M10/3918; H01M50/466",
+    "cpc_codes": "H01M10/39; H01M4/364; H01M4/38; H01M4/381; H01M4/40; H01M10/399; H02J7/00; H02J7/0042",
     "completeness_score": 0.4
   },
   {
-    "patent_number": "US5011750A",
-    "title": "High temperature rechargeable molten salt cell",
+    "patent_number": "US4084042A",
+    "title": "Secondary battery or cell with polysulfide wettable electrode #1",
     "chemistry_assigned": "sodium-ion",
     "chemistry_source": "cpc",
     "chemistry_confidence": 0.95,
-    "cpc_codes": "H01M10/399; H01M4/40; H01M4/581",
+    "cpc_codes": "H01M10/3909; H01M4/661; H01M4/664",
     "completeness_score": 0.4
   },
   {
-    "patent_number": "US9825265B2",
-    "title": "Electrochemical energy storage devices",
+    "patent_number": "JP5698337B2",
+    "title": "\u96fb\u6c17\u5316\u5b66\u7684\u6c34\u7d20\u2212\u89e6\u5a92\u30d1\u30ef\u30fc\u30fb\u30b7\u30b9\u30c6\u30e0",
     "chemistry_assigned": "sodium-ion",
     "chemistry_source": "cpc",
     "chemistry_confidence": 0.95,
-    "cpc_codes": "H01M4/38; H01M4/381; H01M4/382; H01M4/387; H01M4/46; H01M4/56; H01M10/399; H01M50/204",
+    "cpc_codes": "C01B3/0094; C01B3/02; G21B3/00; H01M4/8626; H01M4/94; H01M4/96; H01M8/22; H01M14/00; Y02E30/10; Y02E60/32; Y02E60/50; Y02E60/10; H01M4/9016; H01M8/065; H01M8/18; H01M10/399; H01M2250/402; H02N11/008; Y02B90/10",
+    "completeness_score": 0.6
+  },
+  {
+    "patent_number": "US20250364687A1",
+    "title": "SEPARATORS FOR ENHANCED FLOODED BATTERIES, BATTERIES, AND RELATED METHODS",
+    "chemistry_assigned": "lead-acid",
+    "chemistry_source": "cpc",
+    "chemistry_confidence": 0.95,
+    "cpc_codes": "H01M10/06; H01M50/446; H01M50/491; H01M50/489; H01M2220/20; Y02E60/10; Y02P70/50; H01M50/449; H01M50/417; H01M50/434; H01M50/463; H01M10/121; H01M8/18; H01M4/68; H01M10/08; H01M10/10; H01M10/12; Y02T10/70; H01M50/497; H01M50/409; H01M50/406; H01M50/403",
+    "completeness_score": 0.65
+  },
+  {
+    "patent_number": "KR20250140496A",
+    "title": "\ud669\uc0b0\ub0a9 \ud53c\ub9c9 \uc81c\uac70 \uc7a5\uce58, \ud669\uc0b0\ub0a9 \ud53c\ub9c9 \uc81c\uac70 \uc2dc\uc2a4\ud15c, \ubc0f, \ud669\uc0b0\ub0a9 \ud53c\ub9c9 \uc81c\uac70 \ubc29\ubc95",
+    "chemistry_assigned": "lead-acid",
+    "chemistry_source": "cpc",
+    "chemistry_confidence": 0.95,
+    "cpc_codes": "H01M4/16; H01M10/12; H02J7/00; H01M10/48; H01M10/42; Y02E60/10; H01M10/4242; H01M10/06; H01M10/425; H01M2010/4271; H01M2010/4278; H01M2220/20; H02J7/927",
+    "completeness_score": 0.75
+  },
+  {
+    "patent_number": "CN120527354A",
+    "title": "Positive lead paste of lead-acid storage battery for new energy vehicle as well as preparation method and application of positive lead paste",
+    "chemistry_assigned": "lead-acid",
+    "chemistry_source": "cpc",
+    "chemistry_confidence": 0.95,
+    "cpc_codes": "H01M4/14; H01M4/16; H01M10/06; H01M4/625; H01M2220/20; Y02E60/10",
+    "completeness_score": 0.65
+  },
+  {
+    "patent_number": "EP4629349A1",
+    "title": "BLEILEGIERUNG F\u00dcR BLEIS\u00c4UREAKKUMULATOREN UND BLEIS\u00c4UREAKKUMULATOR",
+    "chemistry_assigned": "lead-acid",
+    "chemistry_source": "cpc",
+    "chemistry_confidence": 0.95,
+    "cpc_codes": "Y02E60/10; H01M4/685; H01M10/06; C22C11/06",
+    "completeness_score": 0.75
+  },
+  {
+    "patent_number": "JP7653063B2",
+    "title": "\u925b\u84c4\u96fb\u6c60\u7528\u6db2\u53e3\u6813\u304a\u3088\u3073\u925b\u84c4\u96fb\u6c60",
+    "chemistry_assigned": "lead-acid",
+    "chemistry_source": "cpc",
+    "chemistry_confidence": 0.95,
+    "cpc_codes": "H01M50/645; H01M50/392; H01M50/308; H01M10/06; Y02E60/10",
+    "completeness_score": 0.6
+  },
+  {
+    "patent_number": "US10062887B2",
+    "title": "Battery electrode plate reinforcement mat having improved wettability characteristics and methods of use therefor",
+    "chemistry_assigned": "lead-acid",
+    "chemistry_source": "cpc",
+    "chemistry_confidence": 0.95,
+    "cpc_codes": "H01M50/44; H01M10/06; H01M10/12; H01M50/437; H01M50/446; H01M50/46",
     "completeness_score": 0.4
   },
   {
-    "patent_number": "US4320181A",
-    "title": "Non-gassing storage battery",
-    "chemistry_assigned": "nickel-mh",
+    "patent_number": "US4915985A",
+    "title": "Process for forming articles of filled intrinsically conductive polymers",
+    "chemistry_assigned": "thermal",
     "chemistry_source": "cpc",
     "chemistry_confidence": 0.95,
-    "cpc_codes": "H01M10/342; H01M50/491",
+    "cpc_codes": "H01M10/05; H01M4/0461; H01M4/13; H01M4/36; H01M4/364; H01M4/40; H01M4/602; H01M4/621; H01M4/622; H01M4/661; H01M4/745; H01M6/14; H01M10/36",
     "completeness_score": 0.4
   },
   {
-    "patent_number": "US6322925A",
-    "title": "Metal hydride alkaline storage cell",
-    "chemistry_assigned": "nickel-mh",
+    "patent_number": "CN118165318A",
+    "title": "Layered gelatin and PAM-based polymer electrolyte diaphragm as well as preparation method and application thereof",
+    "chemistry_assigned": "thermal",
     "chemistry_source": "cpc",
     "chemistry_confidence": 0.95,
-    "cpc_codes": "H01M4/366; H01M4/242; H01M4/26; H01M4/383; H01M10/26; H01M10/345",
+    "cpc_codes": "H01M10/38; H01M10/36; H01G11/84; H01G11/56; H01G11/52; C08J5/18; C08J2351/00; C08K2003/3045; Y02E60/13",
+    "completeness_score": 0.65
+  },
+  {
+    "patent_number": "CN120914236A",
+    "title": "Electrode material, positive electrode film and preparation method and application thereof",
+    "chemistry_assigned": "thermal",
+    "chemistry_source": "cpc",
+    "chemistry_confidence": 0.95,
+    "cpc_codes": "H01M4/362; H01M4/50; H01M4/625; H01M4/02; H01M4/0402; H01M4/66; H01M4/80; H01M10/36; C01B32/168; C01G45/1235; C01P2004/80; C01P2006/40; C01P2002/85; C01P2004/03; C01P2002/72; Y02E60/10",
+    "completeness_score": 0.75
+  },
+  {
+    "patent_number": "US4091182A",
+    "title": "Sealed lithium electrochemical cell with sodium beta-alumina electrolyte",
+    "chemistry_assigned": "thermal",
+    "chemistry_source": "cpc",
+    "chemistry_confidence": 0.95,
+    "cpc_codes": "H01M6/14; H01M6/24; H01M10/36",
     "completeness_score": 0.4
   },
   {
-    "patent_number": "US8012621B2",
-    "title": "Nickel-metal hydride battery using alkali ion conducting separator",
-    "chemistry_assigned": "nickel-mh",
+    "patent_number": "US9028955B1",
+    "title": "Ion-permeable membrane for electrochemical cell",
+    "chemistry_assigned": "thermal",
     "chemistry_source": "cpc",
     "chemistry_confidence": 0.95,
-    "cpc_codes": "H01M10/345; H01M10/44; H01M50/434",
+    "cpc_codes": "H01M4/36; C08J5/22; C08J5/2218; C08J5/2231; H01M4/1399; H01M4/66; H01M10/36; H01M12/00; H01M50/414; H01M50/486",
     "completeness_score": 0.4
   },
   {
-    "patent_number": "US4174565A",
-    "title": "Method of precharging rechargeable metal oxide-hydrogen cells",
-    "chemistry_assigned": "nickel-mh",
+    "patent_number": "US12288868B2",
+    "title": "Discharge state assembled rechargeable electrochemical cell comprizing metallic electrodes",
+    "chemistry_assigned": "thermal",
     "chemistry_source": "cpc",
     "chemistry_confidence": 0.95,
-    "cpc_codes": "H01M10/44; H01M10/345",
+    "cpc_codes": "H01M4/134; H01M4/0471; H01M4/1395; H01M4/38; H01M4/661; H01M4/662; H01M4/808; H01M10/05; H01M10/0563; H01M10/36",
     "completeness_score": 0.4
   },
   {
-    "patent_number": "US6673490B2",
-    "title": "Nickel-hydrogen storage battery and method of producing the same",
-    "chemistry_assigned": "nickel-mh",
+    "patent_number": "US6258473A",
+    "title": "Electrochemical cell having multiplate electrodes with differing discharge rate regions",
+    "chemistry_assigned": "primary-cell",
     "chemistry_source": "cpc",
     "chemistry_confidence": 0.95,
-    "cpc_codes": "H01M4/32; H01M10/345",
+    "cpc_codes": "H01M6/103; H01M6/16",
     "completeness_score": 0.4
   },
   {
-    "patent_number": "US4567119A",
-    "title": "Nickel-hydrogen bipolar battery",
-    "chemistry_assigned": "nickel-mh",
+    "patent_number": "US4232099A",
+    "title": "Novel battery assembly",
+    "chemistry_assigned": "primary-cell",
     "chemistry_source": "cpc",
     "chemistry_confidence": 0.95,
-    "cpc_codes": "F28F3/12; F28F3/083; H01M10/0418; H01M10/345; H01M10/613; H01M10/654; H01M10/6557",
+    "cpc_codes": "H01M6/48",
     "completeness_score": 0.4
   },
   {
-    "patent_number": "US4038467A",
-    "title": "Galvanic cell",
-    "chemistry_assigned": "nickel-zinc",
+    "patent_number": "US4397919A",
+    "title": "Explosion resistant battery cells",
+    "chemistry_assigned": "primary-cell",
     "chemistry_source": "cpc",
     "chemistry_confidence": 0.95,
-    "cpc_codes": "H01M4/34; H01M10/32",
+    "cpc_codes": "H01M50/174; H01M6/14; H01M50/342; H01M50/375",
     "completeness_score": 0.4
   },
   {
-    "patent_number": "US4292383A",
-    "title": "Bilevel rechargeable cell",
-    "chemistry_assigned": "nickel-zinc",
+    "patent_number": "US4547439A",
+    "title": "Electrochemical generator",
+    "chemistry_assigned": "primary-cell",
     "chemistry_source": "cpc",
     "chemistry_confidence": 0.95,
-    "cpc_codes": "H01M4/36; H01M4/34; H01M10/32",
+    "cpc_codes": "H01M6/14; C08G61/122; C08G61/123; H01M4/60",
     "completeness_score": 0.4
   },
   {
-    "patent_number": "US4078125A",
-    "title": "Energy density iron-silver battery",
-    "chemistry_assigned": "nickel-zinc",
+    "patent_number": "US4891282A",
+    "title": "Organic electrolyte cell",
+    "chemistry_assigned": "primary-cell",
     "chemistry_source": "cpc",
     "chemistry_confidence": 0.95,
-    "cpc_codes": "H01M4/747; H01M4/24; H01M4/806; H01M10/32; H01M50/417; H01M50/449; H01M50/457; H01M50/489; H01M50/491",
+    "cpc_codes": "H01M6/16",
     "completeness_score": 0.4
+  },
+  {
+    "patent_number": "CN119252954A",
+    "title": "Lithium thionyl chloride battery, preparation method of positive electrode piece and preparation method of lithium thionyl chloride battery",
+    "chemistry_assigned": "primary-cell",
+    "chemistry_source": "cpc",
+    "chemistry_confidence": 0.95,
+    "cpc_codes": "H01M6/16; H01M50/55; H01M4/06; H01M4/08; Y02P70/50; Y02E60/10",
+    "completeness_score": 0.65
+  },
+  {
+    "patent_number": "US8574767B2",
+    "title": "Thin film electrodes including metal tubes filled with active material and battery cells, and methods of fabrication",
+    "chemistry_assigned": "nickel-cadmium",
+    "chemistry_source": "cpc",
+    "chemistry_confidence": 0.95,
+    "cpc_codes": "H01M10/04; H01M4/04; H01M4/0473; H01M4/244; H01M4/246; H01M4/26; H01M4/32; H01M4/661; H01M4/666; H01M4/80; H01M10/0436; H01M10/28; H01M10/30",
+    "completeness_score": 0.4
+  },
+  {
+    "patent_number": "CN119284978A",
+    "title": "Preparation method and application of cobalt-coated spherical nickel hydroxide with cobalt oxide on surface and nickel oxide on inner core",
+    "chemistry_assigned": "nickel-cadmium",
+    "chemistry_source": "cpc",
+    "chemistry_confidence": 0.95,
+    "cpc_codes": "C01G53/04; C01G51/04; H01M4/366; H01M4/52; H01M10/30; C01P2004/84; C01P2004/32; C01P2004/03; C01P2006/40; H01M2004/028; Y02E60/10",
+    "completeness_score": 0.75
+  },
+  {
+    "patent_number": "CN115172901B",
+    "title": "\u7535\u6c60\u3001\u7535\u5b50\u8bbe\u5907\u53ca\u7535\u6c60\u7684\u5236\u9020\u65b9\u6cd5",
+    "chemistry_assigned": "nickel-cadmium",
+    "chemistry_source": "cpc",
+    "chemistry_confidence": 0.95,
+    "cpc_codes": "H01M50/247; H01M50/244; H01M50/284; H01M50/242; H01M50/289; H01M50/536; H01M10/30; H01M10/28; Y02E60/10",
+    "completeness_score": 0.65
+  },
+  {
+    "patent_number": "US7833663B2",
+    "title": "Method of manufacturing nickel zinc batteries",
+    "chemistry_assigned": "nickel-cadmium",
+    "chemistry_source": "cpc",
+    "chemistry_confidence": 0.95,
+    "cpc_codes": "H01M4/244; H01M10/30; H01M10/44; H01M50/457",
+    "completeness_score": 0.4
+  },
+  {
+    "patent_number": "CN119905530A",
+    "title": "Negative electrode of zinc-nickel battery and preparation method of negative electrode",
+    "chemistry_assigned": "nickel-cadmium",
+    "chemistry_source": "cpc",
+    "chemistry_confidence": 0.95,
+    "cpc_codes": "H01M4/244; H01M4/26; H01M4/0402; H01M10/30; H01M2004/027; Y02E60/10",
+    "completeness_score": 0.75
+  },
+  {
+    "patent_number": "US11682768B2",
+    "title": "Low-cost surface-protected iron-based substrates for the nickel hydroxide electrode in alkaline batteries",
+    "chemistry_assigned": "nickel-cadmium",
+    "chemistry_source": "cpc",
+    "chemistry_confidence": 0.95,
+    "cpc_codes": "H01M4/628; H01M4/32; H01M4/52; H01M4/667; H01M4/669; H01M4/747; H01M10/30",
+    "completeness_score": 0.4
+  },
+  {
+    "patent_number": "US11990588B2",
+    "title": "Battery cell including short-circuit inducing member and safety evaluation method using same",
+    "chemistry_assigned": "li-polymer",
+    "chemistry_source": "cpc",
+    "chemistry_confidence": 0.95,
+    "cpc_codes": "H01M10/4235; H01M10/0585; H01M10/4285; H01M50/105; H01M50/431; H01M50/46; H01M50/463; H01M50/572",
+    "completeness_score": 0.4
+  },
+  {
+    "patent_number": "JP2024055180A",
+    "title": "POWER STORAGE MODULE",
+    "chemistry_assigned": "li-polymer",
+    "chemistry_source": "cpc",
+    "chemistry_confidence": 0.95,
+    "cpc_codes": "H01M10/0418; H01M50/593; H01M50/184; H01M50/186; H01M4/02; H01M2004/029; H01G11/18; H01G11/14; H01G11/12; H01G11/28; H01G11/82; H01G11/80; H01M10/044; H01M10/0585; H01M50/474; Y02E60/10; Y02P70/50; H01M10/52; H01M50/46; H01M50/59; H01M50/586; H01M50/463; H01M10/04; H01M2004/027; H01M2004/028",
+    "completeness_score": 0.65
+  },
+  {
+    "patent_number": "US10128547B2",
+    "title": "Method for producing secondary battery",
+    "chemistry_assigned": "li-polymer",
+    "chemistry_source": "cpc",
+    "chemistry_confidence": 0.95,
+    "cpc_codes": "H01M10/446; B60L50/64; H01M4/0469; H01M10/049; H01M10/058",
+    "completeness_score": 0.4
+  },
+  {
+    "patent_number": "US11962020B2",
+    "title": "Battery cell, and battery module, battery rack and energy storage system including the same",
+    "chemistry_assigned": "li-polymer",
+    "chemistry_source": "cpc",
+    "chemistry_confidence": 0.95,
+    "cpc_codes": "H01M50/116; H01M50/124; H01M10/058; H01M50/105; H01M50/136; H01M50/202; H01M50/204; H01M50/211; H01M50/24; H01M50/531; H01M50/543; H01M50/548",
+    "completeness_score": 0.4
+  },
+  {
+    "patent_number": "US10608231B2",
+    "title": "Battery module constant current relay control systems and methods",
+    "chemistry_assigned": "li-polymer",
+    "chemistry_source": "cpc",
+    "chemistry_confidence": 0.95,
+    "cpc_codes": "B60L3/0046; B60L1/003; B60L1/02; B60L1/14; B60L3/12; B60L15/20; B60L50/16; B60L50/51; B60L50/61; B60L50/64; B60L50/66; B60L58/15; B60L58/21; B60L58/24; B60L58/26; B60R16/03; B60R16/033; G01R31/3835; H01H47/325; H01M10/0413; H01M10/058; H01M10/425; H01M10/4257; H01M10/482; H01M10/486; H01M10/6551; H01M50/20; H01M50/209; H01M50/264; H01M50/271; H01M50/287; H01M50/291; H01M50/30; H01M50/308; H01M50/342; H01M50/35; H01M50/358; H01M50/367; H01M50/50; H01M50/502; H01M50/507; H01M50/528; H01M50/529; H01M50/543; H01M50/569; H01M50/572; H01M50/583; H05K1/0218; H05K1/18; H05K3/32",
+    "completeness_score": 0.4
+  },
+  {
+    "patent_number": "US20260035196A1",
+    "title": "JELLY ROLL WINDING UNIT AND WINDING METHOD FOR SECONDARY BATTERY",
+    "chemistry_assigned": "li-polymer",
+    "chemistry_source": "cpc",
+    "chemistry_confidence": 0.95,
+    "cpc_codes": "H01M10/0404; H01M50/403; H01M10/058; H01M10/0409; Y02E60/10; Y02P70/50; B65H18/08; B65H20/16; B65H23/1955; B65H2301/51537; B65H2405/531; B65H2405/57; H01M10/0431",
+    "completeness_score": 0.65
   },
   {
     "patent_number": "US8481186B2",
@@ -846,21 +819,48 @@
     "completeness_score": 0.4
   },
   {
-    "patent_number": "US10448137B1",
-    "title": "Dual zone discharge of rechargeable batteries",
+    "patent_number": "US9634359B2",
+    "title": "Electrolyte for zinc-based rechargeable batteries, method for producing the same and batteries including said electrolyte",
     "chemistry_assigned": "nickel-zinc",
     "chemistry_source": "cpc",
     "chemistry_confidence": 0.95,
-    "cpc_codes": "H04R1/1025; H01M10/32; H01M10/44; H01M10/46; H02J7/0068; H02J7/0069",
+    "cpc_codes": "H01M10/26; H01M10/32; H01M50/429; H01M50/4295; H01M50/44",
     "completeness_score": 0.4
   },
   {
-    "patent_number": "US4091185A",
-    "title": "Titanium/silver-containing cellulosic separator for electrochemical cells",
+    "patent_number": "EP4068412B1",
+    "title": "POSITIVE ELEKTRODE F\u00dcR ALKALIBATTERIEN, ALKALIBATTERIE UND HERSTELLUNGSVERFAHREN DAF\u00dcR",
     "chemistry_assigned": "nickel-zinc",
     "chemistry_source": "cpc",
     "chemistry_confidence": 0.95,
-    "cpc_codes": "H01M10/24; H01M10/32; H01M50/429",
+    "cpc_codes": "H01M6/06; H01M10/28; H01M4/06; H01M10/04; H01M4/62; H01M10/32; Y02E60/10; Y02P70/50; H01M4/34; H01M4/364; H01M4/38; H01M4/54; H01M10/26; H01M2004/028; H01M2300/0014",
+    "completeness_score": 0.65
+  },
+  {
+    "patent_number": "US11127951B2",
+    "title": "Alkaline secondary battery",
+    "chemistry_assigned": "nickel-zinc",
+    "chemistry_source": "cpc",
+    "chemistry_confidence": 0.95,
+    "cpc_codes": "H01M4/34; H01M4/54; H01M10/32; H01M10/448",
+    "completeness_score": 0.4
+  },
+  {
+    "patent_number": "US6682854B2",
+    "title": "Battery separator with fluoride-containing inorganic salt",
+    "chemistry_assigned": "nickel-zinc",
+    "chemistry_source": "cpc",
+    "chemistry_confidence": 0.95,
+    "cpc_codes": "H01M10/32; H01M50/429; H01M50/489",
+    "completeness_score": 0.4
+  },
+  {
+    "patent_number": "US4792505A",
+    "title": "Electrodes made from mixed silver-silver oxides",
+    "chemistry_assigned": "nickel-zinc",
+    "chemistry_source": "cpc",
+    "chemistry_confidence": 0.95,
+    "cpc_codes": "H01M4/34; H01M10/32",
     "completeness_score": 0.4
   }
 ]

@@ -1,0 +1,53 @@
+{
+  "patent_number": "CN105161716A",
+  "title": "Sodium-ion battery cathode material and preparation method thereof",
+  "abstract": "The invention belongs to the field of battery materials, and in particular relates to a sodium-ion battery positive electrode material and a preparation method thereof. The sodium-ion battery positive electrode material is a monodisperse amorphous mesoporous material FeOF with a nano-cocoon structure, and uses NaF and FeCl3 xH2O as a precursor, the CO2 obtained by the hydrolysis of urea is used as a growth-directing agent, which is synthesized by liquid-phase plasma method; its unique internal pore structure allows the penetration of electrolyte, improves electrical conductivity and shortens the diffusion path of sodium ions. Cathode material for sodium ion battery, with high specific capacity and long cycle life.",
+  "inventors": [
+    "\u7ae5\u4e1c\u9769 (Tong Dongge)",
+    "\u5085\u4ed5\u8273 (Fu Shiyan)",
+    "\u674e\u8fdc\u667a (Li Yuanzhi)",
+    "\u50a8\u4f1f (Chu Wei)",
+    "\u6768\u827a\u5a9a (Yang Yimei)"
+  ],
+  "assignees": [
+    "Chengdu University of Technology"
+  ],
+  "filing_date": "2015-10-08",
+  "publication_date": "2015-12-16",
+  "priority_date": "2015-10-08",
+  "cpc_classifications": [
+    "H01M4/483",
+    "H01M10/054",
+    "H01M4/1315",
+    "H01M4/13915",
+    "H01M4/523",
+    "H01M2004/021",
+    "H01M2004/028",
+    "Y02E60/10"
+  ],
+  "ipc_classifications": [
+    "H01M4/36",
+    "H01M4/48",
+    "H01M10/05",
+    "H01M4/13",
+    "H01M4/131",
+    "H01M4/139",
+    "H01M4/1391",
+    "H01M4/52"
+  ],
+  "forward_citations_count": 3,
+  "backward_citations_count": 1,
+  "cited_patents": [
+    "201420301030.1"
+  ],
+  "legal_status": "Pending",
+  "family_members": [
+    "CN105161716A",
+    "CN201510646978.XA"
+  ],
+  "claims_count": 2,
+  "independent_claims": [
+    "Claim 1. Anode material for sodium ion battery, characterized in that: it is composed of amorphous FeOF nanoparticles with monodisperse nano-cocoon structure, the average length of nanoparticles is 75nm, and the width is 25nm, which is assembled by small particles with an average particle diameter of 3nm, and Small particles interweave to form a mesoporous structure with an average pore diameter of 2.7nm and a specific surface area of 100.8m2g-1."
+  ],
+  "description_excerpt": "Cathode material for sodium ion battery and preparation method thereof. technical field. The invention belongs to the field of battery materials, and in particular relates to a positive electrode material of a sodium ion battery and a preparation method thereof. Background technique. Although lithium-ion batteries have achieved great commercial success in the past two decades, the shortage of lithium resources is still a big challenge. However, sodium resources in seawater are very rich. The principle is the same electrochemical"
+}

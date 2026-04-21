@@ -1,0 +1,48 @@
+{
+  "patent_number": "CN116072879B",
+  "title": "Electrode material of lithium ion battery and preparation method thereof",
+  "abstract": "The invention belongs to the technical field of lithium batteries, and relates to a lithium ion battery electrode material and a preparation method thereof. The present invention adopts carbon oxide cloth as the electrode material substrate, on which the surface is evenly loaded with insufficiently reduced graphene oxide and Si-doped MoS2 nanotubes. Oxidized carbon cloth is obtained by oxidation of carbon cloth by the Hummers method. The oxidized carbon cloth is immersed in a mixed solution containing molybdate, sulfur salt and silicate for hydrothermal reaction. In the present invention, through the close compounding of carbon oxide cloth and nanotubes and the coating of graphene oxide, the detachment of electrode materials caused by electrolyte dissolution and the like can be avoided, and the cycle life of electrode materials can be significantly prolonged. The flexible electrode material for the lithium ion battery of the invention has good structural stability, high capacity density and high cycle stability.",
+  "inventors": [
+    "\u5b8b\u8587",
+    "\u5218\u6f47",
+    "\u674e\u6c89\u601d"
+  ],
+  "assignees": [
+    "Anhui Zhongli New Energy Technology Co ltd",
+    "Henan Institute of Technology"
+  ],
+  "filing_date": "2023-04-07",
+  "publication_date": "2023-07-07",
+  "grant_date": "2023-07-07",
+  "priority_date": "2023-04-07",
+  "cpc_classifications": [
+    "H01M4/628",
+    "H01M10/0525",
+    "H01M4/5815",
+    "H01M2004/027",
+    "Y02E60/10"
+  ],
+  "ipc_classifications": [
+    "H01M4/02",
+    "H01M4/62",
+    "H01M10/05",
+    "H01M4/36",
+    "H01M4/58"
+  ],
+  "backward_citations_count": 17,
+  "cited_patents": [
+    "CN102142541A",
+    "CN106711413A"
+  ],
+  "legal_status": "Active",
+  "family_members": [
+    "CN202310361183.9A",
+    "CN116072879A",
+    "CN116072879B"
+  ],
+  "claims_count": 1,
+  "independent_claims": [
+    "1. The preparation method of the lithium ion battery electrode material is characterized by comprising the following steps: oxidizing carbon cloth by a Hummers method to obtain carbon oxide cloth, immersing the carbon oxide cloth in a mixed solution containing sodium molybdate, thiourea and zinc silicate, and performing hydrothermal reaction to obtain activated carbon cloth; drying the activated carbon cloth, preserving heat for 2-8 hours at 350-500 \u2103, immersing the activated carbon cloth in graphene oxide dispersion liquid which is not fully reduced, and carrying out high-temperature treatment after drying to obtain the lithium ion battery electrode material; the concentration of the sodium molybdate is 20-42 mg/mL; the concentration of the thiourea is 28-75 mg/mL; the concentration of the zinc silicate is 14-26 mg/mL; the temperature of the hydrothermal reaction is 160-220 \u2103 and the time is 60-120 min; the preparation method of the insufficiently reduced graphene oxide dispersion liquid comprises the following steps: adding the graphite oxide solid into water to perform ultrasonic dispersion, mixing with chitosan acetic acid aqueous solution, and stirring at 35-40 \u2103 for 24-36 h to obtain the graphene oxide dispersion liquid which is not fully reduced; each 40mL of the chitosan acetic acid aqueous solution comprises 0.5g chitosan and 0.8mL acetic acid; the ratio of the graphite oxide solid to the chitosan is 1:1-1.5 in terms of mass ratio; 1L of the insufficiently reduced graphene oxide dispersion liquid is prepared every 1.5-2 g of the graphite oxide solid in terms of the amount of the graphite oxide solid; the high-temperature treatment condition is that the temperature is raised to 600-750 \u2103 from room temperature at the speed of 5 \u2103/min, and the temperature is kept for 1-2 hours and then naturally cooled."
+  ],
+  "description_excerpt": "\u4e00\u79cd\u9502\u79bb\u5b50\u7535\u6c60\u7535\u6781\u6750\u6599\u53ca\u5176\u5236\u5907\u65b9\u6cd5A kind of lithium ion battery electrode material and preparation method thereof \u6280\u672f\u9886\u57dftechnical field \u672c\u53d1\u660e\u5c5e\u4e8e\u9502\u7535\u6c60\u6280\u672f\u9886\u57df\uff0c\u672c\u53d1\u660e\u6d89\u53ca\u4e00\u79cd\u9502\u79bb\u5b50\u7535\u6c60\u7535\u6781\u6750\u6599\u53ca\u5176\u5236\u5907\u65b9\u6cd5\u3002The invention belongs to the technical field of lithium batteries, and relates to a lithium ion battery electrode material and a preparation method thereof. \u80cc\u666f\u6280\u672fBackground technique \u9502\u79bb\u5b50\u7535\u6c60\u4e0e\u5176\u4ed6\u50a8\u80fd\u5668\u4ef6\u76f8\u6bd4\u5177\u6709\u76f8\u5bf9\u8f83\u9ad8\u7684\u80fd\u91cf\u5bc6\u5ea6\u3001\u4f53\u79ef\u5c0f\u3001\u5faa\u73af\u7a33\u5b9a\u6027\u597d\u4ee5\u53ca\u5b89\u5168\u53ef\u9760\u7b49\u4f18\u70b9\uff0c\u56e0\u88ab\u5e7f\u6cdb\u5e94\u7528\u4e8e\u5927\u591a\u6570\u4fbf\u643a\u5f0f\u7535\u5b50\u8bbe\u5907\u53ca\u7535\u52a8\u6c7d\u8f66\u7b49\u9886\u57df\u3002\u5176\u4e2d\uff0c\u5728\u53ef\u7a7f\u6234\u7535\u5b50\u8bbe\u5907\u53ca\u667a\u80fd\u624b\u673a\u7b49\u9886\u57df\uff0c\u8feb\u5207\u9700\u8981\u5f00\u53d1\u53ef\u9760\u7684\u53ef\u5f2f\u66f2\u548c\u53ef\u6298\u53e0\u7684\u67d4\u6027\u9502\u79bb\u5b50\u7535\u6c60\u3002 \u4f5c\u4e3a\u9502\u79bb\u5b50\u7535\u6c60\u7684\u91cd\u8981\u7ec4\u6210\u90e8\u5206\uff0c\u8d1f\u6781\u6750\u6599\u51b3\u5b9a\u4e86\u7535\u6c60\u7684\u5bb9\u91cf\u3001\u529f\u7387\u3001\u5faa\u73af\u7b49\u8bf8\u591a\u6027\u80fd\u3002\u76ee\u524d\u5546\u4e1a\u5316\u7684\u9502\u79bb\u5b50\u7535\u6c60\u8d1f\u6781\u6750\u6599\u4e3b\u8981\u4e3a\u4eba\u9020\u77f3\u58a8\u3001\u5929\u7136\u77f3\u58a8\uff08\u7406\u8bba\u6bd4\u5bb9\u91cf\u4e3a372mAh/g\uff09\u4ee5\u53ca\u7acb\u65b9\u5c16\u6676\u77f3\u7ed3\u6784\u7684\u949b\u9178\u9502\uff08\u7406\u8bba\u6bd4\u5bb9\u91cf\u4e3a175mAh/g\uff09\u3002\u8fd9\u51e0\u7c7b\u8d1f\u6781\u6750\u6599\u7684\u7406\u8bba\u6bd4\u5bb9\u91cf\u90fd\u8f83\u4f4e\uff0c\u901a\u8fc7\u5176\u8fdb\u4e00\u6b65\u63d0\u5347\u9502\u79bb\u5b50\u7535\u6c60\u80fd\u91cf\u5bc6\u5ea6\u7684\u7a7a\u95f4\u4e0d\u5927\uff0c\u96be\u4ee5\u6ee1\u8db3\u9502\u79bb\u5b50\u7535\u6c60\u4eca\u540e\u7684\u53d1\u5c55\u8981\u6c42\u3002\u56e0\u6b64\uff0c\u53ef\u7528\u4e8e\u9502\u79bb\u5b50\u7535\u6c60\u7684\u65b0\u578b\u8d1f\u6781\u6750\u6599\u662f\u5f53\u524d\u7684\u91cd\u70b9\u7814\u7a76\u65b9\u5411\u4e4b\u4e00\u3002 \u4e8c\u786b\u5316\u94bc\uff08MoS2\uff09\u662f\u4e00\u79cd\u5177\u6709\u7c7b\u77f3\u58a8\u70ef\u4e8c\u7ef4\u5c42\u72b6\u7ed3\u6784\u7684\u5316\u5408\u7269\uff0c\u5176\u5c42\u4e0e\u5c42\u4e4b\u95f4\u901a\u8fc7\u8303\u5fb7\u534e\u529b\u76f8\u4e92\u4f5c\u7528\uff0c\u53ef\u4ee5\u4e3a\u9502\u79bb\u5b50\u5d4c\u5165\u63d0\u4f9b\u7a7a\u95f4\u3002\u5176\u4f5c\u4e3a\u9502\u79bb\u5b50\u7535\u6c60\u8d1f\u6781\u65f6\u7406\u8bba\u6bd4\u5bb9\u91cf\u53ef\u8fbe670mAh/g\uff0c\u8fdc\u9ad8\u4e8e\u4f20\u7edf\u77f3\u58a8\u6750\u6599\u3002\u540c\u65f6\uff0c\u81ea\u7136\u754c\u4e2d\u4e8c\u786b\u5316\u94bc\u8d44\u6e90\u5145\u8db3\uff0c\u83b7\u53d6\u6210\u672c\u8f83\u4f4e\u3002\u56e0\u6b64\uff0c\u4e8c\u786b\u5316\u94bc\u4f5c\u4e3a\u8d1f\u6781\u6750\u6599\u5728\u9502\u79bb\u5b50\u7535\u6c60\u9886\u57df\u6709\u7740\u8f83\u597d\u7684\u5e94\u7528\u524d\u666f\u3002\u7136\u800c\uff0c\u4e8c\u786b\u5316\u94bc\u4f5c\u4e3a\u9502\u79bb\u5b50\u7535\u6c60\u7684\u8d1f\u6781\u6750\u6599\u4e5f\u5b58\u5728\u4e00\u5b9a\u7684\u7f3a\u9677\u3002\u9996\u5148\uff0c\u4e8c\u786b\u5316\u94bc\u662f\u4e00\u79cd\u534a\u5bfc\u4f53\u6750\u6599\uff0c\u5176\u7535\u5b50\u5bfc\u7535\u80fd\u529b\u4f4e\u4e8e\u4f20\u7edf\u7684\u77f3\u58a8\u6750\u6599\uff0c\u5355\u7eaf\u7528\u4e8e\u9502\u79bb\u5b50\u7535\u6c60\u8d1f\u6781\u65f6\u5bb9\u6613\u4ea7\u751f\u6781\u5316\u3002\u5176\u6b21\uff0c\u4e8c\u786b\u5316\u94bc\u5728\u9502\u79bb\u5b50\u53cd\u590d\u5d4c\u5165/\u8131\u5d4c\u8fc7\u7a0b\u4e2d\u4f1a\u53d1\u751f\u8f83\u4e25\u91cd\u7684\u4f53\u79ef\u81a8\u80c0\uff0c\u4ece\u800c\u8fdb\u4e00\u6b65\u964d\u4f4e\u4e86\u8d1f\u6781\u7684\u5bfc\u7535\u6027\uff0c\u9020\u6210\u5bb9\u91cf\u4e0b\u964d\u3002"
+}

@@ -1,0 +1,56 @@
+{
+  "patent_number": "US10439219B2",
+  "title": "Ultrastable cathodes for lithium sulfur batteries",
+  "abstract": "A cathode for a lithium-sulfur battery includes a copper-containing current collector, over which an active material layer is disposed. A method of producing the cathode is provided. A lithium-sulfur battery including the cathode provides improved capacity and cycleability.",
+  "inventors": [
+    "Jeffrey W. Elam",
+    "Xiangbo Meng"
+  ],
+  "assignees": [
+    "UChicago Argonne LLC"
+  ],
+  "filing_date": "2015-04-17",
+  "publication_date": "2019-10-08",
+  "grant_date": "2019-10-08",
+  "priority_date": "2015-04-17",
+  "cpc_classifications": [
+    "H01M4/5815",
+    "H01M4/13",
+    "H01M4/38",
+    "H01M4/587",
+    "H01M4/622",
+    "H01M4/625",
+    "H01M4/661",
+    "H01M10/052",
+    "H01M4/0404",
+    "H01M4/0471",
+    "Y02E60/10"
+  ],
+  "ipc_classifications": [
+    "H01M4/5815",
+    "H01M4/13",
+    "H01M4/38",
+    "H01M4/587",
+    "H01M4/622",
+    "H01M4/625",
+    "H01M4/661",
+    "H01M10/052",
+    "H01M4/0404",
+    "H01M4/0471"
+  ],
+  "forward_citations_count": 3,
+  "backward_citations_count": 12,
+  "legal_status": "Active",
+  "family_members": [
+    "US10439219B2",
+    "US20160308209A1",
+    "US14/689,997"
+  ],
+  "claims_count": 10,
+  "independent_claims": [
+    "1. A cathode, comprising: a current collector comprising copper; and an active material layer comprising 70 wt % of an active material, a conductive material and a binder; wherein the active material layer is disposed over the current collector, and the active material comprises 52 wt % Li2S, 15 wt % Cu2S and 33 wt % nitrogen-doped graphene nanosheets.",
+    "7. A lithium-sulfur battery comprising: a cathode; an anode; and a lithium ion conducting electrolyte; wherein the cathode comprises: a current collector comprising copper; and an active material layer comprising 70 wt % of an active material, a conductive material and a binder; wherein the active material layer is disposed over the current collector, and the active material comprises 52 wt % Li2S, 15 wt % Cu2S and 33 wt % nitrogen-doped graphene nanosheets.",
+    "9. A method of producing a cathode, comprising: forming a slurry containing 70 wt % of active material, a conductive material, a binder and a solvent; and disposing the slurry over a current collector; wherein the active material comprises 52 wt % Li2S, 15 wt % Cu2S and 33 wt % nitrogen-doped graphene nanosheets."
+  ],
+  "description_excerpt": "STATEMENT REGARDING FEDERALLY SPONSORED RESEARCH This invention was made with government support under Contract No. DE-AC02-06CH11357 awarded by the U.S. Department of Energy, Office of Science, Office of Basic Energy. The United States government has certain rights in this invention. BACKGROUND The finite reserves and combustion emissions of fossil fuels (i.e., petroleum, natural gas, and coal) as primary energy supplies pose severe challenges to future energy security. Renewable clean energy source"
+}

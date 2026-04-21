@@ -1,0 +1,58 @@
+{
+  "patent_number": "US10873106B2",
+  "title": "Composite solid electrolytes for lithium batteries",
+  "abstract": "A composite solid electrolyte (100) for lithium batteries can include a solid polymer (110), phyllosilicate nanoparticles (120) distributed in the solid polymer, and a lithium salt (130) distributed in the solid polymer. In one example, the composite solid electrolyte can be used in a solid state lithium battery.",
+  "inventors": [
+    "Yue Lin",
+    "Jin Liu",
+    "Jan Miller",
+    "Xuming Wang"
+  ],
+  "assignees": [
+    "University of Utah Research Foundation Inc"
+  ],
+  "filing_date": "2017-03-16",
+  "publication_date": "2019-03-28",
+  "grant_date": "2020-12-22",
+  "priority_date": "2017-03-16",
+  "cpc_classifications": [
+    "H01M10/00",
+    "H01M10/05",
+    "H01M10/056",
+    "H01M10/052",
+    "H01M10/058",
+    "H01M10/0585",
+    "H01M4/00",
+    "H01M4/02",
+    "H01M4/36",
+    "H01M4/38",
+    "H01M4/381",
+    "H01M4/382",
+    "H01M2004/026",
+    "H01M2004/027",
+    "H01M2300/00",
+    "H01M2300/0017",
+    "H01M2300/0065",
+    "H01M2300/0068",
+    "H01M2300/0071",
+    "H01M2300/0082",
+    "H01M2300/0088",
+    "H01M2300/0091"
+  ],
+  "forward_citations_count": 14,
+  "backward_citations_count": 40,
+  "legal_status": "Active",
+  "family_members": [
+    "WO2017161160A1",
+    "PCT/US2017/022774",
+    "US20190097261A1",
+    "US16/085,956"
+  ],
+  "claims_count": 20,
+  "independent_claims": [
+    "1. A composite solid electrolyte for solid-state lithium batteries, comprising: a solid polymer; phyllosilicate nanoparticles distributed in the solid polymer, wherein the phyllosilicate nanoparticles are bilayer phyllosilicates; and a lithium salt distributed in the solid polymer.",
+    "11. A solid-state lithium battery, comprising: a cathode; an anode; and a composite solid electrolyte for solid-state lithium batteries, comprising: a solid polymer; phyllosilicate nanoparticles distributed in the solid polymer, wherein the phyllosilicate nanoparticles are bilayer phyllosilicates; and a lithium salt distributed in the solid polymer.",
+    "15. A method for forming a solid-state lithium battery, comprising: forming a cathode layer; depositing a composite solid electrolyte layer for solid-state lithium batteries, comprising: a solid polymer; phyllosilicate nanoparticles distributed in the solid polymer, wherein the phyllosilicate nanoparticles are bilayer phyllosilicates; and a lithium salt distributed in the solid polymer; and depositing an anode layer."
+  ],
+  "description_excerpt": "This application claims priority to U.S. Provisional Patent Application No. 62/390,051 filed Mar. 16, 2016 which is incorporated herein by reference. BACKGROUND Lithium ion (Li-ion) battery technology has been applied in portable electronic devices for many years. More recently, Li-ion batteries have been used in transportation systems such as hybrid and electric vehicles. These markets present different challenges in battery cell design, the former requiring generally higher power density, and"
+}

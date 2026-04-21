@@ -1,41 +1,18 @@
 {
   "classification": {
-    "total_patents": 97519,
+    "total_patents": 148129,
     "classification_sources": {
-      "cpc": 57027,
-      "original": 38253,
+      "cpc": 107637,
+      "cpc_reclassified": 28373,
+      "original": 9880,
       "regex_title_abstract": 2239
     },
     "per_chemistry": {
-      "li-ion": {
-        "precision": 1.0,
-        "recall": 1.0,
-        "f1": 1.0,
-        "true_positives": 20319,
-        "false_positives": 0,
-        "false_negatives": 0
-      },
-      "solid-state": {
-        "precision": 1.0,
-        "recall": 1.0,
-        "f1": 1.0,
-        "true_positives": 935,
-        "false_positives": 0,
-        "false_negatives": 0
-      },
-      "lead-acid": {
-        "precision": 1.0,
-        "recall": 1.0,
-        "f1": 1.0,
-        "true_positives": 297,
-        "false_positives": 0,
-        "false_negatives": 0
-      },
       "lithium-sulfur": {
         "precision": 1.0,
         "recall": 1.0,
         "f1": 1.0,
-        "true_positives": 2934,
+        "true_positives": 3757,
         "false_positives": 0,
         "false_negatives": 0
       },
@@ -43,7 +20,23 @@
         "precision": 1.0,
         "recall": 1.0,
         "f1": 1.0,
-        "true_positives": 1401,
+        "true_positives": 3748,
+        "false_positives": 0,
+        "false_negatives": 0
+      },
+      "li-ion": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "true_positives": 38700,
+        "false_positives": 0,
+        "false_negatives": 0
+      },
+      "solid-state": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "true_positives": 2029,
         "false_positives": 0,
         "false_negatives": 0
       },
@@ -51,7 +44,7 @@
         "precision": 1.0,
         "recall": 1.0,
         "f1": 1.0,
-        "true_positives": 894,
+        "true_positives": 1753,
         "false_positives": 0,
         "false_negatives": 0
       },
@@ -59,63 +52,71 @@
         "precision": 1.0,
         "recall": 1.0,
         "f1": 1.0,
-        "true_positives": 814,
+        "true_positives": 926,
+        "false_positives": 0,
+        "false_negatives": 0
+      },
+      "lead-acid": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "true_positives": 749,
         "false_positives": 0,
         "false_negatives": 0
       }
     },
     "disagreements": [],
-    "checked_against_cpc": 27594,
+    "checked_against_cpc": 51662,
     "agreement_rate": 1.0,
     "disagreement_count": 0
   },
   "completeness": {
-    "total_patents": 97519,
+    "total_patents": 148129,
     "fields": {
       "patent_number": {
-        "present": 97519,
-        "non_empty": 97519,
+        "present": 148129,
+        "non_empty": 148129,
         "coverage": 1.0
       },
       "title": {
-        "present": 97519,
-        "non_empty": 97519,
-        "coverage": 1.0
+        "present": 146967,
+        "non_empty": 146967,
+        "coverage": 0.992
       },
       "abstract": {
-        "present": 13,
-        "non_empty": 13,
-        "coverage": 0.0
+        "present": 39827,
+        "non_empty": 39827,
+        "coverage": 0.269
       },
       "inventors": {
-        "present": 13,
-        "non_empty": 13,
-        "coverage": 0.0
+        "present": 48795,
+        "non_empty": 48795,
+        "coverage": 0.329
       },
       "assignees": {
-        "present": 97519,
-        "non_empty": 97519,
-        "coverage": 1.0
+        "present": 146688,
+        "non_empty": 146688,
+        "coverage": 0.99
       },
       "filing_date": {
-        "present": 97519,
-        "non_empty": 97519,
+        "present": 148129,
+        "non_empty": 148129,
         "coverage": 1.0
       },
       "grant_date": {
         "present": 97511,
-        "non_empty": 97519,
+        "non_empty": 148129,
         "coverage": 1.0
       },
       "cpc_classifications": {
-        "present": 97519,
-        "non_empty": 97519,
+        "present": 148129,
+        "non_empty": 148129,
         "coverage": 1.0
       },
       "claims_count": {
         "present": 97519,
         "non_empty": 97519,
-        "coverage": 1.0
+        "coverage": 0.658
       },
       "forward_citations_count": {
         "present": 11,
@@ -124,24 +125,25 @@
       }
     },
     "completeness_distribution": {
-      "mean": 0.4,
+      "mean": 0.493,
       "median": 0.4,
-      "std": 0.006,
-      "below_50pct": 97506,
+      "std": 0.134,
+      "below_50pct": 98155,
       "above_80pct": 13
     }
   },
   "temporal": {
     "issues": [],
     "issue_counts": {
+      "filing_before_priority": 5,
       "very_old_patent": 20
     },
-    "total_issues": 20
+    "total_issues": 25
   },
   "cross_reference": {
     "duplicate_patent_numbers": 0,
-    "invalid_patent_numbers": 0,
-    "other_with_battery_cpc": 25946,
-    "other_reclassification_opportunity": 25946
+    "invalid_patent_numbers": 1341,
+    "other_with_battery_cpc": 7420,
+    "other_reclassification_opportunity": 7420
   }
 }

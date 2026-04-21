@@ -1,0 +1,43 @@
+{
+  "patent_number": "US9362552B2",
+  "title": "Lithium ion battery electrode materials and methods of making the same",
+  "abstract": "An example of a lithium ion battery electrode material includes a substrate, and a substantially graphitic carbon layer completely encapsulating the substrate. The substantially graphitic carbon layer is free of voids. Methods for making electrode materials are also disclosed herein.",
+  "inventors": [
+    "Hiesang SOHN",
+    "Yunfeng Lu",
+    "Mei Cai",
+    "Qiangfeng Xiao",
+    "Mark W. Verbrugge"
+  ],
+  "assignees": [
+    "GM Global Technology Operations LLC",
+    "University of California San Diego UCSD"
+  ],
+  "filing_date": "2012-06-01",
+  "publication_date": "2016-06-07",
+  "grant_date": "2016-06-07",
+  "priority_date": "2012-06-01",
+  "cpc_classifications": [
+    "H01M4/134",
+    "H01M4/0428",
+    "H01M4/1395",
+    "H01M4/366",
+    "H01M10/052",
+    "H01M50/409",
+    "H01M50/491",
+    "Y02E60/10"
+  ],
+  "forward_citations_count": 106,
+  "backward_citations_count": 5,
+  "legal_status": "Active",
+  "family_members": [
+    "US20130323595A1",
+    "US9362552B2"
+  ],
+  "claims_count": 17,
+  "independent_claims": [
+    "1. A method for forming a lithium ion battery electrode material, the method comprising: positioning a substrate precursor and a carbon precursor in a heating device such that the substrate precursor and the carbon precursor are carried in a direction of a gas flow through the heating device, wherein the carbon precursor is a solid or a liquid and wherein the substrate precursor is a metal oleate; heating the carbon precursor to a temperature above its boiling point, thereby evaporating the carbon precursor and generating a vapor of the carbon precursor, the carbon precursor being selected from the group consisting of aromatic hydrocarbons and aromatic functional groups containing silanes; and exposing the substrate precursor to the vapor and an elevated temperature that is above the boiling point of the carbon precursor under an inert gas flow flowing in the direction, thereby forming a substrate and a carbon layer on the substrate.",
+    "11. A method for forming a lithium ion battery electrode material, the method comprising: forming a substrate precursor solution including iron oleate and a carrier liquid; exposing the substrate precursor solution to an atomization process, thereby generating aerosol droplets of the substrate precursor solution; evaporating the carrier liquid from the aerosol droplets of the substrate precursor solution, thereby forming pre-substrate composite particles including carbon and nanocrystals of Fe and FeOx; and in the presence of a carbon precursor, heating the pre-substrate composite particles to at least a boiling point of the carbon precursor to evaporate the carbon precursor, thereby converting the pre-substrate composite particles to Fe3O4 substrate particles and coating the Fe3O4 substrate particles with a carbon layer."
+  ],
+  "description_excerpt": "Lithium ion batteries are used in a variety of electronic devices, ranging from vehicles (e.g., hybrid electric vehicles (HEV), battery electric vehicles (BEV), plug-in HEVs, or extended-range electric vehicles (EREV)) to portable electronics (such as laptop computers, cellular/smart phones, etc.). A lithium ion battery generally operates by reversibly passing lithium ions between a negative electrode (sometimes called the anode, as the negative electrode is the anode of the cell on discharge) and"
+}

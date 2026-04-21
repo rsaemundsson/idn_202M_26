@@ -1,0 +1,66 @@
+{
+  "patent_number": "US20190288326A1",
+  "title": "Sodium ion battery cathodes",
+  "abstract": "A sodium ion battery can include a biotemplated anode material.",
+  "inventors": [
+    "Angela Belcher",
+    "Jifa Qi",
+    "Shuya WEI"
+  ],
+  "assignees": [
+    "Massachusetts Institute of Technology"
+  ],
+  "filing_date": "2019-03-17",
+  "publication_date": "2019-09-19",
+  "priority_date": "2018-03-17",
+  "cpc_classifications": [
+    "C01G53/00",
+    "C01G53/40",
+    "C01G53/42",
+    "C01G53/44",
+    "C01G53/50",
+    "H01M10/00",
+    "H01M10/05",
+    "H01M10/054",
+    "H01M4/00",
+    "H01M4/02",
+    "H01M4/13",
+    "H01M4/131",
+    "H01M4/36",
+    "H01M4/48",
+    "H01M4/50",
+    "H01M4/505",
+    "H01M4/52",
+    "H01M4/525",
+    "C01P2002/00",
+    "C01P2002/70",
+    "C01P2002/72",
+    "C01P2004/00",
+    "C01P2004/01",
+    "C01P2004/04",
+    "C01P2004/60",
+    "C01P2004/61",
+    "C01P2004/62",
+    "C01P2004/64",
+    "C01P2006/00",
+    "C01P2006/40",
+    "H01M2004/021",
+    "H01M2004/026",
+    "H01M2004/028",
+    "Y02E60/00",
+    "Y02E60/10"
+  ],
+  "forward_citations_count": 5,
+  "backward_citations_count": 3,
+  "legal_status": "Abandoned",
+  "family_members": [
+    "US20190288326A1",
+    "PCT/US2019/022653"
+  ],
+  "claims_count": 14,
+  "independent_claims": [
+    "1. A battery comprising:\na cathode including a NaTMO2 layered oxide, wherein TM is one or more transition metals.",
+    "9. A composition comprising:\na NaTMO2 layered oxide, wherein TM is one or more transition metals."
+  ],
+  "description_excerpt": "Sodium-ion batteries (SIBs) have received much attention for large-scale electrochemical energy storage due to the natural abundance, non-toxicity and low cost of sodium resources. See, for example, Armand, M. & Tarascon, J. M. Building better batteries. Nature 451, 652-657 (2008), Kundu, D., Talaie, E., Duffort, V. & Nazar, L. F. The Emerging Chemistry of Sodium Ion Batteries for Electrochemical Energy Storage. Angewandte Chemie International Edition 54, 3431-3448, (2015), and Palomares, V. et a"
+}

@@ -1,0 +1,57 @@
+{
+  "patent_number": "WO2019226200A2",
+  "title": "High energy-density cathode materials for secondary lithium ion batteries",
+  "abstract": "Cathode materials for lithium ion batteries, lithium ion batteries incorporating the cathode materials, and methods of operating the lithium ion batteries are provided. The materials are composed of lithium metal oxides that include two different metals.",
+  "inventors": [
+    "Christopher M. WOLVERTON",
+    "Zhenpeng YAO",
+    "Soo Kim",
+    "Jiangang HE",
+    "Vinay Ishwar HEGDE"
+  ],
+  "assignees": [
+    "Northwestern University"
+  ],
+  "filing_date": "2018-12-20",
+  "publication_date": "2019-11-28",
+  "priority_date": "2017-12-22",
+  "cpc_classifications": [
+    "C01G45/1221",
+    "C01G45/1285",
+    "C01G49/009",
+    "C01G55/002",
+    "H01M10/0525",
+    "H01M4/485",
+    "H01M4/505",
+    "H01M4/525",
+    "C01P2002/77",
+    "C01P2006/32",
+    "H01M2004/028",
+    "Y02E60/10"
+  ],
+  "ipc_classifications": [
+    "C01G45/12",
+    "C01G49/00",
+    "C01G55/00",
+    "H01M10/0525",
+    "H01M4/485",
+    "H01M4/505",
+    "H01M4/525"
+  ],
+  "forward_citations_count": 1,
+  "backward_citations_count": 5,
+  "legal_status": "Ceased",
+  "family_members": [
+    "WO2019226200A2",
+    "WO2019226200A3",
+    "US16/954,736"
+  ],
+  "claims_count": 23,
+  "independent_claims": [
+    "1. A lithium ion battery comprising: an anode; a cathode comprising a lithium mixed metal oxide compound in electrical communication with the anode, wherein the lithium mixed metal oxide compound has the formula Li4Mix2O5, where Mix represents two or more metal cations, including a first metal cation, M, and one or more dopant metal cations, M'; the lithium mixed metal oxide compound being characterized in that it can be reversibly converted into a lithium mixed metal oxide having an energetically stable state in which the M' cations have a valence of 5+ or above during the redox cycle of the battery; and an electrolyte disposed between the anode and the cathode.",
+    "21. A lithium ion battery comprising: an anode; a cathode comprising Li4Cr2O5 in electrical communication with the anode; and an electrolyte disposed between the anode and the cathode.",
+    "22. A lithium ion battery comprising: an anode; a cathode comprising Li4V2O5 in electrical communication with the anode; and an electrolyte disposed between the anode and the cathode.",
+    "23. A lithium ion battery comprising: an anode; a cathode comprising Li4Fe2O5 in electrical communication with the anode; and an electrolyte disposed between the anode and the cathode."
+  ],
+  "description_excerpt": "HIGH ENERGY-DENSITY CATHODE MATE-REALS FOR SECONDARY LITHIUM ION BATTERIES CROSS-REFERENCE TO RELATED APPLICATIONS [0001] The present application claims priority to U.S. provisional patent application number 62/609,620 that was filed December 22, 2017, the entire contents of which are hereby incorporated herein by reference. REFERENCE TO GOVERNMENT RIGHTS [0002] This invention was made with government support under DEAC02-06CH11357 awarded by the U.S. Department of Energy; under 70NANB14H012 awar"
+}

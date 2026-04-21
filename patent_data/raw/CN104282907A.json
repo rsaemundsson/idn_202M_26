@@ -1,0 +1,43 @@
+{
+  "patent_number": "CN104282907A",
+  "title": "Method for preparing lithium sulfur battery cathode material",
+  "abstract": "The invention discloses a preparation method of a cathode material of a lithium-sulfur battery, which is used to solve the technical problem of low capacity of a lithium particle battery assembled with the existing cathode material. The technical solution is that the method uses an anodic oxidation method to prepare aTiO2nanotube array film, then peels off the film, fully mixes it with sublimed sulfur in an organic solvent, and finally calcines it in an inert gas atmosphere to obtain a lithium-sulfur battery cathode material. In the positive electrode material, the elemental sulfur nanoparticles are uniformly filled in the TiO2nanotubes, and can ensure that sulfur enters into the nanopores of the TiO2. Utilizing the unique microstructure of TiO2nanotubes and the strong adsorption and fixation ability of TiO2to polysulfides, the polysulfides generated during the charging and discharging process of lithium-sulfur batteries are confined in TiO2nanotubes, reducing the shuttle effect and preventing their Migrating with the electrolyte, and greatly improving the conductivity ofTiO2nanotubes by heat treatment in a reducing atmosphere, thereby enhancing the performance of lithium-sulfur batteries.",
+  "inventors": [
+    "\u8c22\u79d1\u4e88",
+    "\u6768\u4e39",
+    "\u738b\u5efa\u6de6",
+    "\u9b4f\u79c9\u5e86"
+  ],
+  "assignees": [
+    "Northwestern Polytechnical University"
+  ],
+  "filing_date": "2014-10-15",
+  "publication_date": "2015-01-14",
+  "grant_date": "2017-04-19",
+  "priority_date": "2014-10-15",
+  "cpc_classifications": [
+    "B82Y30/00",
+    "H01M10/00",
+    "H01M10/05",
+    "H01M10/058",
+    "H01M4/00",
+    "H01M4/02",
+    "H01M4/13",
+    "H01M4/139",
+    "H01M4/36",
+    "H01M4/362",
+    "Y02E60/00",
+    "Y02E60/10"
+  ],
+  "forward_citations_count": 4,
+  "backward_citations_count": 1,
+  "legal_status": "Expired - Fee Related",
+  "family_members": [
+    "CN104282907B"
+  ],
+  "claims_count": 4,
+  "independent_claims": [
+    "1. a preparation method of lithium-sulfur battery positive electrode material, is characterized in that comprising the following steps:\n\n\n \u6b65\u9aa4\u4e00\u3001\u5c060.1wt\uff05-10.0wt\uff05\u7684NH4F\u7535\u89e3\u8d28\u76d0\u548c0wt\uff05-10wt\uff05\u7684\u53bb\u79bb\u5b50\u6c34\u52a0\u5165\u6709\u673a\u6eb6\u6db2\u4e59\u4e8c\u9187\u6216\u4e19\u4e09\u9187\u4e2d\uff0c\u914d\u7f6e\u6210\u6709\u673a\u7cfb\u7535\u89e3\u6db2\uff1b\u6216\u8005\u5c060.1wt\uff05-10.0wt\uff05\u7684HF\u3001HCl\u3001H2SO4\u52a0\u5165\u5230\u53bb\u79bb\u5b50\u6c34\u5f53\u4e2d\uff0c\u914d\u7f6e\u6210\u6c34\u7cfb\u7535\u89e3\u6db2\uff1b\u91c7\u7528\u4e24\u7535\u6781\u6216\u4e09\u7535\u6781\u4f53\u7cfb\uff0c\u4ee5Ti\u7247\u4e3a\u9633\u6781\uff0cPt\u4e3a\u9634\u6781\uff0c\u7ed3\u5408\u53c2\u6bd4\u7535\u6781\uff0c\u7f6e\u4e8e\u7535\u89e3\u6db2\u4e2d\u5b9e\u65bd\u9633\u6781\u6c27\u5316\uff1bStep 1. Add 0.1wt%-10.0wt% NH 4 F electrolyte salt and 0wt%-10wt% deionized water into the organic solution ethylene glycol or glycerin to configure an organic electrolyte solution; or add 0.1wt% %-10.0wt% of HF, HCl, H 2 SO 4 is added to deionized water to configure an aqueous electrolyte; a two-electrode or three-electrode system is used, with Ti sheet as the anode and Pt as the cathode, combined with the reference electrode, Place in the electrolyte for anodic oxidation;\n\n\n \u6b65\u9aa4\u4e8c\u3001\u5c06\u5236\u5907\u597d\u7684TiO2\u7eb3\u7c73\u7ba1\u819c\u5728150-250\u2103\u6e29\u5ea6\u6761\u4ef6\u4e0b\uff0c\u70ed\u5904\u74060.1-10h\u540e\uff0c\u91cd\u590d\u6b65\u9aa4\u4e00\u8fdb\u884c\u7b2c\u4e8c\u6b21\u9633\u6781\u6c27\u5316\uff0c\u5b9e\u73b0\u4e24\u7aef\u5f00\u5b54\u7684TiO2\u7eb3\u7c73\u7ba1\u819c\u7684\u5265\u79bb\uff1b\u6216\u8005\u5728\u6b65\u9aa4\u4e00\u8fdb\u884c\u7684\u672b\u671f\uff0c\u76f4\u63a5\u52a0100-300V\u7535\u538b\uff0c\u4f7f\u5f97TiO2\u7eb3\u7c73\u7ba1\u819c\u5265\u79bb\uff1bStep 2. After heat-treating the prepared TiO2 nanotube film at 150-250\u00b0C for 0.1-10 hours, repeat step 1 for the second anodic oxidation to achieve the peeling off of the TiO2 nanotube film with openings at both ends ; Or at the end of step 1, directly add 100-300V voltage to make the TiO 2 nanotube film peel off;\n\n\n \u6b65\u9aa4\u4e09\u3001\u5728300-1000\u2103\u6e29\u5ea6\u8303\u56f4\u5185\uff0c\u8fd8\u539f\u6c14\u6c1b\u4e2d\u7145\u70e70.5-10h\uff0c\u964d\u6e29\u51b7\u5374\u540e\u83b7\u5f97\u5177\u6709\u9ad8\u5bfc\u7535\u6027\u7684TiO2\u7eb3\u7c73\u7ba1\uff1bStep 3: Calcining in a reducing atmosphere for 0.5-10 hours in a temperature range of 300-1000\u00b0 C., and obtaining TiO 2 nanotubes with high conductivity after cooling down;\n\n\n \u6b65\u9aa4\u56db\u3001\u5c06\u786b\u6eb6\u89e3\u5230\u6709\u673a\u6eb6\u5242\u56db\u6c2f\u5316\u78b3\u3001\u4e8c\u786b\u5316\u78b3\u6216\u7532\u82ef\u4e2d\uff0c\u4e0eTiO2\u7eb3\u7c73\u7ba1\u5728\u8d85\u58f0\u72b6\u6001\u4e0b\u5145\u5206\u6df7\u5408\u5e76\u70d8\u5e72\uff0c\u7f6e\u4e8e\u60f0\u6027\u6c14\u6c1bAr\u4e2d100-600\u2103\u4e0b\u70ed\u5904\u74064-10h\uff1b\u4ea7\u7269\u51b7\u5374\u540e\u5f97\u5230\u9502\u786b\u7535\u6c60\u6b63\u6781\u6750\u6599\u3002Step 4, dissolving sulfur into organic solvents such as carbon tetrachloride, carbon disulfide or toluene, fully mixing with TiO2 nanotubes in an ultrasonic state, drying, and placing them in an inert atmosphere of Ar for heat treatment at 100-600\u00b0C for 4-10 hours; After the product is cooled, a cathode material for a lithium-sulfur battery is obtained."
+  ],
+  "description_excerpt": "Among many secondary batteries, the traditional lithium-sulfur secondary battery uses metallic lithium (theoretical specific capacity 3861mAh\u00b7g-1) as the negative electrode, elemental sulfur (theoretical specific capacity 1675mAh\u00b7g-1) as the positive electrode, and the theoretical energy density is as high as 2600Wh\u00b7 kg-1, is currently known as the lithium secondary battery system with the highest energy density except lithium-air batteries; at the same time, lithium-sulfur batteries also have t"
+}

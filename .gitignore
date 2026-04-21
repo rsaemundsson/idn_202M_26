@@ -9,9 +9,7 @@ __pycache__/
 # Raw USPTO patent data (multi-GB TSV files)
 patent_data/uspto_raw/
 
-# Enrichment data (large derived files)
-patent_data/enrichment/*.jsonl
-patent_data/enrichment/*.csv
-patent_data/enrichment/classified_ids.txt
-patent_data/enrichment/fetch_checkpoint.json
-patent_data/enrichment/patentscope_checkpoint.json
+# Large derived data (too big for GitHub)
+patent_data/structured/
+patent_data/consolidated/
+patent_data/enrichment/

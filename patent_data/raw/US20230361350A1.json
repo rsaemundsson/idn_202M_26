@@ -1,0 +1,51 @@
+{
+  "patent_number": "US20230361350A1",
+  "title": "Artificial Solid Electrolyte Interphase For Enabling Ethylene Carbonate-Free Electrolytes In Lithium-Ion Batteries",
+  "abstract": "A method for forming an electrochemical device may comprise the steps of: (a) exposing electrode material particles to a lithium-containing precursor followed by an oxygen-containing precursor to form a coating on the electrode material particles; (b) forming a slurry comprising the coated electrode material particles; (c) casting the slurry to form a layer; (d) calendering the layer to form one or more electrodes (anode and/or cathode); (e) positioning a separator between the anode and the cathode to form a cell structure; and (f) positioning the cell structure in a liquid electrolyte, wherein the electrolyte is essentially free of a solvent that forms a solid electrolyte interphase on the anode and/or cathode. The method reduces the need for slow, costly preconditioning to be performed following lithium-ion battery cell assembly, and enables the use of ethylene carbonate-free electrolytes, thereby improving cycling stability at high voltages for lithium-ion batteries.",
+  "inventors": [
+    "Neil P. Dasgupta",
+    "Yuxin Chen",
+    "Kuan-Hung Chen",
+    "Eric Kazyak"
+  ],
+  "assignees": [
+    "University of Michigan System",
+    "UNITED STATES DEPARTMENT OF ENERGY"
+  ],
+  "filing_date": "2023-05-04",
+  "publication_date": "2023-11-09",
+  "priority_date": "2022-05-04",
+  "cpc_classifications": [
+    "H01M10/0568",
+    "H01M10/0525",
+    "H01M10/0569",
+    "H01M4/0402",
+    "H01M4/0435",
+    "H01M4/1393",
+    "H01M4/366",
+    "H01M4/583",
+    "H01M50/403",
+    "H01M2300/0028",
+    "Y02E60/10"
+  ],
+  "forward_citations_count": 0,
+  "backward_citations_count": 3,
+  "cited_patents": [
+    "US63338157"
+  ],
+  "legal_status": "Pending",
+  "family_members": [
+    "CN202380048807.XA",
+    "PCT/US2023/021001",
+    "EP23800034.3A",
+    "US18/143,358"
+  ],
+  "claims_count": 75,
+  "independent_claims": [
+    "1. A method for forming an electrochemical device, the method comprising: (a) exposing anode material particles to a lithium-containing precursor followed by an oxygen-containing precursor to form a coating on the anode material particles; (b) forming a slurry comprising the coated anode material particles; (c) casting the slurry on a surface to form a layer; (d) calendering the layer to form an anode of the electrochemical device; (e) positioning a separator between the anode and a cathode to form a cell structure; and (f) positioning the cell structure in a liquid electrolyte, wherein the electrolyte is essentially free of a solvent that forms a solid electrolyte interphase on the anode.",
+    "19. A method for forming an electrochemical device, the method comprising: (a) forming a mixture comprising anode material particles; (b) casting and/or calendering the mixture such that a porous structure is formed; (c) exposing the porous structure to a lithium-containing precursor followed by an oxygen-containing precursor to form a coating on the porous structure thereby forming an anode; (d) positioning a separator between the anode and a cathode to form a cell structure; and (e) positioning the cell structure in a liquid electrolyte, wherein the electrolyte is essentially free of a solvent that forms a solid electrolyte interphase on the anode.",
+    "37. A method for forming an electrochemical device, the method comprising: (a) exposing cathode material particles to a lithium-containing precursor followed by an oxygen-containing precursor to form a coating on the cathode material particles; (b) forming a slurry comprising the coated cathode material particles; (c) casting the slurry on a surface to form a layer; (d) calendering the layer to form a cathode of the electrochemical device; (e) positioning a separator between the cathode and an anode to form a cell structure; and (f) positioning the cell structure in a liquid electrolyte, wherein the electrolyte is essentially free of a solvent that forms a solid electrolyte interphase on the cathode.",
+    "57. A method for forming an electrochemical device, the method comprising: (a) forming a mixture comprising cathode material particles; (b) casting and/or calendering the mixture such that a porous structure is formed; (c) exposing the porous structure to a lithium-containing precursor followed by an oxygen-containing precursor to form a coating on the porous structure thereby forming a cathode; (d) positioning a separator between the cathode and an anode to form a cell structure; and (e) positioning the cell structure in a liquid electrolyte, wherein the electrolyte is essentially free of a solvent that forms a solid electrolyte interphase on the cathode."
+  ],
+  "description_excerpt": "CROSS-REFERENCES TO RELATED APPLICATIONS- [0001] This application claims priority to U.S. Patent Application No. 63/338,157 filed May 4, 2022. STATEMENT REGARDING FEDERALLY SPONSORED RESEARCH- [0002] This invention was made with government support under grant number DE-AR0000653 awarded by the U.S. Department of Energy. The government has certain rights in this invention. FIELD OF THE INVENTION- [0003] This invention relates to electrochemical devices, such as lithium-ion battery electrodes, thin f"
+}

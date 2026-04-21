@@ -1,0 +1,152 @@
+{
+  "battery-system": {
+    "n": 28373,
+    "assignee_total": 28373,
+    "unique_assignees": 3913,
+    "herfindahl": 0.0136,
+    "top10_share": 0.2935,
+    "top10": [
+      {
+        "name": "SAMSUNG ELECTRONICS",
+        "count": 2212,
+        "share": 0.078
+      },
+      {
+        "name": "LG CHEM",
+        "count": 1157,
+        "share": 0.0408
+      },
+      {
+        "name": "LG ENERGY SOLUTION",
+        "count": 955,
+        "share": 0.0337
+      },
+      {
+        "name": "TOYOTA JIDOSHA KABUSHIKI KAISHA",
+        "count": 902,
+        "share": 0.0318
+      },
+      {
+        "name": "FORD GLOBAL TECHNOLOGIES, LLC",
+        "count": 647,
+        "share": 0.0228
+      },
+      {
+        "name": "ROBERT BOSCH",
+        "count": 596,
+        "share": 0.021
+      },
+      {
+        "name": "SANYO ELECTRIC",
+        "count": 493,
+        "share": 0.0174
+      },
+      {
+        "name": "CONTEMPORARY AMPEREX TECHNOLOGY, LIMITED",
+        "count": 480,
+        "share": 0.0169
+      },
+      {
+        "name": "GM GLOBAL TECHNOLOGY OPERATIONS LLC",
+        "count": 448,
+        "share": 0.0158
+      },
+      {
+        "name": "HONDA MOTOR",
+        "count": 438,
+        "share": 0.0154
+      }
+    ],
+    "newcomer_share": 0.4114,
+    "family_n": 0,
+    "family_median": null,
+    "family_mean": null,
+    "claims_n": 28373,
+    "claims_median": 14,
+    "claims_mean": 14.36,
+    "backward_n": 0,
+    "backward_median": null,
+    "backward_mean": null,
+    "years_n": 27817,
+    "year_median": 2015,
+    "year_p25": 2009,
+    "year_p75": 2019,
+    "pct_post_2015": 0.5176,
+    "pct_post_2020": 0.2099
+  },
+  "chemistry-specific": {
+    "n": 109876,
+    "assignee_total": 108435,
+    "unique_assignees": 13919,
+    "herfindahl": 0.0038,
+    "top10_share": 0.1569,
+    "top10": [
+      {
+        "name": "TOYOTA JIDOSHA KABUSHIKI KAISHA",
+        "count": 2888,
+        "share": 0.0266
+      },
+      {
+        "name": "LG ENERGY SOLUTION",
+        "count": 2806,
+        "share": 0.0259
+      },
+      {
+        "name": "SAMSUNG ELECTRONICS",
+        "count": 2534,
+        "share": 0.0234
+      },
+      {
+        "name": "HONDA MOTOR",
+        "count": 1570,
+        "share": 0.0145
+      },
+      {
+        "name": "LG CHEM",
+        "count": 1517,
+        "share": 0.014
+      },
+      {
+        "name": "SAMSUNG SDI CO",
+        "count": 1484,
+        "share": 0.0137
+      },
+      {
+        "name": "GM GLOBAL TECHNOLOGY OPERATIONS LLC",
+        "count": 1286,
+        "share": 0.0119
+      },
+      {
+        "name": "NISSAN MOTOR",
+        "count": 1186,
+        "share": 0.0109
+      },
+      {
+        "name": "SUMITOMO ELECTRIC INDUSTRIES",
+        "count": 899,
+        "share": 0.0083
+      },
+      {
+        "name": "PANASONIC INTELLECTUAL PROPERTY MANAGEMENT",
+        "count": 847,
+        "share": 0.0078
+      }
+    ],
+    "newcomer_share": 0.6234,
+    "family_n": 50639,
+    "family_median": 6,
+    "family_mean": 7.09,
+    "claims_n": 59266,
+    "claims_median": 13.0,
+    "claims_mean": 14.73,
+    "backward_n": 20477,
+    "backward_median": 5,
+    "backward_mean": 8.28,
+    "years_n": 108556,
+    "year_median": 2017.0,
+    "year_p25": 2010,
+    "year_p75": 2022,
+    "pct_post_2015": 0.6133,
+    "pct_post_2020": 0.3845
+  }
+}

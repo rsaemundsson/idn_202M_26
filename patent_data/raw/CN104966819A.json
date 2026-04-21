@@ -1,0 +1,44 @@
+{
+  "patent_number": "CN104966819A",
+  "title": "A kind of high energy density lithium ion battery cathode material and preparation method thereof",
+  "abstract": "The invention discloses a high-energy density lithium-ion battery cathode material and a preparation method thereof. The high-energy-density lithium-ion battery cathode material has a multilayer composite structure, and the general chemical formula is xLi 2 MnO 3 \u00b7(1-x) LiMO 2 /yLiNi 0.5 Mn 1.5 O 4 , wherein, 0.2<x<0.7, 0<y<1, and M is one or more selected from metals Ni, Co, Mn, and Al. The cathode active material is prepared by synthesizing a precursor through a co-precipitation method, then mixing with a lithium source, and sintering. The high energy density lithium ion battery positive electrode material synthesized by the present invention takes into account the high capacity of the Li2MnO3 based lithium ion battery positive electrode material and the high voltage platform and good conductivity of the lithium nickel manganese oxide material, thus showing a higher Energy density, excellent electrochemical performance. The preparation method of the invention is simple, easy to operate, and can be produced on a large scale.",
+  "inventors": [
+    "\u5f20\u660c\u6625"
+  ],
+  "assignees": [
+    "Hefei Gotion High Tech Power Energy Co Ltd"
+  ],
+  "filing_date": "2015-05-06",
+  "publication_date": "2015-10-07",
+  "priority_date": "2015-05-06",
+  "cpc_classifications": [
+    "H01M4/362",
+    "H01M4/525",
+    "H01M4/366",
+    "H01M4/52",
+    "H01M10/052",
+    "H01M4/485",
+    "H01M4/36",
+    "H01M4/02",
+    "H01M10/05",
+    "H01M4/48",
+    "H01M4/50",
+    "H01M4/505",
+    "H01M4/00",
+    "Y02E60/00",
+    "H01M10/00",
+    "H01M10/0525",
+    "Y02E60/10"
+  ],
+  "backward_citations_count": 11,
+  "legal_status": "Active",
+  "family_members": [
+    "CN104966819A",
+    "CN104966819B"
+  ],
+  "claims_count": 10,
+  "independent_claims": [
+    "1. A lithium-ion battery cathode material with high energy density, characterized in that: the lithium-ion battery cathode material with high energy density is a multilayer composite structure, and the general chemical formula is xLi 2 MnO 3 (1-x) LiMO 2 /yLiNi 0.5 Mn 1.5 O 4 , wherein, 0.2<x<0.7, 0<y<1, and M is one or more selected from metals Ni, Co, Mn, and Al."
+  ],
+  "description_excerpt": "The invention relates to a high energy density lithium ion battery cathode material and a preparation method thereof. Lithium-ion battery is a high-energy battery that has developed rapidly in the past ten years. It has become an important direction for the development of my country's new energy industry in terms of technical indicators such as life, specific energy, and voltage, and from the environment. Li 2 MnO 3 -based lithium ion battery cathode material has the advantages of high specific "
+}

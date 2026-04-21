@@ -1,0 +1,833 @@
+{
+  "analysis_date": "2026-04-20T16:58:05.084323",
+  "data_summary": {
+    "patent_years": "1949-2026",
+    "total_patents": 148129,
+    "market_series": {
+      "battery_cell_price_usd_kwh": {
+        "n_points": 34,
+        "years": "1991-2024"
+      },
+      "ev_sales_share_pct_owid": {
+        "n_points": 15,
+        "years": "2010-2024"
+      },
+      "cumulative_production_gwh": {
+        "n_points": 34,
+        "years": "1991-2024"
+      },
+      "cobalt_price_usd_tonne": {
+        "n_points": 35,
+        "years": "1990-2024"
+      },
+      "lithium_carbonate_price_usd_tonne": {
+        "n_points": 23,
+        "years": "2002-2024"
+      },
+      "ev_sales_millions": {
+        "n_points": 16,
+        "years": "2010-2025"
+      },
+      "ev_stock_millions": {
+        "n_points": 11,
+        "years": "2015-2025"
+      },
+      "battery_pack_price_usd_kwh": {
+        "n_points": 16,
+        "years": "2010-2025"
+      },
+      "battery_demand_gwh": {
+        "n_points": 9,
+        "years": "2017-2025"
+      },
+      "battery_revenue_billion_usd": {
+        "n_points": 11,
+        "years": "2015-2025"
+      }
+    }
+  },
+  "stationarity": {
+    "annual_patents": {
+      "adf_statistic": -4.849648636707145,
+      "p_value": 4.366098913792124e-05,
+      "stationary": "True"
+    },
+    "battery_cell_price_usd_kwh": {
+      "adf_statistic": -5.496919438569673,
+      "p_value": 2.113271478757381e-06,
+      "stationary": "True"
+    },
+    "ev_sales_share_pct_owid": {
+      "adf_statistic": 2.946670316725382,
+      "p_value": 1.0,
+      "stationary": false
+    },
+    "cumulative_production_gwh": {
+      "adf_statistic": 10.136802155544803,
+      "p_value": 1.0,
+      "stationary": false
+    },
+    "cobalt_price_usd_tonne": {
+      "adf_statistic": -1.4922283040895836,
+      "p_value": 0.5373523226765899,
+      "stationary": "False"
+    },
+    "lithium_carbonate_price_usd_tonne": {
+      "adf_statistic": 4.148667160661103,
+      "p_value": 1.0,
+      "stationary": false
+    },
+    "ev_sales_millions": {
+      "adf_statistic": 5.370434550588446,
+      "p_value": 1.0,
+      "stationary": false
+    },
+    "ev_stock_millions": {
+      "adf_statistic": 2.102739646350692,
+      "p_value": 0.9987924440481457,
+      "stationary": "False"
+    },
+    "battery_pack_price_usd_kwh": {
+      "adf_statistic": -3.385755143505278,
+      "p_value": 0.011454169687273835,
+      "stationary": "True"
+    },
+    "battery_revenue_billion_usd": {
+      "adf_statistic": 2.9164697418932826,
+      "p_value": 1.0,
+      "stationary": false
+    }
+  },
+  "regression": {
+    "model1_patents_only": {
+      "label": "Patents only",
+      "r_squared": 0.982378659133654,
+      "adj_r_squared": 0.9818279922315807,
+      "aic": -13.41614051822058,
+      "bic": -10.363419468988257,
+      "n_obs": 34,
+      "f_statistic": 1783.9798532196185,
+      "f_pvalue": 1.219628697306773e-29,
+      "durbin_watson": 0.41569789624818626,
+      "coefficients": {
+        "const": {
+          "coefficient": 22.733824221755977,
+          "std_error": 0.3811288920940604,
+          "p_value": 2.2323642417055114e-34,
+          "ci_95": [
+            21.957490073293577,
+            23.510158370218377
+          ],
+          "significant": true
+        },
+        "log_cum_patents": {
+          "coefficient": -1.5367124044438936,
+          "std_error": 0.03638292609016087,
+          "p_value": 1.219628697306764e-29,
+          "ci_95": [
+            -1.6108219997295867,
+            -1.4626028091582004
+          ],
+          "significant": true
+        }
+      }
+    },
+    "model2_production_only": {
+      "label": "Production only (Wright)",
+      "r_squared": 0.9521700552087631,
+      "adj_r_squared": 0.950675369434037,
+      "aic": 20.534259829467565,
+      "bic": 23.58698087869989,
+      "n_obs": 34,
+      "f_statistic": 637.0369420176039,
+      "f_pvalue": 1.0744199671789226e-22,
+      "durbin_watson": 0.2399633209552566,
+      "coefficients": {
+        "const": {
+          "coefficient": 7.16051670518927,
+          "std_error": 0.05755903655792946,
+          "p_value": 1.5130537348340786e-44,
+          "ci_95": [
+            7.043272784406985,
+            7.277760625971555
+          ],
+          "significant": true
+        },
+        "log_cum_prod": {
+          "coefficient": -0.3114508591503511,
+          "std_error": 0.012339774524957563,
+          "p_value": 1.0744199671789278e-22,
+          "ci_95": [
+            -0.33658615733101666,
+            -0.2863155609696855
+          ],
+          "significant": true
+        }
+      }
+    },
+    "model3_combined": {
+      "label": "Patents + Production",
+      "r_squared": 0.9829818487469038,
+      "adj_r_squared": 0.9818839035047685,
+      "aic": -12.60036804942613,
+      "bic": -8.021286475577647,
+      "n_obs": 34,
+      "f_statistic": 895.2922340965201,
+      "f_pvalue": 3.794389223580461e-28,
+      "durbin_watson": 0.43235369238835625,
+      "coefficients": {
+        "const": {
+          "coefficient": 20.858819820797006,
+          "std_error": 1.828784974999047,
+          "p_value": 1.2661895251539954e-12,
+          "ci_95": [
+            17.128988273718733,
+            24.58865136787528
+          ],
+          "significant": true
+        },
+        "log_cum_patents": {
+          "coefficient": -1.3514904522244022,
+          "std_error": 0.1803972177062661,
+          "p_value": 1.9276950121535578e-08,
+          "ci_95": [
+            -1.7194130034288322,
+            -0.9835679010199724
+          ],
+          "significant": true
+        },
+        "log_cum_prod": {
+          "coefficient": -0.03892786235863005,
+          "std_error": 0.03713718417454114,
+          "p_value": 0.30264228633225737,
+          "ci_95": [
+            -0.11466964884390658,
+            0.03681392412664648
+          ],
+          "significant": false
+        }
+      }
+    },
+    "model4_full": {
+      "label": "Full (patents + prod + trend + cobalt)",
+      "r_squared": 0.9835287272718742,
+      "adj_r_squared": 0.9812568275852362,
+      "aic": -9.710899117587196,
+      "bic": -2.0790964945063877,
+      "n_obs": 34,
+      "f_statistic": 432.91027903054226,
+      "f_pvalue": 2.1190027773441573e-25,
+      "durbin_watson": 0.43258319064762396,
+      "coefficients": {
+        "const": {
+          "coefficient": 29.528438532526962,
+          "std_error": 9.368429926681003,
+          "p_value": 0.003750987081739166,
+          "ci_95": [
+            10.367847946235866,
+            48.689029118818056
+          ],
+          "significant": true
+        },
+        "log_cum_patents": {
+          "coefficient": -2.347874347768328,
+          "std_error": 1.0449441443324137,
+          "p_value": 0.032427429059649994,
+          "ci_95": [
+            -4.4850250861299745,
+            -0.21072360940668133
+          ],
+          "significant": true
+        },
+        "log_cum_prod": {
+          "coefficient": -0.023933922654556627,
+          "std_error": 0.04102031072081324,
+          "p_value": 0.5640908519985369,
+          "ci_95": [
+            -0.10782987807025779,
+            0.059962032761144535
+          ],
+          "significant": false
+        },
+        "year_trend": {
+          "coefficient": 0.08522160695893377,
+          "std_error": 0.08907570368724664,
+          "p_value": 0.3466106964068333,
+          "ci_95": [
+            -0.0969586626160524,
+            0.26740187653391995
+          ],
+          "significant": false
+        },
+        "log_cobalt": {
+          "coefficient": 0.02907139958100835,
+          "std_error": 0.11049879199479054,
+          "p_value": 0.7943395733012802,
+          "ci_95": [
+            -0.19692400522659315,
+            0.25506680438860985
+          ],
+          "significant": false
+        }
+      }
+    }
+  },
+  "detrended_correlations": {
+    "battery_cell_price_usd_kwh": {
+      "best_lag": 5,
+      "best_r": -0.25514645332426017,
+      "best_p": 0.19007179423699883,
+      "significant": "False",
+      "all_lags": [
+        {
+          "lag": 0,
+          "r": 0.036680840921989734,
+          "p_value": 0.8394019244425789,
+          "n": 33
+        },
+        {
+          "lag": 1,
+          "r": -0.14747476519899635,
+          "p_value": 0.42054820360356004,
+          "n": 32
+        },
+        {
+          "lag": 2,
+          "r": 0.1046425453315915,
+          "p_value": 0.5753264407326933,
+          "n": 31
+        },
+        {
+          "lag": 3,
+          "r": 0.09884001864008354,
+          "p_value": 0.6033139141014735,
+          "n": 30
+        },
+        {
+          "lag": 4,
+          "r": -0.10410572447941817,
+          "p_value": 0.5909705851056207,
+          "n": 29
+        },
+        {
+          "lag": 5,
+          "r": -0.25514645332426017,
+          "p_value": 0.19007179423699883,
+          "n": 28
+        }
+      ],
+      "method": "Pearson on log-growth-rates (first difference of log series)"
+    },
+    "ev_sales_share_pct_owid": {
+      "best_lag": 3,
+      "best_r": 0.6719281237590526,
+      "best_p": 0.023539668140146394,
+      "significant": "True",
+      "all_lags": [
+        {
+          "lag": 0,
+          "r": 0.42631412139690816,
+          "p_value": 0.12850218400783958,
+          "n": 14
+        },
+        {
+          "lag": 1,
+          "r": 0.16363980465038985,
+          "p_value": 0.5932132387280747,
+          "n": 13
+        },
+        {
+          "lag": 2,
+          "r": 0.08815819085272934,
+          "p_value": 0.7852806957227967,
+          "n": 12
+        },
+        {
+          "lag": 3,
+          "r": 0.6719281237590526,
+          "p_value": 0.023539668140146394,
+          "n": 11
+        },
+        {
+          "lag": 4,
+          "r": 0.2678741079930409,
+          "p_value": 0.4542935168049722,
+          "n": 10
+        },
+        {
+          "lag": 5,
+          "r": -0.6372919555809687,
+          "p_value": 0.06487075306409884,
+          "n": 9
+        }
+      ],
+      "method": "Pearson on log-growth-rates (first difference of log series)"
+    },
+    "cumulative_production_gwh": {
+      "best_lag": 4,
+      "best_r": 0.354912044908147,
+      "best_p": 0.058862833258629614,
+      "significant": "False",
+      "all_lags": [
+        {
+          "lag": 0,
+          "r": 0.23483962164437955,
+          "p_value": 0.18833526392928132,
+          "n": 33
+        },
+        {
+          "lag": 1,
+          "r": 0.3076286002783224,
+          "p_value": 0.0867512342187168,
+          "n": 32
+        },
+        {
+          "lag": 2,
+          "r": 0.27706954535205464,
+          "p_value": 0.13130302802693766,
+          "n": 31
+        },
+        {
+          "lag": 3,
+          "r": 0.30552828103624835,
+          "p_value": 0.10061697070644797,
+          "n": 30
+        },
+        {
+          "lag": 4,
+          "r": 0.354912044908147,
+          "p_value": 0.058862833258629614,
+          "n": 29
+        },
+        {
+          "lag": 5,
+          "r": 0.309011515886272,
+          "p_value": 0.10959257820337995,
+          "n": 28
+        }
+      ],
+      "method": "Pearson on log-growth-rates (first difference of log series)"
+    },
+    "cobalt_price_usd_tonne": {
+      "best_lag": 1,
+      "best_r": -0.3227147914260459,
+      "best_p": 0.06699152277259582,
+      "significant": "False",
+      "all_lags": [
+        {
+          "lag": 0,
+          "r": 0.12749998093345793,
+          "p_value": 0.4724003653367925,
+          "n": 34
+        },
+        {
+          "lag": 1,
+          "r": -0.3227147914260459,
+          "p_value": 0.06699152277259582,
+          "n": 33
+        },
+        {
+          "lag": 2,
+          "r": 0.0643432070396216,
+          "p_value": 0.7264424756947452,
+          "n": 32
+        },
+        {
+          "lag": 3,
+          "r": 0.20425287047468127,
+          "p_value": 0.27038854491875447,
+          "n": 31
+        },
+        {
+          "lag": 4,
+          "r": -0.08644618175480653,
+          "p_value": 0.6496718891538568,
+          "n": 30
+        },
+        {
+          "lag": 5,
+          "r": -0.14061680726216588,
+          "p_value": 0.4668814127462455,
+          "n": 29
+        }
+      ],
+      "method": "Pearson on log-growth-rates (first difference of log series)"
+    },
+    "lithium_carbonate_price_usd_tonne": {
+      "best_lag": 3,
+      "best_r": 0.4120182052744476,
+      "best_p": 0.07962728595680069,
+      "significant": "False",
+      "all_lags": [
+        {
+          "lag": 0,
+          "r": 0.1107344719714198,
+          "p_value": 0.6237191525700294,
+          "n": 22
+        },
+        {
+          "lag": 1,
+          "r": -0.08695266125300172,
+          "p_value": 0.7078249216785167,
+          "n": 21
+        },
+        {
+          "lag": 2,
+          "r": -0.046726865349904126,
+          "p_value": 0.8449078613930563,
+          "n": 20
+        },
+        {
+          "lag": 3,
+          "r": 0.4120182052744476,
+          "p_value": 0.07962728595680069,
+          "n": 19
+        },
+        {
+          "lag": 4,
+          "r": 0.01312503884059657,
+          "p_value": 0.9587765202866805,
+          "n": 18
+        },
+        {
+          "lag": 5,
+          "r": -0.18045031408451562,
+          "p_value": 0.4882674299530175,
+          "n": 17
+        }
+      ],
+      "method": "Pearson on log-growth-rates (first difference of log series)"
+    },
+    "ev_sales_millions": {
+      "best_lag": 3,
+      "best_r": 0.5692994858034247,
+      "best_p": 0.05335592477395569,
+      "significant": "False",
+      "all_lags": [
+        {
+          "lag": 0,
+          "r": 0.46327866891395303,
+          "p_value": 0.08200107325627805,
+          "n": 15
+        },
+        {
+          "lag": 1,
+          "r": 0.11064042384795447,
+          "p_value": 0.706514529437404,
+          "n": 14
+        },
+        {
+          "lag": 2,
+          "r": 0.1498848636405749,
+          "p_value": 0.6250248646387602,
+          "n": 13
+        },
+        {
+          "lag": 3,
+          "r": 0.5692994858034247,
+          "p_value": 0.05335592477395569,
+          "n": 12
+        },
+        {
+          "lag": 4,
+          "r": 0.4420579168087853,
+          "p_value": 0.17340312103741762,
+          "n": 11
+        },
+        {
+          "lag": 5,
+          "r": -0.1340410891325962,
+          "p_value": 0.7119967639988687,
+          "n": 10
+        }
+      ],
+      "method": "Pearson on log-growth-rates (first difference of log series)"
+    },
+    "ev_stock_millions": {
+      "best_lag": 4,
+      "best_r": 0.8366584858166375,
+      "best_p": 0.03784166281163936,
+      "significant": "True",
+      "all_lags": [
+        {
+          "lag": 0,
+          "r": 0.5141530814329923,
+          "p_value": 0.12842056080307057,
+          "n": 10
+        },
+        {
+          "lag": 1,
+          "r": -0.06329486676085694,
+          "p_value": 0.8714864618875384,
+          "n": 9
+        },
+        {
+          "lag": 2,
+          "r": -0.022576320606502887,
+          "p_value": 0.9576837803266209,
+          "n": 8
+        },
+        {
+          "lag": 3,
+          "r": 0.22194452449583227,
+          "p_value": 0.6324263846977505,
+          "n": 7
+        },
+        {
+          "lag": 4,
+          "r": 0.8366584858166375,
+          "p_value": 0.03784166281163936,
+          "n": 6
+        },
+        {
+          "lag": 5,
+          "r": 0.26399692003804304,
+          "p_value": 0.6678149611593822,
+          "n": 5
+        }
+      ],
+      "method": "Pearson on log-growth-rates (first difference of log series)"
+    },
+    "battery_pack_price_usd_kwh": {
+      "best_lag": 0,
+      "best_r": -0.4102173943301666,
+      "best_p": 0.1288369495453587,
+      "significant": "False",
+      "all_lags": [
+        {
+          "lag": 0,
+          "r": -0.4102173943301666,
+          "p_value": 0.1288369495453587,
+          "n": 15
+        },
+        {
+          "lag": 1,
+          "r": -0.37954952964254335,
+          "p_value": 0.1807384979011987,
+          "n": 14
+        },
+        {
+          "lag": 2,
+          "r": -0.37835641779274665,
+          "p_value": 0.2023913216449418,
+          "n": 13
+        },
+        {
+          "lag": 3,
+          "r": 0.06139104945007931,
+          "p_value": 0.8496770907024168,
+          "n": 12
+        },
+        {
+          "lag": 4,
+          "r": 0.015474589037147837,
+          "p_value": 0.9639819789994238,
+          "n": 11
+        },
+        {
+          "lag": 5,
+          "r": -0.17009776026842788,
+          "p_value": 0.638491283223652,
+          "n": 10
+        }
+      ],
+      "method": "Pearson on log-growth-rates (first difference of log series)"
+    },
+    "battery_demand_gwh": {
+      "best_lag": 1,
+      "best_r": -0.614801883724838,
+      "best_p": 0.1417802187605289,
+      "significant": "False",
+      "all_lags": [
+        {
+          "lag": 0,
+          "r": 0.33876551076850336,
+          "p_value": 0.4117383364588244,
+          "n": 8
+        },
+        {
+          "lag": 1,
+          "r": -0.614801883724838,
+          "p_value": 0.1417802187605289,
+          "n": 7
+        },
+        {
+          "lag": 2,
+          "r": 0.20015293630533376,
+          "p_value": 0.7037797787389619,
+          "n": 6
+        },
+        {
+          "lag": 3,
+          "r": 0.6090592855385848,
+          "p_value": 0.27556876338237757,
+          "n": 5
+        },
+        {
+          "lag": 4,
+          "r": 0.49478381687324585,
+          "p_value": 0.5052161831267541,
+          "n": 4
+        }
+      ],
+      "method": "Pearson on log-growth-rates (first difference of log series)"
+    },
+    "battery_revenue_billion_usd": {
+      "best_lag": 3,
+      "best_r": 0.6840029325963674,
+      "best_p": 0.09013340217794112,
+      "significant": "False",
+      "all_lags": [
+        {
+          "lag": 0,
+          "r": 0.0696038055868088,
+          "p_value": 0.8484771779028368,
+          "n": 10
+        },
+        {
+          "lag": 1,
+          "r": -0.17696082254414472,
+          "p_value": 0.6487739280469093,
+          "n": 9
+        },
+        {
+          "lag": 2,
+          "r": -0.26357794364078835,
+          "p_value": 0.5282038393351352,
+          "n": 8
+        },
+        {
+          "lag": 3,
+          "r": 0.6840029325963674,
+          "p_value": 0.09013340217794112,
+          "n": 7
+        },
+        {
+          "lag": 4,
+          "r": 0.5169033633261395,
+          "p_value": 0.2937004238725808,
+          "n": 6
+        },
+        {
+          "lag": 5,
+          "r": 0.016809689223488827,
+          "p_value": 0.9785982469361926,
+          "n": 5
+        }
+      ],
+      "method": "Pearson on log-growth-rates (first difference of log series)"
+    }
+  },
+  "granger_causality": {
+    "battery_cell_price_usd_kwh": {
+      "metric": "battery_cell_price_usd_kwh",
+      "n_years": 34,
+      "patents_cause_market": {
+        "best_lag": 3,
+        "p_value": 0.027322400208160083,
+        "significant": "True"
+      },
+      "market_causes_patents": {
+        "best_lag": 4,
+        "p_value": 0.4503074689519727,
+        "significant": "False"
+      }
+    },
+    "ev_sales_share_pct_owid": {
+      "metric": "ev_sales_share_pct_owid",
+      "n_years": 15
+    },
+    "cumulative_production_gwh": {
+      "metric": "cumulative_production_gwh",
+      "n_years": 34,
+      "patents_cause_market": {
+        "best_lag": 1,
+        "p_value": 0.003276798005172829,
+        "significant": "True"
+      },
+      "market_causes_patents": {
+        "best_lag": 4,
+        "p_value": 0.1613626544363127,
+        "significant": "False"
+      }
+    },
+    "cobalt_price_usd_tonne": {
+      "metric": "cobalt_price_usd_tonne",
+      "n_years": 35,
+      "patents_cause_market": {
+        "best_lag": 2,
+        "p_value": 0.02011035746161849,
+        "significant": "True"
+      },
+      "market_causes_patents": {
+        "best_lag": 2,
+        "p_value": 0.5167317133907137,
+        "significant": "False"
+      }
+    },
+    "lithium_carbonate_price_usd_tonne": {
+      "metric": "lithium_carbonate_price_usd_tonne",
+      "n_years": 23,
+      "patents_cause_market": {
+        "best_lag": 2,
+        "p_value": 0.0034452691487817807,
+        "significant": "True"
+      },
+      "market_causes_patents": {
+        "best_lag": 2,
+        "p_value": 0.7324983747015383,
+        "significant": "False"
+      }
+    },
+    "ev_sales_millions": {
+      "metric": "ev_sales_millions",
+      "n_years": 16
+    },
+    "ev_stock_millions": {
+      "metric": "ev_stock_millions",
+      "n_years": 11,
+      "patents_cause_market": {
+        "best_lag": 2,
+        "p_value": 0.6343729055944437,
+        "significant": "False"
+      },
+      "market_causes_patents": {
+        "best_lag": 2,
+        "p_value": 0.025759588713979317,
+        "significant": "True"
+      }
+    },
+    "battery_pack_price_usd_kwh": {
+      "metric": "battery_pack_price_usd_kwh",
+      "n_years": 16
+    },
+    "battery_demand_gwh": {
+      "metric": "battery_demand_gwh",
+      "n_years": 9
+    },
+    "battery_revenue_billion_usd": {
+      "metric": "battery_revenue_billion_usd",
+      "n_years": 11,
+      "patents_cause_market": {
+        "best_lag": 3,
+        "p_value": 0.30494732208779324,
+        "significant": "False"
+      },
+      "market_causes_patents": {
+        "best_lag": 1,
+        "p_value": 0.2300034097501505,
+        "significant": "False"
+      }
+    }
+  },
+  "methodology": {
+    "framework": "Wright's Law (Ziegler & Trancik 2021)",
+    "regression_model": "log(CellPrice) = b0 + b1*log(CumPatents) + b2*log(CumProd) + b3*Year + b4*log(CobaltPrice) + e",
+    "detrending": "First-difference of log-transformed series",
+    "granger": "VAR-based F-test, bidirectional, max_lag=5",
+    "benchmarks": {
+      "Ziegler_Trancik_2021": "R\u00b2=0.88-0.96, 40.1% IAR per patent doubling",
+      "Barwick_et_al_2025": "7.5% learning rate with IV controls"
+    }
+  }
+}

@@ -55,6 +55,232 @@ def bass_cumulative(t, m, p, q):
 
 
 # =====================================================================
+# Bayesian S-Curve Estimation
+# =====================================================================
+
+# Domain-informed priors for K, calibrated from:
+# - Completed paradigms: NiMH (~600), NiCd (~375), lead-acid (~1,050)
+# - Active paradigms: fuel-cell (~40K), li-ion (~39K), battery-system (~27K)
+# - Lens.org total battery patent universe: ~245K+
+# - Market analyst estimates for technology adoption ceilings
+#
+# Prior format: {"K_mu_log": log(median K), "K_sigma_log": spread,
+#                "b_mu": growth rate center, "b_sigma": growth rate spread}
+BAYESIAN_PRIORS = {
+    # Li-ion: dominant paradigm. Analogous to fuel-cell in scale.
+    # Currently ~39K patents. Prior median ~80K, allowing 30K-250K (2 sigma).
+    "li-ion": {"K_mu_log": np.log(80_000), "K_sigma_log": 0.6,
+               "b_mu": 0.18, "b_sigma": 0.08},
+    # Solid-state: sub-paradigm within li-ion. Currently ~2K.
+    # Prior median ~8K, allowing 2K-30K. Wider uncertainty — emergence phase.
+    "solid-state": {"K_mu_log": np.log(8_000), "K_sigma_log": 0.7,
+                    "b_mu": 0.15, "b_sigma": 0.10},
+    # Sodium-ion: niche competing paradigm. Currently ~500.
+    # Analogy: NiMH plateaued at ~600. But Na-ion has industrial backing (CATL).
+    # Prior median ~3K, allowing 500-15K.
+    "sodium-ion": {"K_mu_log": np.log(3_000), "K_sigma_log": 0.8,
+                   "b_mu": 0.12, "b_sigma": 0.08},
+    # Li-Sulfur: beyond-li-ion conversion chemistry. Currently ~3.6K.
+    # Niche with major technical barriers. Prior median ~6K, allowing 3K-15K.
+    "lithium-sulfur": {"K_mu_log": np.log(6_000), "K_sigma_log": 0.5,
+                       "b_mu": 0.15, "b_sigma": 0.06},
+    # Default prior for other chemistries
+    "_default": {"K_mu_log": np.log(5_000), "K_sigma_log": 0.8,
+                 "b_mu": 0.15, "b_sigma": 0.10},
+}
+
+
+def fit_bayesian_logistic(t, y_cumulative, chemistry_name, n_walkers=32, n_steps=4000,
+                          n_burn=1500):
+    """Bayesian logistic S-curve fit using MCMC (emcee).
+
+    Uses domain-informed priors on K to regularise the carrying capacity estimate.
+    Returns posterior summaries and forecast samples.
+
+    Parameters
+    ----------
+    t : array — filing years (absolute)
+    y_cumulative : array — cumulative patent counts
+    chemistry_name : str — used to select prior
+    n_walkers : int — MCMC ensemble size
+    n_steps : int — total MCMC steps
+    n_burn : int — burn-in steps to discard
+
+    Returns
+    -------
+    dict with posterior summaries, or None if sampling fails.
+    """
+    try:
+        import emcee
+    except ImportError:
+        print("  emcee not installed — skipping Bayesian fit")
+        return None
+
+    priors = BAYESIAN_PRIORS.get(chemistry_name, BAYESIAN_PRIORS["_default"])
+    t_centered = t - t[0]
+    n_data = len(y_cumulative)
+    current_max = y_cumulative[-1]
+
+    # --- Log-prior ---
+    def log_prior(theta):
+        K, b, t_m, sigma = theta
+        if K <= 0 or b <= 0 or sigma <= 0:
+            return -np.inf
+        # K: log-normal prior
+        lp_K = -0.5 * ((np.log(K) - priors["K_mu_log"]) / priors["K_sigma_log"]) ** 2
+        # b: truncated normal (positive)
+        lp_b = -0.5 * ((b - priors["b_mu"]) / priors["b_sigma"]) ** 2
+        # t_m: broad uniform — inflection can be past or future, but not absurd
+        if t_m < -10 or t_m > t_centered[-1] + 50:
+            return -np.inf
+        lp_tm = 0.0  # uniform within bounds
+        # sigma (noise): broad half-cauchy
+        lp_sigma = -np.log(1 + (sigma / (current_max * 0.1)) ** 2)
+        return lp_K + lp_b + lp_tm + lp_sigma
+
+    # --- Log-likelihood (Gaussian errors on cumulative counts) ---
+    def log_likelihood(theta):
+        K, b, t_m, sigma = theta
+        try:
+            y_pred = logistic(t_centered, K, b, t_m)
+        except (OverflowError, FloatingPointError):
+            return -np.inf
+        if np.any(~np.isfinite(y_pred)):
+            return -np.inf
+        return -0.5 * np.sum(((y_cumulative - y_pred) / sigma) ** 2) - n_data * np.log(sigma)
+
+    def log_posterior(theta):
+        lp = log_prior(theta)
+        if not np.isfinite(lp):
+            return -np.inf
+        ll = log_likelihood(theta)
+        if not np.isfinite(ll):
+            return -np.inf
+        return lp + ll
+
+    # --- Initialise walkers near MLE ---
+    # First get a rough MLE to seed the walkers
+    try:
+        from scipy.optimize import curve_fit
+        t_m_guess = t_centered[len(t_centered) // 2]
+        popt, _ = curve_fit(
+            logistic, t_centered, y_cumulative,
+            p0=[current_max * 1.5, 0.2, t_m_guess],
+            bounds=([current_max * 0.3, 0.01, 0], [current_max * 10, 3.0, t_centered[-1] * 2]),
+            maxfev=10000,
+        )
+        K0, b0, tm0 = popt
+    except Exception:
+        K0 = np.exp(priors["K_mu_log"])
+        b0 = priors["b_mu"]
+        tm0 = t_centered[-1] * 0.6
+
+    sigma0 = np.std(y_cumulative - logistic(t_centered, K0, b0, tm0))
+    sigma0 = max(sigma0, 1.0)
+
+    ndim = 4
+    rng = np.random.default_rng(42)
+    p0 = np.array([
+        K0 * (1 + 0.1 * rng.standard_normal(n_walkers)),
+        b0 * (1 + 0.1 * np.abs(rng.standard_normal(n_walkers))),
+        tm0 * (1 + 0.05 * rng.standard_normal(n_walkers)),
+        sigma0 * (1 + 0.1 * np.abs(rng.standard_normal(n_walkers))),
+    ]).T
+
+    # Ensure all initial positions have finite posterior
+    for i in range(n_walkers):
+        attempts = 0
+        while not np.isfinite(log_posterior(p0[i])) and attempts < 100:
+            p0[i] = [
+                K0 * np.exp(0.2 * rng.standard_normal()),
+                b0 * np.exp(0.2 * rng.standard_normal()),
+                tm0 + 2 * rng.standard_normal(),
+                sigma0 * np.exp(0.2 * rng.standard_normal()),
+            ]
+            attempts += 1
+
+    # --- Run MCMC ---
+    sampler = emcee.EnsembleSampler(n_walkers, ndim, log_posterior)
+    try:
+        sampler.run_mcmc(p0, n_steps, progress=False)
+    except Exception as e:
+        print(f"  MCMC failed for {chemistry_name}: {e}")
+        return None
+
+    # Discard burn-in, thin by autocorrelation
+    try:
+        tau = sampler.get_autocorr_time(quiet=True)
+        thin = max(1, int(np.mean(tau) / 2))
+    except Exception:
+        thin = 5
+    samples = sampler.get_chain(discard=n_burn, thin=thin, flat=True)
+
+    if len(samples) < 100:
+        print(f"  Too few samples for {chemistry_name} ({len(samples)})")
+        return None
+
+    K_samples = samples[:, 0]
+    b_samples = samples[:, 1]
+    tm_samples = samples[:, 2]
+
+    # --- Posterior summaries ---
+    def summarise(arr, name):
+        return {
+            "median": float(np.median(arr)),
+            "mean": float(np.mean(arr)),
+            "std": float(np.std(arr)),
+            "ci_5": float(np.percentile(arr, 5)),
+            "ci_95": float(np.percentile(arr, 95)),
+        }
+
+    result = {
+        "method": "bayesian_mcmc",
+        "prior": {k: float(v) if isinstance(v, (int, float, np.floating)) else v
+                  for k, v in priors.items()},
+        "n_samples": len(samples),
+        "K": summarise(K_samples, "K"),
+        "b": summarise(b_samples, "b"),
+        "t_m_offset": summarise(tm_samples, "t_m"),
+        "t_m_absolute": summarise(tm_samples + t[0], "t_m_abs"),
+    }
+
+    # --- Posterior predictive forecast ---
+    forecast_years = np.arange(t[-1] + 1, t[-1] + 11)  # 10 years ahead
+    fc_centered = forecast_years - t[0]
+    n_fc = len(forecast_years)
+
+    # Use a subsample for forecast (max 500 draws)
+    idx = rng.choice(len(samples), size=min(500, len(samples)), replace=False)
+    fc_samples = np.zeros((len(idx), n_fc))
+    for i, j in enumerate(idx):
+        K_s, b_s, tm_s = samples[j, :3]
+        fc_samples[i] = logistic(fc_centered, K_s, b_s, tm_s)
+
+    result["forecast"] = {
+        "years": forecast_years.tolist(),
+        "median": np.median(fc_samples, axis=0).tolist(),
+        "ci_5": np.percentile(fc_samples, 5, axis=0).tolist(),
+        "ci_95": np.percentile(fc_samples, 95, axis=0).tolist(),
+        "ci_25": np.percentile(fc_samples, 25, axis=0).tolist(),
+        "ci_75": np.percentile(fc_samples, 75, axis=0).tolist(),
+    }
+
+    # --- Posterior predictive on historical data (for R² equivalent) ---
+    hist_centered = t_centered
+    hist_samples = np.zeros((len(idx), len(hist_centered)))
+    for i, j in enumerate(idx):
+        K_s, b_s, tm_s = samples[j, :3]
+        hist_samples[i] = logistic(hist_centered, K_s, b_s, tm_s)
+    y_pred_median = np.median(hist_samples, axis=0)
+    ss_res = np.sum((y_cumulative - y_pred_median) ** 2)
+    ss_tot = np.sum((y_cumulative - np.mean(y_cumulative)) ** 2)
+    result["r_squared_posterior"] = float(1 - ss_res / max(ss_tot, 1e-10))
+    result["y_pred_median"] = y_pred_median.tolist()
+
+    return result
+
+
+# =====================================================================
 # Data Loading
 # =====================================================================
 
@@ -234,11 +460,27 @@ def fit_model(model_func, t, y, p0, bounds, model_name):
         return {"model": model_name, "error": str(e)}
 
 
+def _exponential(t, a, b):
+    """Pure exponential: y = a * exp(b * t). No ceiling — growth never saturates."""
+    return a * np.exp(b * t)
+
+
 def fit_all_models(t, y_cumulative):
-    """Fit logistic, Gompertz, and Bass models; return best by AIC."""
+    """Fit logistic, Gompertz, Bass, and exponential models; return best by AIC.
+
+    The exponential model acts as a diagnostic baseline: if its AIC is close to
+    the logistic, the data has not yet shown saturation behaviour and any
+    estimated carrying capacity K is speculative.  In that case we still return
+    the logistic as "best" (it nests the exponential) but attach a reliability
+    warning so downstream code can flag it.
+
+    K upper bound is capped at 5x observed (was 20x) to prevent unconstrained
+    extrapolation on sparse emergence-phase data.
+    """
     current_max = y_cumulative[-1]
     K_guess = current_max * 1.5
-    t_centered = t - t[0]  # Normalize time for numerical stability
+    K_upper = current_max * 5          # conservative ceiling (was 20x)
+    t_centered = t - t[0]
 
     results = []
 
@@ -247,11 +489,10 @@ def fit_all_models(t, y_cumulative):
     res = fit_model(
         logistic, t_centered, y_cumulative,
         p0=[K_guess, 0.3, t_m_guess],
-        bounds=([current_max * 0.5, 0.01, 0], [current_max * 20, 5.0, t_centered[-1] * 2]),
+        bounds=([current_max * 0.5, 0.01, 0], [K_upper, 5.0, t_centered[-1] * 2]),
         model_name="logistic",
     )
     if "error" not in res:
-        # Convert t_m back to absolute year
         res["params_named"] = {"K": res["params"][0], "b": res["params"][1], "t_m": res["params"][2] + t[0]}
     results.append(res)
 
@@ -259,7 +500,7 @@ def fit_all_models(t, y_cumulative):
     res = fit_model(
         gompertz, t_centered, y_cumulative,
         p0=[K_guess, 5.0, 0.2],
-        bounds=([current_max * 0.5, 0.1, 0.001], [current_max * 20, 50.0, 5.0]),
+        bounds=([current_max * 0.5, 0.1, 0.001], [K_upper, 50.0, 5.0]),
         model_name="gompertz",
     )
     if "error" not in res:
@@ -270,19 +511,90 @@ def fit_all_models(t, y_cumulative):
     res = fit_model(
         bass_cumulative, t_centered, y_cumulative,
         p0=[K_guess, 0.01, 0.3],
-        bounds=([current_max * 0.5, 1e-6, 0.01], [current_max * 20, 0.5, 2.0]),
+        bounds=([current_max * 0.5, 1e-6, 0.01], [K_upper, 0.5, 2.0]),
         model_name="bass",
     )
     if "error" not in res:
         res["params_named"] = {"m": res["params"][0], "p": res["params"][1], "q": res["params"][2]}
     results.append(res)
 
-    # Select best model by AIC
-    valid = [r for r in results if "error" not in r]
-    if not valid:
+    # Exponential baseline (no saturation)
+    res = fit_model(
+        _exponential, t_centered, y_cumulative,
+        p0=[max(y_cumulative[0], 1), 0.1],
+        bounds=([0.001, 0.001], [current_max * 2, 2.0]),
+        model_name="exponential",
+    )
+    if "error" not in res:
+        res["params_named"] = {"a": res["params"][0], "b_rate": res["params"][1]}
+    results.append(res)
+
+    # Select best *saturating* model by AIC (exclude exponential from winner)
+    saturating = [r for r in results if "error" not in r and r["model"] != "exponential"]
+    if not saturating:
         return None, results
-    best = min(valid, key=lambda r: r["aic"])
+    best = min(saturating, key=lambda r: r["aic"])
+
+    # Diagnostic: is the exponential competitive?
+    exp_res = [r for r in results if r.get("model") == "exponential" and "error" not in r]
+    if exp_res:
+        delta_aic = best["aic"] - exp_res[0]["aic"]
+        # Positive means exponential is actually *better* by AIC
+        best["_exp_delta_aic"] = float(delta_aic)
+        best["_k_identifiable"] = delta_aic < -4  # logistic must beat exp by >4 AIC
+
     return best, results
+
+
+def rolling_origin_cv(t, y_cumulative, min_train_years=15, horizon=5):
+    """Rolling-origin cross-validation for the logistic model.
+
+    Fits on data up to year T, predicts T+1…T+horizon, measures MAPE.
+    Returns average MAPE and per-origin details.
+    """
+    t_centered = t - t[0]
+    current_max = y_cumulative[-1]
+    K_upper = current_max * 5
+    n = len(t)
+
+    origins = []
+    for split in range(min_train_years, n - 1):
+        t_train = t_centered[:split]
+        y_train = y_cumulative[:split]
+        t_test = t_centered[split:min(split + horizon, n)]
+        y_test = y_cumulative[split:min(split + horizon, n)]
+
+        train_max = y_train[-1]
+        t_m_guess = t_train[len(t_train) // 2]
+        try:
+            popt, _ = curve_fit(
+                logistic, t_train, y_train,
+                p0=[train_max * 1.5, 0.3, t_m_guess],
+                bounds=([train_max * 0.5, 0.01, 0], [max(train_max * 5, K_upper), 5.0, t_train[-1] * 2]),
+                maxfev=20000,
+            )
+            y_pred = logistic(t_test, *popt)
+            mape = np.mean(np.abs((y_test - y_pred) / np.maximum(y_test, 1))) * 100
+            origins.append({
+                "train_end_year": int(t[split - 1]),
+                "horizon": len(t_test),
+                "mape": float(mape),
+                "K_fitted": float(popt[0]),
+            })
+        except (RuntimeError, ValueError):
+            continue
+
+    if not origins:
+        return None
+    avg_mape = np.mean([o["mape"] for o in origins])
+    k_values = [o["K_fitted"] for o in origins]
+    return {
+        "avg_mape_pct": float(avg_mape),
+        "n_origins": len(origins),
+        "K_range": [float(min(k_values)), float(max(k_values))],
+        "K_cv": float(np.std(k_values) / np.mean(k_values)) if np.mean(k_values) > 0 else None,
+        "origins": origins,
+    }
 
 
 # =====================================================================
@@ -637,7 +949,7 @@ def generate_summary(results, correlations, output_dir):
 # Main
 # =====================================================================
 
-def analyze_chemistry(chem_name, yearly_df):
+def analyze_chemistry(chem_name, yearly_df, run_bayesian=True):
     """Run full S-curve analysis for one chemistry."""
     t = yearly_df["filing_year"].values.astype(float)
     y = yearly_df["cumulative"].values.astype(float)
@@ -650,6 +962,12 @@ def analyze_chemistry(chem_name, yearly_df):
         "failed_models": [m["model"] for m in all_models if "error" in m],
     }
 
+    # Bayesian estimation with informative priors
+    if run_bayesian:
+        bayes = fit_bayesian_logistic(t, y, chem_name)
+        if bayes:
+            result["bayesian"] = bayes
+
     if best:
         result["best_model"] = best
         K = best["params"][0]
@@ -659,6 +977,72 @@ def analyze_chemistry(chem_name, yearly_df):
         result["carrying_capacity_K"] = float(K)
         result["years_to_50pct"] = estimate_years_to_stage(best, t, y, 0.5)
         result["years_to_90pct"] = estimate_years_to_stage(best, t, y, 0.9)
+
+        # Model reliability diagnostics
+        k_identifiable = best.get("_k_identifiable", True)
+        delta_aic = best.get("_exp_delta_aic", None)
+
+        # Rolling-origin cross-validation
+        cv = rolling_origin_cv(t, y)
+        if cv:
+            result["cross_validation"] = cv
+
+        # Reliability grade
+        warnings_list = []
+        se_K = None
+        for m in all_models:
+            if hasattr(m, "get") and m.get("model") == "logistic" and "std_err" in m:
+                se_K = m["std_err"][0]
+                break
+        k_unc = se_K / K if se_K and K > 0 else None
+        extrap = K / y[-1] if y[-1] > 0 else None
+
+        if not k_identifiable:
+            warnings_list.append(f"K not identifiable (exp delta AIC={delta_aic:+.1f})")
+        if k_unc is not None and k_unc > 0.30:
+            warnings_list.append(f"K uncertainty {k_unc:.0%}")
+        if extrap is not None and extrap > 5:
+            warnings_list.append(f"K is {extrap:.0f}x observed data")
+        if y[-1] < 200:
+            warnings_list.append(f"sparse data (n={int(y[-1])})")
+        if cv and cv["avg_mape_pct"] > 30:
+            warnings_list.append(f"high CV error (MAPE={cv['avg_mape_pct']:.0f}%)")
+        if cv and cv["K_cv"] is not None and cv["K_cv"] > 0.5:
+            severity = "highly" if cv["K_cv"] > 1.0 else "moderately"
+            warnings_list.append(f"K {severity} unstable across CV folds (CV={cv['K_cv']:.0%})")
+
+        # Recent acceleration check
+        annual = yearly_df.set_index("filing_year")["count"]
+        recent_3 = annual.iloc[-3:].sum() if len(annual) >= 3 else 0
+        prior_3 = annual.iloc[-6:-3].sum() if len(annual) >= 6 else 0
+        if prior_3 > 0 and ratio > 0.5 and recent_3 / prior_3 > 1.3:
+            warnings_list.append("growth accelerating despite predicted maturity")
+
+        # Grade based on severity
+        has_fatal = any(
+            "not identifiable" in w
+            or ("uncertainty" in w and k_unc is not None and k_unc > 0.50)
+            or "sparse" in w
+            for w in warnings_list
+        )
+        has_severe_cv = cv and cv.get("K_cv") is not None and cv["K_cv"] > 1.0
+        has_moderate_cv = cv and cv.get("K_cv") is not None and cv["K_cv"] > 0.5
+
+        if not warnings_list and not has_moderate_cv:
+            reliability = "reliable"
+        elif has_fatal or has_severe_cv or len(warnings_list) >= 3:
+            reliability = "unreliable"
+        else:
+            reliability = "moderate"
+
+        result["reliability"] = {
+            "grade": reliability,
+            "k_identifiable": k_identifiable,
+            "exp_delta_aic": delta_aic,
+            "k_uncertainty_pct": float(k_unc * 100) if k_unc else None,
+            "extrapolation_ratio": float(extrap) if extrap else None,
+            "warnings": warnings_list,
+        }
     else:
         result["lifecycle_stage"] = "unknown"
         result["lifecycle_ratio"] = 0

@@ -1,34 +1,39 @@
 # Patent Trend Analysis — S-Curve Results
 
-Generated: 2026-03-23 15:54
+Generated: 2026-04-20 16:09
 
 ## Technology Lifecycle Stages
 
 | Chemistry | Stage | % of K | Best Model | R² | K (est.) | Inflection Year |
 |-----------|-------|--------|------------|-----|----------|-----------------|
-| supercapacitor | maturity | 89% | logistic | 0.998 | 1471 | 2014 |
-| metal-air | maturity | 84% | logistic | 0.982 | 646 | 2015 |
-| fuel-cell | maturity | 83% | gompertz | 0.999 | 26171 | — |
-| nickel-mh | maturity | 83% | bass | 0.996 | 532 | — |
-| flow-battery | maturity | 80% | logistic | 0.995 | 1684 | 2017 |
-| lithium-sulfur | maturity | 79% | logistic | 0.996 | 3536 | 2015 |
-| li-polymer | maturity | 78% | logistic | 0.996 | 1614 | 2018 |
-| li-ion | maturity | 77% | logistic | 0.993 | 27120 | 2018 |
-| primary-cell | maturity | 63% | bass | 0.997 | 3314 | — |
-| solid-state | maturity | 57% | logistic | 0.993 | 1764 | 2021 |
-| sodium-ion | growth | 49% | logistic | 0.964 | 805 | 2022 |
-| lithium-air | growth | 42% | bass | 0.993 | 1834 | — |
-| lead-acid | growth | 25% | gompertz | 0.987 | 2449 | — |
-| thermal | growth | 18% | logistic | 0.977 | 1149 | 2041 |
-| nickel-cadmium | emergence | 5% | bass | 0.997 | 3180 | — |
+| nickel-mh | maturity | 89% | bass | 0.995 | 611 | — |
+| metal-air | maturity | 78% | logistic | 0.993 | 1123 | 2019 |
+| flow-battery | maturity | 76% | logistic | 0.998 | 4820 | 2019 |
+| battery-system | maturity | 72% | logistic | 0.995 | 37774 | 2018 |
+| lithium-sulfur | maturity | 70% | logistic | 0.998 | 5140 | 2019 |
+| fuel-cell | maturity | 65% | gompertz | 0.999 | 60614 | — |
+| sodium-ion | maturity | 64% | logistic | 0.969 | 791 | 2018 |
+| li-polymer | maturity | 58% | bass | 0.999 | 3045 | — |
+| primary-cell | maturity | 57% | bass | 0.993 | 4374 | — |
+| li-ion | growth | 29% | logistic | 0.999 | 137590 | 2031 |
+| lithium-air | growth | 27% | logistic | 0.989 | 6066 | 2037 |
+| nickel-zinc | growth | 20% | logistic | 0.990 | 150 | 2036 |
+| supercapacitor | growth | 20% | logistic | 0.997 | 39200 | 2031 |
+| lead-acid | growth | 20% | logistic | 0.988 | 5265 | 2042 |
+| solid-state | growth | 20% | logistic | 0.992 | 10495 | 2035 |
+| thermal | growth | 20% | logistic | 0.917 | 4780 | 2031 |
+| nickel-cadmium | growth | 20% | logistic | 0.977 | 1870 | 2036 |
 
 ## Patent → Market Correlation
 
 | Market Metric | Best Lag (years) | Correlation |
 |---------------|------------------|-------------|
-| Global Ev Battery Demand Gwh | 9 | 0.978 |
-| Global Ev Sales Millions | 9 | 0.974 |
-| Battery Market Revenue Billion Usd | 9 | 0.971 |
+| Global Ev Sales Millions | 10 | 0.945 |
+| Ev Sales Share Pct | 7 | 0.984 |
+| Ev Stock Millions | 6 | 0.996 |
+| Battery Pack Price Usd Kwh | 1 | 0.921 |
+| Global Ev Battery Demand Gwh | 6 | 0.979 |
+| Battery Market Revenue Billion Usd | 10 | 0.980 |
 
 ## Interpretation
 

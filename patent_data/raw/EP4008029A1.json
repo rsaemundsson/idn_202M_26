@@ -1,0 +1,91 @@
+{
+  "patent_number": "EP4008029A1",
+  "title": "The preparation method of cathode material for lithium-sulfur battery",
+  "abstract": "The process for preparation of a cathode for a lithium-sulphur (Li-S) battery, consisting of a support structure based on mesoporous carbon with pores filled with sulphur, wherein during the synthesis of the CMK-3 structure of the mesoporous carbon, the low molecular carbon source (precursor) is incorporated into the solid SBA-15 template, the composite thus formed is completely carbonized and the SBA-15 template is subsequently removed. This Is characterized by the incorporation of low molecular weight chitosan into the solid SBA-15 template as a carbon precursor, which also serves as a nitrogen source used for the concurrent process of doping the carbon structure of the cathode with nitrogen atoms.",
+  "inventors": [
+    "Elif Varg\u00fcn",
+    "Petr Saha",
+    "Qilin Cheng",
+    "Haojie Fei",
+    "Natalia Kazantseva",
+    "Tomas Saha",
+    "Gengchao WANG"
+  ],
+  "assignees": [
+    "Tomas Bata University In Zlin",
+    "Tomas Bata Univ In Zlin"
+  ],
+  "filing_date": "2020-04-08",
+  "publication_date": "2022-06-08",
+  "priority_date": "2019-08-01",
+  "cpc_classifications": [
+    "H01M4/049",
+    "C01B32/05",
+    "C04B35/524",
+    "C04B35/636",
+    "C04B38/0032",
+    "H01M10/052",
+    "H01M10/058",
+    "H01M4/0471",
+    "H01M4/1391",
+    "H01M4/38",
+    "H01M4/625",
+    "C04B2111/00853",
+    "C04B2235/616",
+    "C04B2235/722",
+    "H01M2004/028",
+    "H01M4/0416",
+    "H01M4/0492",
+    "H01M4/0497",
+    "H01M4/622",
+    "Y02E60/10",
+    "Y02P70/50"
+  ],
+  "ipc_classifications": [
+    "H01M4/00",
+    "H01M4/02",
+    "H01M4/04",
+    "C01B32/00",
+    "C04B35/00",
+    "C04B35/515",
+    "C04B35/52",
+    "C04B35/622",
+    "C04B35/626",
+    "C04B35/63",
+    "C04B35/632",
+    "C04B38/00",
+    "H01M10/00",
+    "H01M10/05",
+    "H01M4/13",
+    "H01M4/139",
+    "H01M4/36",
+    "H01M4/62"
+  ],
+  "forward_citations_count": 1,
+  "backward_citations_count": 12,
+  "cited_patents": [
+    "US9520594B2",
+    "US2013065127A1",
+    "CN103296296A",
+    "US2013065125A1",
+    "CN104332610A",
+    "US2014045058A1",
+    "KR101416629B1",
+    "CN104064770A",
+    "US2015017502A1",
+    "CN103855365A",
+    "CN103441255A",
+    "CN103441256A"
+  ],
+  "legal_status": "Pending",
+  "family_members": [
+    "CZ2019-500A",
+    "EP20727910.0A",
+    "PCT/CZ2020/050023"
+  ],
+  "claims_count": 5,
+  "independent_claims": [
+    "1. The process for preparation of a cathode for a lithium-sulphur (Li-S) battery, consisting of a support structure based on mesoporous carbon with pores filled with sulphur, wherein during the synthesis of the CMK-3 structure of the mesoporous carbon, the low molecular carbon source (precursor) is incorporated into the solid SBA-15 template, the composite thus formed is completely carbonized and the SBA-15 template is subsequently removed, characterized by the incorporation of low molecular weight chitosan into the solid SBA-15 template as a carbon precursor, which also serves as a nitrogen source used for the concurrent process of doping the carbon structure of the cathode with nitrogen atoms."
+  ],
+  "description_excerpt": "THE PREPARATION METHOD OF CATHODE MATERIAL FOR LITHIUM-SULFUR BATTERY Technical area The present invention relates to the process of preparing a cathode for a lithium-sulphur (Li-S) battery. Current state of the art The current US patent US9520594 deals with the process of producing electrode material for Li-S battery which is based on mesoporous carbon (CMK-3) prepared by the so- called rigid template method (template SBA-15) in the following sub-steps: a) preparation of a template based on an"
+}

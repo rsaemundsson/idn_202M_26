@@ -1,0 +1,314 @@
+{
+  "audit_date": "2026-03-24T21:32:25.920244",
+  "total_local": 108278,
+  "total_lens": 757944,
+  "overall_coverage_pct": 14.3,
+  "by_chemistry": {
+    "li-ion": {
+      "local_count": 24383,
+      "cpc_prefixes": [
+        "H01M10/052"
+      ],
+      "lens_total": 245299,
+      "gap": 220916,
+      "coverage_pct": 9.9,
+      "priority": "high"
+    },
+    "solid-state": {
+      "local_count": 1329,
+      "cpc_prefixes": [
+        "H01M10/0562",
+        "H01M10/0565"
+      ],
+      "lens_total": 91677,
+      "gap": 90348,
+      "coverage_pct": 1.4,
+      "priority": "high"
+    },
+    "sodium-ion": {
+      "local_count": 896,
+      "cpc_prefixes": [
+        "H01M10/39"
+      ],
+      "lens_total": 3495,
+      "gap": 2599,
+      "coverage_pct": 25.6,
+      "priority": "high"
+    },
+    "lithium-sulfur": {
+      "local_count": 3344,
+      "cpc_prefixes": [
+        "H01M4/58"
+      ],
+      "lens_total": 23127,
+      "gap": 19783,
+      "coverage_pct": 14.5,
+      "priority": "high"
+    },
+    "lithium-air": {
+      "local_count": 1383,
+      "cpc_prefixes": [
+        "H01M12/06"
+      ],
+      "lens_total": 14349,
+      "gap": 12966,
+      "coverage_pct": 9.6,
+      "priority": "high"
+    },
+    "lead-acid": {
+      "local_count": 1149,
+      "cpc_prefixes": [
+        "H01M10/06"
+      ],
+      "lens_total": 11786,
+      "gap": 10637,
+      "coverage_pct": 9.7,
+      "priority": "high"
+    },
+    "flow-battery": {
+      "local_count": 1963,
+      "cpc_prefixes": [
+        "H01M8/18"
+      ],
+      "lens_total": 5668,
+      "gap": 3705,
+      "coverage_pct": 34.6,
+      "priority": "high"
+    },
+    "li-polymer": {
+      "local_count": 1437,
+      "cpc_prefixes": [
+        "H01M10/058"
+      ],
+      "lens_total": 66630,
+      "gap": 65193,
+      "coverage_pct": 2.2,
+      "priority": "high"
+    },
+    "nickel-mh": {
+      "local_count": 638,
+      "cpc_prefixes": [
+        "H01M10/34"
+      ],
+      "lens_total": 3231,
+      "gap": 2593,
+      "coverage_pct": 19.7,
+      "priority": "high"
+    },
+    "nickel-cadmium": {
+      "local_count": 387,
+      "cpc_prefixes": [
+        "H01M10/30"
+      ],
+      "lens_total": 7977,
+      "gap": 7590,
+      "coverage_pct": 4.9,
+      "priority": "high"
+    },
+    "nickel-zinc": {
+      "local_count": 39,
+      "cpc_prefixes": [
+        "H01M10/32"
+      ],
+      "lens_total": 848,
+      "gap": 809,
+      "coverage_pct": 4.6,
+      "priority": "high"
+    },
+    "thermal": {
+      "local_count": 1069,
+      "cpc_prefixes": [
+        "H01M10/36",
+        "H01M10/38"
+      ],
+      "lens_total": 16207,
+      "gap": 15138,
+      "coverage_pct": 6.6,
+      "priority": "high"
+    },
+    "metal-air": {
+      "local_count": 842,
+      "cpc_prefixes": [
+        "H01M12/02",
+        "H01M12/04",
+        "H01M12/08"
+      ],
+      "lens_total": 17800,
+      "gap": 16958,
+      "coverage_pct": 4.7,
+      "priority": "high"
+    },
+    "fuel-cell": {
+      "local_count": 24851,
+      "cpc_prefixes": [
+        "H01M8/10",
+        "H01M8/04",
+        "H01M8/02",
+        "H01M8/00",
+        "H01M8/06",
+        "H01M8/08",
+        "H01M8/12",
+        "H01M8/22",
+        "H01M8/24"
+      ],
+      "lens_total": 105405,
+      "gap": 80554,
+      "coverage_pct": 23.6,
+      "priority": "high"
+    },
+    "supercapacitor": {
+      "local_count": 2801,
+      "cpc_prefixes": [
+        "H01G11/00",
+        "H01G11/08",
+        "H01G11/22",
+        "H01G11/24",
+        "H01G11/26",
+        "H01G11/28",
+        "H01G11/30",
+        "H01G11/46",
+        "H01G11/52",
+        "H01G11/56",
+        "H01G11/86"
+      ],
+      "lens_total": 112350,
+      "gap": 109549,
+      "coverage_pct": 2.5,
+      "priority": "high"
+    },
+    "primary-cell": {
+      "local_count": 3510,
+      "cpc_prefixes": [
+        "H01M6/00",
+        "H01M6/14",
+        "H01M6/16",
+        "H01M6/04",
+        "H01M6/08",
+        "H01M6/10",
+        "H01M6/50"
+      ],
+      "lens_total": 32095,
+      "gap": 28585,
+      "coverage_pct": 10.9,
+      "priority": "high"
+    },
+    "other": {
+      "local_count": 38253,
+      "note": "Unclassified patents \u2014 candidates for NLP reclassification"
+    }
+  },
+  "recommendations": [
+    {
+      "chemistry": "solid-state",
+      "action": "fetch",
+      "estimated_new": 90348,
+      "priority": "high",
+      "coverage_pct": 1.4
+    },
+    {
+      "chemistry": "li-polymer",
+      "action": "fetch",
+      "estimated_new": 65193,
+      "priority": "high",
+      "coverage_pct": 2.2
+    },
+    {
+      "chemistry": "supercapacitor",
+      "action": "fetch",
+      "estimated_new": 109549,
+      "priority": "high",
+      "coverage_pct": 2.5
+    },
+    {
+      "chemistry": "nickel-zinc",
+      "action": "fetch",
+      "estimated_new": 809,
+      "priority": "high",
+      "coverage_pct": 4.6
+    },
+    {
+      "chemistry": "metal-air",
+      "action": "fetch",
+      "estimated_new": 16958,
+      "priority": "high",
+      "coverage_pct": 4.7
+    },
+    {
+      "chemistry": "nickel-cadmium",
+      "action": "fetch",
+      "estimated_new": 7590,
+      "priority": "high",
+      "coverage_pct": 4.9
+    },
+    {
+      "chemistry": "thermal",
+      "action": "fetch",
+      "estimated_new": 15138,
+      "priority": "high",
+      "coverage_pct": 6.6
+    },
+    {
+      "chemistry": "lithium-air",
+      "action": "fetch",
+      "estimated_new": 12966,
+      "priority": "high",
+      "coverage_pct": 9.6
+    },
+    {
+      "chemistry": "lead-acid",
+      "action": "fetch",
+      "estimated_new": 10637,
+      "priority": "high",
+      "coverage_pct": 9.7
+    },
+    {
+      "chemistry": "li-ion",
+      "action": "fetch",
+      "estimated_new": 220916,
+      "priority": "high",
+      "coverage_pct": 9.9
+    },
+    {
+      "chemistry": "primary-cell",
+      "action": "fetch",
+      "estimated_new": 28585,
+      "priority": "high",
+      "coverage_pct": 10.9
+    },
+    {
+      "chemistry": "lithium-sulfur",
+      "action": "fetch",
+      "estimated_new": 19783,
+      "priority": "high",
+      "coverage_pct": 14.5
+    },
+    {
+      "chemistry": "nickel-mh",
+      "action": "fetch",
+      "estimated_new": 2593,
+      "priority": "high",
+      "coverage_pct": 19.7
+    },
+    {
+      "chemistry": "fuel-cell",
+      "action": "fetch",
+      "estimated_new": 80554,
+      "priority": "high",
+      "coverage_pct": 23.6
+    },
+    {
+      "chemistry": "sodium-ion",
+      "action": "fetch",
+      "estimated_new": 2599,
+      "priority": "high",
+      "coverage_pct": 25.6
+    },
+    {
+      "chemistry": "flow-battery",
+      "action": "fetch",
+      "estimated_new": 3705,
+      "priority": "high",
+      "coverage_pct": 34.6
+    }
+  ]
+}

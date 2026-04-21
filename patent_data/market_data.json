@@ -1,6 +1,6 @@
 {
   "metadata": {
-    "generated": "2026-03-24T21:25:45.832745",
+    "generated": "2026-04-20T12:00:00.000000",
     "description": "Battery market intelligence for patent-market correlation analysis",
     "sources": [
       "IEA Global EV Data Explorer (api.iea.org/evs)",
@@ -9,107 +9,89 @@
       "Public company announcements"
     ]
   },
-  "ev_data": {
-    "global_ev_sales_millions": {
-      "2010": 0.02,
-      "2011": 0.05,
-      "2012": 0.12,
-      "2013": 0.2,
-      "2014": 0.32,
-      "2015": 0.55,
-      "2016": 0.75,
-      "2017": 1.2,
-      "2018": 2.1,
-      "2019": 2.1,
-      "2020": 3.0,
-      "2021": 6.6,
-      "2022": 10.5,
-      "2023": 14.2,
-      "2024": 17.5,
-      "2025": 20.0
-    },
-    "regional_ev_sales": {
-      "2022": {
-        "China": 5.9,
-        "Europe": 2.7,
-        "USA": 0.99,
-        "Other": 0.9
-      },
-      "2023": {
-        "China": 8.1,
-        "Europe": 3.2,
-        "USA": 1.4,
-        "Other": 1.5
-      },
-      "2024": {
-        "China": 11.0,
-        "Europe": 3.4,
-        "USA": 1.8,
-        "Other": 1.3
-      }
-    },
-    "ev_sales_share_pct": {
-      "2018": 2.4,
-      "2019": 2.6,
-      "2020": 4.1,
-      "2021": 8.3,
-      "2022": 13.0,
-      "2023": 18.0,
-      "2024": 21.0,
-      "2025": 24.0
-    },
-    "ev_stock_millions": {
-      "2020": 10.2,
-      "2021": 16.5,
-      "2022": 26.0,
-      "2023": 40.0,
-      "2024": 55.0
-    },
-    "iea_raw_available": true,
-    "source": "IEA Global EV Outlook 2025 (headline figures, cross-verified)"
+  "global_ev_sales_millions": {
+    "description": "Global EV sales in millions of units (IEA Global EV Outlook 2025)",
+    "2010": 0.02,
+    "2011": 0.05,
+    "2012": 0.12,
+    "2013": 0.2,
+    "2014": 0.32,
+    "2015": 0.55,
+    "2016": 0.75,
+    "2017": 1.2,
+    "2018": 2.1,
+    "2019": 2.1,
+    "2020": 3.0,
+    "2021": 6.6,
+    "2022": 10.5,
+    "2023": 14.2,
+    "2024": 17.0,
+    "2025": 20.7
   },
-  "battery_prices": {
-    "battery_pack_price_usd_kwh": {
-      "2010": 1183,
-      "2011": 899,
-      "2012": 726,
-      "2013": 599,
-      "2014": 540,
-      "2015": 373,
-      "2016": 295,
-      "2017": 226,
-      "2018": 185,
-      "2019": 161,
-      "2020": 140,
-      "2021": 132,
-      "2022": 151,
-      "2023": 139,
-      "2024": 115,
-      "2025": 100
-    },
-    "source": "BloombergNEF annual lithium-ion battery pack price survey (published headline figures)",
-    "notes": "2022 spike due to lithium/nickel commodity price surge. 2025 is projected."
+  "ev_sales_share_pct": {
+    "description": "EV share of total car sales as percentage (IEA Global EV Outlook 2025)",
+    "2018": 2.4,
+    "2019": 2.6,
+    "2020": 4.1,
+    "2021": 8.3,
+    "2022": 13.0,
+    "2023": 18.0,
+    "2024": 21.0,
+    "2025": 25.0
   },
-  "battery_demand": {
-    "global_ev_battery_demand_gwh": {
-      "2017": 67,
-      "2018": 100,
-      "2019": 118,
-      "2020": 147,
-      "2021": 296,
-      "2022": 517,
-      "2023": 750,
-      "2024": 1000,
-      "2025": 1300
-    },
-    "regional_battery_demand_gwh_2024": {
-      "China": 550,
-      "Europe": 210,
-      "North America": 150,
-      "Other": 90
-    },
-    "source": "IEA Global EV Outlook 2024, SNE Research, public manufacturer disclosures",
-    "notes": "2024 figures are estimates based on H1 actuals. 2025 is projected."
+  "ev_stock_millions": {
+    "description": "Global EV stock (cumulative vehicles on road) in millions (IEA)",
+    "2020": 10.2,
+    "2021": 16.5,
+    "2022": 26.0,
+    "2023": 40.0,
+    "2024": 55.0,
+    "2025": 75.0
+  },
+  "battery_pack_price_usd_kwh": {
+    "description": "Battery pack price in USD per kWh (BloombergNEF annual survey)",
+    "2010": 1183,
+    "2011": 899,
+    "2012": 726,
+    "2013": 599,
+    "2014": 540,
+    "2015": 373,
+    "2016": 295,
+    "2017": 226,
+    "2018": 185,
+    "2019": 161,
+    "2020": 140,
+    "2021": 132,
+    "2022": 151,
+    "2023": 139,
+    "2024": 115,
+    "2025": 108
+  },
+  "global_ev_battery_demand_gwh": {
+    "description": "Global EV battery demand in GWh (IEA, SNE Research)",
+    "2017": 67,
+    "2018": 100,
+    "2019": 118,
+    "2020": 147,
+    "2021": 296,
+    "2022": 517,
+    "2023": 750,
+    "2024": 1000,
+    "2025": 1187
+  },
+  "battery_market_revenue_billion_usd": {
+    "description": "Battery market revenue in billion USD (Precedence Research, Grand View Research)",
+    "2015": 38,
+    "2016": 44,
+    "2017": 52,
+    "2018": 62,
+    "2019": 73,
+    "2020": 86,
+    "2021": 115,
+    "2022": 167,
+    "2023": 188,
+    "2024": 210,
+    "2025": 250
   },
   "chemistry_market": {
     "chemistry_market_share_2024": {
@@ -129,117 +111,30 @@
     "source": "SNE Research, Adamas Intelligence, public manufacturer announcements"
   },
   "manufacturers": {
-    "top_manufacturers_2024_gwh": [
-      {
-        "rank": 1,
-        "company": "CATL",
-        "country": "China",
-        "market_share_pct": 37.0
-      },
-      {
-        "rank": 2,
-        "company": "BYD",
-        "country": "China",
-        "market_share_pct": 16.5
-      },
-      {
-        "rank": 3,
-        "company": "LG Energy Solution",
-        "country": "South Korea",
-        "market_share_pct": 13.0
-      },
-      {
-        "rank": 4,
-        "company": "Samsung SDI",
-        "country": "South Korea",
-        "market_share_pct": 6.5
-      },
-      {
-        "rank": 5,
-        "company": "SK On",
-        "country": "South Korea",
-        "market_share_pct": 5.0
-      },
-      {
-        "rank": 6,
-        "company": "Panasonic",
-        "country": "Japan",
-        "market_share_pct": 6.0
-      },
-      {
-        "rank": 7,
-        "company": "CALB",
-        "country": "China",
-        "market_share_pct": 4.0
-      },
-      {
-        "rank": 8,
-        "company": "EVE Energy",
-        "country": "China",
-        "market_share_pct": 3.5
-      },
-      {
-        "rank": 9,
-        "company": "Gotion High-Tech",
-        "country": "China",
-        "market_share_pct": 2.5
-      },
-      {
-        "rank": 10,
-        "company": "Sunwoda",
-        "country": "China",
-        "market_share_pct": 2.0
-      }
+    "top_manufacturers_2025_gwh": [
+      {"rank": 1, "company": "CATL", "country": "China", "market_share_pct": 39.2},
+      {"rank": 2, "company": "BYD", "country": "China", "market_share_pct": 16.4},
+      {"rank": 3, "company": "LG Energy Solution", "country": "South Korea", "market_share_pct": 9.2},
+      {"rank": 4, "company": "CALB", "country": "China", "market_share_pct": 5.3},
+      {"rank": 5, "company": "Gotion High-Tech", "country": "China", "market_share_pct": 4.5},
+      {"rank": 6, "company": "SK On", "country": "South Korea", "market_share_pct": 3.7},
+      {"rank": 7, "company": "Panasonic", "country": "Japan", "market_share_pct": 3.7},
+      {"rank": 8, "company": "EVE Energy", "country": "China", "market_share_pct": 2.6},
+      {"rank": 9, "company": "Samsung SDI", "country": "South Korea", "market_share_pct": 2.4},
+      {"rank": 10, "company": "Svolt Energy", "country": "China", "market_share_pct": 2.4}
     ],
-    "source": "SNE Research 2024 global EV battery usage rankings",
-    "notes": "Market share by installed GWh in EVs. China dominates with ~65% of global supply."
+    "source": "SNE Research 2025 full-year global EV battery usage rankings (Feb 2026)",
+    "notes": "Market share by installed GWh in EVs. China dominates with ~69% of global supply. Total: 1,187 GWh."
   },
   "solid_state": {
     "solid_state_timeline": {
-      "Toyota": {
-        "target": "2027-2028",
-        "details": "Mass production of all-solid-state batteries for EVs. Sulfide electrolyte.",
-        "range_target_km": 1200,
-        "charge_time_min": 10
-      },
-      "Samsung SDI": {
-        "target": "2027",
-        "details": "Solid-state cells for premium EVs. Oxide electrolyte."
-      },
-      "QuantumScape": {
-        "target": "2026-2027",
-        "details": "Ceramic separator technology. PowerCo (VW) partnership for production."
-      },
-      "Solid Power": {
-        "target": "2026",
-        "details": "Sulfide electrolyte. BMW and SK On partnerships."
-      },
-      "ProLogium": {
-        "target": "2025-2026",
-        "details": "Oxide-based. Mercedes-Benz partnership. GigaFab in France."
-      },
-      "CATL": {
-        "target": "2027",
-        "details": "Condensed matter battery (semi-solid) already in production for aviation."
-      }
+      "Toyota": {"target": "2027-2028", "details": "Mass production of all-solid-state batteries for EVs. Sulfide electrolyte.", "range_target_km": 1200, "charge_time_min": 10},
+      "Samsung SDI": {"target": "2027", "details": "Solid-state cells for premium EVs. Oxide electrolyte."},
+      "QuantumScape": {"target": "2026-2027", "details": "Ceramic separator technology. PowerCo (VW) partnership for production."},
+      "Solid Power": {"target": "2026", "details": "Sulfide electrolyte. BMW and SK On partnerships."},
+      "ProLogium": {"target": "2025-2026", "details": "Oxide-based. Mercedes-Benz partnership. GigaFab in France."},
+      "CATL": {"target": "2027", "details": "Condensed matter battery (semi-solid) already in production for aviation."}
     },
     "source": "Public company announcements, earnings calls, and press releases as of 2025"
-  },
-  "battery_revenue": {
-    "battery_market_revenue_billion_usd": {
-      "2015": 38,
-      "2016": 44,
-      "2017": 52,
-      "2018": 62,
-      "2019": 73,
-      "2020": 86,
-      "2021": 115,
-      "2022": 167,
-      "2023": 188,
-      "2024": 210,
-      "2025": 240
-    },
-    "source": "Precedence Research, Grand View Research (published market size estimates)",
-    "notes": "Includes EV batteries, consumer electronics, and grid storage segments"
   }
 }

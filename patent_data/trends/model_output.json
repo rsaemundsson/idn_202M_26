@@ -1,37 +1,37 @@
 {
-  "overall_mape": 10.553426684728162,
+  "overall_mape": 13.773322089979736,
   "per_year": {
     "2016": {
-      "mape": 5.293827160493823,
+      "mape": 17.431501551720654,
       "n_metrics": 3
     },
     "2017": {
-      "mape": 5.0877698368507955,
+      "mape": 4.71629517283089,
       "n_metrics": 3
     },
     "2018": {
-      "mape": 8.232652595261046,
-      "n_metrics": 3
+      "mape": 4.7576706503512725,
+      "n_metrics": 4
     },
     "2019": {
-      "mape": 21.133445787149917,
-      "n_metrics": 3
+      "mape": 25.099120716448866,
+      "n_metrics": 5
     },
     "2020": {
-      "mape": 9.12270226542493,
-      "n_metrics": 3
+      "mape": 10.415814680680658,
+      "n_metrics": 5
     },
     "2021": {
-      "mape": 19.562873035543003,
-      "n_metrics": 3
+      "mape": 23.399261813856754,
+      "n_metrics": 6
     },
     "2022": {
-      "mape": 9.674767612277604,
-      "n_metrics": 3
+      "mape": 11.042606900315743,
+      "n_metrics": 6
     },
     "2023": {
-      "mape": 6.319375184824174,
-      "n_metrics": 3
+      "mape": 8.947712895581267,
+      "n_metrics": 6
     }
   },
   "config": {
@@ -54,8 +54,11 @@
     "default_growth_rate": 1.34
   },
   "predictions_2024": {
-    "global_ev_battery_demand_gwh": 1064.3635769502007,
-    "global_ev_sales_millions": 21.697363991028723,
-    "battery_market_revenue_billion_usd": 114.1633844866491
+    "global_ev_sales_millions": 21.882365145619648,
+    "ev_sales_share_pct": 28.376896716462486,
+    "ev_stock_millions": 62.80971738143081,
+    "battery_pack_price_usd_kwh": 122.73215210861974,
+    "global_ev_battery_demand_gwh": 1158.2638694883174,
+    "battery_market_revenue_billion_usd": 233.40764705365774
   }
 }
