@@ -15,12 +15,25 @@ This branch is the shared workspace for collecting and organizing data on batter
 
 ```
 patent_data/
-├── raw/              # Raw patent JSON files (13 patents, US/CN/EP/WO)
-├── structured/       # Cleaned & structured versions
-├── consolidated/     # Aggregated CSV, JSON, and summary stats
-├── quality_reports/  # Data quality checks
-├── uspto_raw/        # USPTO PPUBS TSV exports (gitignored)
-└── scrape_progress.json
+├── raw/                    # Raw patent JSON files (13 patents, US/CN/EP/WO)
+├── structured/             # Cleaned & structured versions (gitignored, large)
+├── consolidated/           # Aggregated CSV, JSON, summary stats (gitignored, large)
+├── enrichment/             # Classification & enrichment data (gitignored, large)
+├── charts/                 # Analysis charts (chemistry, CPC, cost, quality, etc.)
+├── presentation_charts/    # Publication-ready figures (S-curves, Utterback, hero images)
+├── trends/                 # S-curve fits, paradigm analysis, Wright's Law, lifecycle
+├── quality_reports/        # Gold set, validation, coverage audit, strategic analysis
+├── market_data.json        # Battery market data (pricing, capacity, EV adoption)
+├── market_data_v2.json     # Extended market dataset
+├── backtest.py             # Backtesting script for forecast validation
+├── scrape_progress.json    # Lens.org scrape checkpoint
+└── uspto_raw/              # USPTO PPUBS TSV exports (gitignored)
+
+scripts/
+├── fetch_lens.py           # Lens.org API fetcher for patent data
+
+skills/patent-trends/scripts/
+├── fit_scurves.py          # S-curve fitting with paradigm & lifecycle analysis
 
 reference_system/
 ├── battery_technology.md        # Main reference text
@@ -66,9 +79,17 @@ If you have a TSV export from [USPTO PPUBS](https://ppubs.uspto.gov/pubwebapp/st
 
 The script writes per-patent JSON files to `patent_data/structured/`, updates the consolidated outputs in `patent_data/consolidated/`, and skips any patents that already exist.
 
+## Key analyses
+
+- **S-curve fitting** — Logistic growth models per chemistry paradigm (LCO → NMC → LFP → solid-state), with lifecycle stage classification
+- **Wright's Law regression** — Cost learning curve ($/kWh vs cumulative production)
+- **Patent–market correlation** — Detrended correlation between patent filings and market metrics
+- **Paradigm analysis** — Utterback-Abernathy framework applied to battery innovation waves
+- **Design convergence** — Measuring standardization trends across patent families
+
 ## Data sources
 
-- **Patents:** Google Patents, Espacenet, USPTO PPUBS (solid-state battery, Li-ion innovation)
+- **Patents:** Lens.org API, Google Patents, Espacenet, USPTO PPUBS (~108K patent families)
 - **Performance data:** Battery energy density (Wh/kg) across generations
 - **Cost data:** Battery pack $/kWh trends (BloombergNEF, IEA)
 - **Adoption data:** EV sales, grid storage deployment figures
